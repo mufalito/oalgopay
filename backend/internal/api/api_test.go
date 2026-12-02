@@ -114,25 +114,25 @@ func doReq(t *testing.T, h http.Handler, method, path, bearer string, body any) 
 	return rr
 }
 
-// TestBlocknetFaucetPayoutContract verifies the exact HTTP status codes and JSON
-// fields expected by blocknetfaucet/src/server/lib/oalgopay.ts.
-func TestBlocknetFaucetPayoutContract(t *testing.T) {
+// TestPayoutAPIContract verifies the HTTP status codes, auth isolation,
+// and idempotency replay behavior of POST /api/v1/payouts.
+func TestPayoutAPIContract(t *testing.T) {
 	srv, store, node := newTestServer(t, false)
 	h := srv.Handler()
 
 	// 403 while no payouts key exists
 	rr := doReq(t, h, "POST", "/api/v1/payouts", "any", map[string]any{
-		"address": "ADDRESS_RECIPIENT_1234", "amount_bnt": "0.5", "idempotency_key": "faucet:abc12345:20261202",
+		"address": "ADDRESS_RECIPIENT_1234", "amount_bnt": "0.5", "idempotency_key": "payout:abc12345:20261202",
 	})
 	if rr.Code != http.StatusForbidden {
 		t.Fatalf("expected 403 when disabled, got %d", rr.Code)
 	}
 
-	_, _ = store.CreateAPIKey("payouts", "faucet", "payouts_test_key_123456")
+	_, _ = store.CreateAPIKey("payouts", "worker", "payouts_test_key_123456")
 
 	// 401 with wrong key
 	rr = doReq(t, h, "POST", "/api/v1/payouts", "wrong_key", map[string]any{
-		"address": "ADDRESS_RECIPIENT_1234", "amount_bnt": "0.5", "idempotency_key": "faucet:abc12345:20261202",
+		"address": "ADDRESS_RECIPIENT_1234", "amount_bnt": "0.5", "idempotency_key": "payout:abc12345:20261202",
 	})
 	if rr.Code != http.StatusUnauthorized {
 		t.Fatalf("expected 401 with bad key, got %d", rr.Code)
@@ -142,8 +142,8 @@ func TestBlocknetFaucetPayoutContract(t *testing.T) {
 	payload := map[string]any{
 		"address":         "ADDRESS_RECIPIENT_1234",
 		"amount_bnt":      "0.5",
-		"memo":            "faucet drip",
-		"idempotency_key": "faucet:abc12345:20261202",
+		"memo":            "withdrawal #77",
+		"idempotency_key": "payout:abc12345:20261202",
 	}
 	rr = doReq(t, h, "POST", "/api/v1/payouts", "payouts_test_key_123456", payload)
 	if rr.Code != http.StatusCreated {
@@ -170,12 +170,12 @@ func TestBlocknetFaucetPayoutContract(t *testing.T) {
 	}
 }
 
-// TestBlocknetFaucetSigninContract verifies challenge/verify status code mapping:
+// TestSigninAPIContract verifies challenge/verify status code mapping:
 // 200 ok, 400 bad_challenge, 401 invalid, 422 bad_input, 429 locked, 503 infra (non-consuming).
-func TestBlocknetFaucetSigninContract(t *testing.T) {
+func TestSigninAPIContract(t *testing.T) {
 	srv, store, node := newTestServer(t, false)
 	h := srv.Handler()
-	_, _ = store.CreateAPIKey("auth", "faucet", "auth_test_key_123456")
+	_, _ = store.CreateAPIKey("auth", "signin-client", "auth_test_key_123456")
 
 	// 1. Mint challenge -> 200
 	rr := doReq(t, h, "POST", "/api/v1/auth/challenge", "auth_test_key_123456", nil)
@@ -322,7 +322,7 @@ func TestSetupModeLocksOutCheckAfterCompletion(t *testing.T) {
 func TestConcurrentPayoutIdempotency(t *testing.T) {
 	srv, store, node := newTestServer(t, false)
 	h := srv.Handler()
-	_, _ = store.CreateAPIKey("payouts", "faucet", "payouts_race_key_123456")
+	_, _ = store.CreateAPIKey("payouts", "worker", "payouts_race_key_123456")
 
 	node.sendFn = func(recipients []blocknet.SendRecipient, key string) (*blocknet.SendResponse, error) {
 		time.Sleep(20 * time.Millisecond)
@@ -333,7 +333,7 @@ func TestConcurrentPayoutIdempotency(t *testing.T) {
 	payload := map[string]any{
 		"address":         "ADDRESS_RACE_12345678",
 		"amount_bnt":      "1.0",
-		"idempotency_key": "faucet:racekey:20261202",
+		"idempotency_key": "payout:racekey:20261202",
 	}
 
 	var wg sync.WaitGroup

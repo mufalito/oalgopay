@@ -84,7 +84,7 @@ func (s *Server) handleCreatePayout(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if !won && reserved != nil {
-		// Completed payout: return exact stored result with replayed: true (HTTP 201 for blocknetfaucet compat).
+		// Completed payout: return exact stored result with replayed: true (HTTP 201).
 		if reserved.TxID != nil && *reserved.TxID != "" {
 			writeJSON(w, http.StatusCreated, payoutCreatedResponse{
 				ID:             reserved.ID,

@@ -530,7 +530,7 @@ async function renderKeys() {
     <div class="card">
       <strong style="display:block;margin-bottom:10px;">Generate API Key</strong>
       <form id="add-key-form" class="grid-2">
-        <div class="field"><label>Name</label><input name="name" placeholder="blocknetfaucet" required /></div>
+        <div class="field"><label>Name</label><input name="name" placeholder="my-shop-backend" required /></div>
         <div class="field">
           <label>Kind (isolated scopes)</label>
           <select name="kind">

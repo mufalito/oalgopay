@@ -20,7 +20,7 @@
 
 ---
 
-- **100% drop-in compatible** with [blocknetfaucet](https://github.com/mufalito/blocknetfaucet), existing `config.json`, and existing `data/gateway.db` SQLite databases.
+- **100% drop-in compatible** with existing `config.json`, `data/gateway.db` SQLite databases, and the v1 Merchant / Payouts / Sign-In REST APIs.
 - **Pure-Go single binary** (`CGO_ENABLED=0`, `modernc.org/sqlite`, stdlib `net/http`, `crypto/ed25519`, `crypto/pbkdf2`, `log/slog`).
 - **Decoupled architecture**: `backend/` (JSON REST API + SSE + background workers) and `frontend/` (vanilla HTML/ES modules/CSS for `/pay/{id}`, `/p/{slug}`, `/admin`, `/setup`, and `widget.js`).
 
@@ -30,7 +30,7 @@
 - **Reusable Payment Links** (`/p/{slug}`, `GET/POST/DELETE /api/v1/payment_links`): fixed-price items or open-amount tips/donations that instantiate fresh `INV-...` invoices on checkout.
 - **Embeddable Checkout Widget** (`/widget.js`): drop-in modal checkout (`data-oalgopay-invoice`, `data-oalgopay-link`, or `OalgoPay.open()` / `OalgoPay.openLink()`) with `postMessage` status callbacks.
 - **Payouts API** (`POST/GET /api/v1/payouts`): isolated `payouts` API key + atomic `idempotency_key` reservation so concurrent retries can never double-spend.
-- **Wallet Sign-In Verification API** (`POST /api/v1/auth/challenge`, `POST /api/v1/auth/verify`): isolated `auth` API key for "Sign in with Blocknet wallet" in external apps like `blocknetfaucet`.
+- **Wallet Sign-In Verification API** (`POST /api/v1/auth/challenge`, `POST /api/v1/auth/verify`): isolated `auth` API key for "Sign in with Blocknet wallet" in external services.
 - **Signed Webhooks**: `payment.seen`, `invoice.confirmed`, `invoice.expired` signed with `X-OalgoPay-Signature: t=<unix>,v1=<hex>` and 5-step exponential retry (`30s` → `2h`).
 - **Live SSE Updates**: instant pay-page updates for `seen`, confirmation ticks (`1/N → 2/N → …`), and `confirmed`, with anti-double-pay UI controls.
 - **Security**: PBKDF2-SHA256 hashed admin password at rest (with legacy plaintext `config.json` compatibility), `/admin/login` IP lockout, opt-in `trust_proxy_headers`, loopback-bound setup mode, and zero wallet key custody.

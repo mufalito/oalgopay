@@ -85,7 +85,7 @@ func TestReservePayoutIdempotency(t *testing.T) {
 		CreatedAt:      time.Now().Unix(),
 		Address:        "ADDRESS_TEST_1234",
 		AmountAtomic:   100_000_000,
-		IdempotencyKey: "faucet:abc12345:20261202",
+		IdempotencyKey: "payout:abc12345:20261202",
 	}
 	_, won1, err := store.ReservePayout(p)
 	if err != nil || !won1 {
@@ -120,7 +120,7 @@ func TestAPIKeyKindIsolationAndRevocation(t *testing.T) {
 	}
 	defer store.Close()
 
-	rec, err := store.CreateAPIKey("payouts", "faucet", "payouts_secret_1234567890")
+	rec, err := store.CreateAPIKey("payouts", "worker", "payouts_secret_1234567890")
 	if err != nil || rec == nil {
 		t.Fatalf("CreateAPIKey: %v", err)
 	}

@@ -89,7 +89,7 @@ func (s *Server) handleOpenAPISpec(w http.ResponseWriter, r *http.Request) {
 						"address":         map[string]any{"type": "string"},
 						"amount_bnt":      map[string]any{"type": "string", "example": "1.25"},
 						"amount_atomic":   map[string]any{"type": "integer"},
-						"memo":            map[string]any{"type": "string", "example": "faucet drip"},
+						"memo":            map[string]any{"type": "string", "example": "withdrawal #77"},
 						"idempotency_key": map[string]any{"type": "string", "example": "withdraw-77"},
 					},
 				},

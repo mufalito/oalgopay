@@ -133,12 +133,12 @@ func (s *Server) registerRoutes() {
 	s.mux.HandleFunc("POST /api/v1/payment_links", s.requireAPIKey("merchant", s.handleCreatePaymentLink))
 	s.mux.HandleFunc("DELETE /api/v1/payment_links/{id}", s.requireAPIKey("merchant", s.handleDeletePaymentLink))
 
-	// Payouts API (Bearer payouts key — blocknetfaucet contract)
+	// Payouts API (Bearer payouts key)
 	s.mux.HandleFunc("POST /api/v1/payouts", s.requireAPIKey("payouts", s.handleCreatePayout))
 	s.mux.HandleFunc("GET /api/v1/payouts", s.requireAPIKey("payouts", s.handleListPayouts))
 	s.mux.HandleFunc("GET /api/v1/payouts/{payout_id}", s.requireAPIKey("payouts", s.handleGetPayout))
 
-	// Wallet Sign-in Verification API (Bearer auth key — blocknetfaucet contract)
+	// Wallet Sign-in Verification API (Bearer auth key)
 	s.mux.HandleFunc("POST /api/v1/auth/challenge", s.requireAPIKey("auth", s.handleAuthChallenge))
 	s.mux.HandleFunc("POST /api/v1/auth/verify", s.requireAPIKey("auth", s.handleAuthVerify))
 
