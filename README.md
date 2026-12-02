@@ -1,6 +1,24 @@
-# OalgoPay (Go)
+<h1 align="center">OalgoPay</h1>
 
-Self-hosted Blocknet (BNT) payment gateway written in Go with a decoupled zero-build frontend.
+<p align="center">
+  Self-hosted Blocknet (BNT) payment gateway written in Go with a decoupled zero-build frontend.<br>
+  Merchant API · hosted pay page · reusable payment links · embeddable widget · signed webhooks · admin panel.<br><br>
+  <img src="https://img.shields.io/badge/network-Blocknet%20Mainnet-aaff00?style=flat-square&labelColor=000">
+  <img src="https://img.shields.io/badge/go-1.25%2B-aaff00?style=flat-square&labelColor=000">
+  <img src="https://img.shields.io/badge/license-MIT-aaff00?style=flat-square&labelColor=000">
+</p>
+
+<p align="center">
+  <img src="docs/img/pay-page.png" width="280" alt="OalgoPay hosted pay page">
+  <img src="docs/img/payment-link.png" width="280" alt="OalgoPay reusable payment link">
+  <br><br>
+  <img src="docs/img/admin-overview.png" width="440" alt="OalgoPay admin overview">
+  <img src="docs/img/admin-invoices.png" width="440" alt="OalgoPay admin invoices">
+  <br>
+  <img src="docs/img/admin-links.png" width="440" alt="OalgoPay admin payment links">
+</p>
+
+---
 
 - **100% drop-in compatible** with [blocknetfaucet](https://github.com/mufalito/blocknetfaucet), existing `config.json`, and existing `data/gateway.db` SQLite databases.
 - **Pure-Go single binary** (`CGO_ENABLED=0`, `modernc.org/sqlite`, stdlib `net/http`, `crypto/ed25519`, `crypto/pbkdf2`, `log/slog`).
