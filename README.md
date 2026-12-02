@@ -59,6 +59,16 @@ Open `http://127.0.0.1:8096/setup` on first run (or copy `config.example.json` t
 <button data-oalgopay-link="donate">Donate BNT</button>
 ```
 
+## Examples
+
+Zero-dependency integration examples live in [`examples/`](examples/README.md):
+
+- [`examples/curl/quickstart.sh`](examples/curl/quickstart.sh) — Invoices, payment links, payouts, and wallet sign-in via `curl`
+- [`examples/html-widget/index.html`](examples/html-widget/index.html) — Drop-in modal checkout with `widget.js` and `onPaid` callbacks
+- [`examples/node/shop-and-webhook.mjs`](examples/node/shop-and-webhook.mjs) — Node.js store checkout + HMAC-SHA256 webhook receiver
+- [`examples/go/main.go`](examples/go/main.go) — Go stdlib invoice creation + signed webhook receiver
+- [`examples/python/shop_and_payouts.py`](examples/python/shop_and_payouts.py) — Python stdlib invoices, idempotent payouts, and signed webhooks
+
 ## Architecture
 
 - `backend/cmd/gateway` — binary entrypoint (`--config`, `--host`, `--port`) and graceful shutdown.

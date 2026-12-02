@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OalgoPay Embeddable Checkout Demo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0c0e12; color: #eef1f6; max-width: 640px; margin: 48px auto; padding: 0 16px; }
+    .card { background: #14171f; border: 1px solid #262b38; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+    button { background: #aaff00; color: #0b0e08; border: 0; border-radius: 8px; padding: 10px 16px; font-weight: 600; cursor: pointer; }
+    input { background: #1c202b; color: #eef1f6; border: 1px solid #262b38; border-radius: 8px; padding: 10px 12px; width: 220px; margin-right: 8px; }
+    pre { background: #090b0f; border: 1px solid #262b38; border-radius: 8px; padding: 12px; font-size: 0.85rem; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>OalgoPay Widget Demo</h1>
+  <p>Point the <code>&lt;script&gt;</code> tag below at your OalgoPay gateway URL.</p>
+
+  <div class="card">
+    <h3>1. Declarative Payment Link Button (zero JS)</h3>
+    <p>Opens <code>/p/coffee</code> in a modal and instantiates a fresh invoice automatically.</p>
+    <button data-oalgopay-link="coffee">Buy Me a Coffee (BNT)</button>
+  </div>
+
+  <div class="card">
+    <h3>2. Programmatic Invoice Checkout with Callbacks</h3>
+    <p>Create an invoice from your backend, then pass its <code>INV-…</code> ID to <code>OalgoPay.open()</code>.</p>
+    <input id="inv-id" placeholder="INV-ABCDEFGH" />
+    <button id="open-btn" type="button">Open Checkout Modal</button>
+    <pre id="log">Waiting for events...</pre>
+  </div>
+
+  <!-- Replace http://127.0.0.1:8096 with your public OalgoPay URL -->
+  <script src="http://127.0.0.1:8096/widget.js"></script>
+  <script>
+    const logEl = document.getElementById("log");
+    function appendLog(msg) {
+      logEl.textContent = new Date().toLocaleTimeString() + "  " + msg + "\n" + logEl.textContent;
+    }
+
+    document.getElementById("open-btn").addEventListener("click", () => {
+      const id = document.getElementById("inv-id").value.trim();
+      if (!id) return alert("Enter an INV-... id first");
+
+      OalgoPay.open(id, {
+        onStatus(ev) {
+          appendLog(`status=${ev.status} conf=${ev.confirmations}/${ev.confirmations_required} paid=${ev.paid_bnt} BNT`);
+        },
+        onPaid(ev) {
+          appendLog(`CONFIRMED! Fulfilling order for ${ev.invoice_id}...`);
+        },
+        onClose() {
+          appendLog("modal closed");
+        },
+      });
+    });
+  </script>
+</body>
+</html>
