@@ -433,3 +433,114 @@ func TestPaymentLinksFixedAndOpenAmount(t *testing.T) {
 		t.Fatalf("open link with amount: got %d %s", rr.Code, rr.Body.String())
 	}
 }
+
+func TestCSVExportMetricsAndWebhookRetry(t *testing.T) {
+	srv, store, _ := newTestServer(t, false)
+	h := srv.Handler()
+	_, _ = store.CreateAPIKey("merchant", "shop", "merchant_csv_key_123456")
+
+	// Admin login to get session cookie
+	loginRR := doReq(t, h, "POST", "/admin/login", "", map[string]string{"password": "admin-secret-password"})
+	if loginRR.Code != http.StatusOK {
+		t.Fatalf("admin login failed: %d", loginRR.Code)
+	}
+	adminCookies := loginRR.Result().Cookies()
+	doAdmin := func(method, path string, body any) *httptest.ResponseRecorder {
+		var buf bytes.Buffer
+		if body != nil {
+			_ = json.NewEncoder(&buf).Encode(body)
+		}
+		req := httptest.NewRequest(method, path, &buf)
+		if body != nil {
+			req.Header.Set("Content-Type", "application/json")
+		}
+		for _, c := range adminCookies {
+			req.AddCookie(c)
+		}
+		rr := httptest.NewRecorder()
+		h.ServeHTTP(rr, req)
+		return rr
+	}
+
+	// Create + confirm an invoice
+	invRR := doReq(t, h, "POST", "/api/v1/invoices", "merchant_csv_key_123456", map[string]any{"amount_bnt": "3.5", "label": "CSV Test"})
+	var inv map[string]any
+	_ = json.Unmarshal(invRR.Body.Bytes(), &inv)
+	invID := inv["id"].(string)
+	paid := int64(350_000_000)
+	_ = store.UpdateInvoice(invID, db.InvoiceUpdate{PaidAtomic: &paid})
+	if rr := doAdmin("POST", "/admin/api/invoices/"+invID+"/confirm", nil); rr.Code != http.StatusOK {
+		t.Fatalf("confirm failed: %d", rr.Code)
+	}
+
+	// CSV export (merchant + admin)
+	csvRR := doReq(t, h, "GET", "/api/v1/invoices/export.csv", "merchant_csv_key_123456", nil)
+	if csvRR.Code != http.StatusOK || !strings.Contains(csvRR.Body.String(), invID+",confirmed,3.5") {
+		t.Fatalf("unexpected invoices csv: %d %s", csvRR.Code, csvRR.Body.String())
+	}
+	payCSV := doAdmin("GET", "/admin/api/payouts/export.csv", nil)
+	if payCSV.Code != http.StatusOK || !strings.HasPrefix(payCSV.Body.String(), "id,created_at,address") {
+		t.Fatalf("unexpected payouts csv: %d %s", payCSV.Code, payCSV.Body.String())
+	}
+
+	// Metrics API
+	mRR := doAdmin("GET", "/admin/api/metrics?days=7", nil)
+	if mRR.Code != http.StatusOK {
+		t.Fatalf("metrics failed: %d", mRR.Code)
+	}
+	var metrics map[string]any
+	_ = json.Unmarshal(mRR.Body.Bytes(), &metrics)
+	if metrics["total_volume_bnt"] != "3.5" || len(metrics["series"].([]any)) != 7 {
+		t.Fatalf("unexpected metrics: %+v", metrics)
+	}
+
+	// Webhook retry: first fails with 500, then succeeds on retry, then 409 on re-retry
+	var failNext atomic.Bool
+	failNext.Store(true)
+	whSrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if failNext.Load() {
+			w.WriteHeader(http.StatusInternalServerError)
+			return
+		}
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer whSrv.Close()
+
+	ep, _ := store.CreateWebhookEndpoint(whSrv.URL, "secret_retry_test")
+	_ = store.EnqueueDelivery(ep.ID, "webhook.test", nil, time.Now().Unix()-1, "evt_retry_1", nil)
+	srv.webhooks.ProcessOnce(context.Background())
+
+	dels, _ := store.ListDeliveries(5)
+	if len(dels) == 0 || dels[0].Delivery.DeliveredAt != nil {
+		t.Fatalf("expected failed undelivered row")
+	}
+	delID := dels[0].Delivery.ID
+
+	failNext.Store(false)
+	retryRR := doAdmin("POST", "/admin/api/deliveries/"+strings.TrimSpace(jsonNumber(delID))+"/retry", nil)
+	if retryRR.Code != http.StatusOK {
+		t.Fatalf("retry failed: %d %s", retryRR.Code, retryRR.Body.String())
+	}
+	// Wait briefly for async ProcessOnce goroutine to deliver
+	for i := 0; i < 20; i++ {
+		dels, _ = store.ListDeliveries(5)
+		if dels[0].Delivery.DeliveredAt != nil {
+			break
+		}
+		time.Sleep(25 * time.Millisecond)
+	}
+	if dels[0].Delivery.DeliveredAt == nil {
+		t.Fatalf("expected delivery to succeed after retry")
+	}
+
+	// Retrying an already-delivered row must return 409
+	retryAgain := doAdmin("POST", "/admin/api/deliveries/"+jsonNumber(delID)+"/retry", nil)
+	if retryAgain.Code != http.StatusConflict {
+		t.Fatalf("expected 409 on already-delivered retry, got %d", retryAgain.Code)
+	}
+}
+
+func jsonNumber(n int64) string {
+	b, _ := json.Marshal(n)
+	return string(b)
+}

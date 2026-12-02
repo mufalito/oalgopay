@@ -2,6 +2,7 @@ import { apiFetch, copyText, escapeHTML, explorerTxURL, formatBNT, formatTime, s
 
 let currentTab = "overview";
 let invoiceStatusFilter = "";
+let metricsDays = 14;
 
 const contentEl = document.getElementById("tab-content");
 const flashEl = document.getElementById("flash");
@@ -80,8 +81,50 @@ async function loadTab(tab) {
 
 // --- Overview ---------------------------------------------------------------
 
+function renderVolumeChartSVG(series) {
+  if (!series || series.length === 0) return "";
+  const W = 760, H = 180, padL = 44, padR = 12, padT = 14, padB = 26;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const maxAtoms = Math.max(1, ...series.map((d) => d.volume_atomic || 0));
+  const step = plotW / series.length;
+  const barW = Math.max(4, Math.min(28, step * 0.62));
+
+  const gridLines = [0, 0.5, 1].map((frac) => {
+    const y = padT + plotH * (1 - frac);
+    const label = formatBNT(Math.round(maxAtoms * frac));
+    return `
+      <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#262b38" stroke-dasharray="3,3" />
+      <text x="${padL - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#8b94a7" font-size="10" font-family="monospace">${escapeHTML(label)}</text>`;
+  }).join("");
+
+  const labelEvery = Math.max(1, Math.ceil(series.length / 7));
+  const bars = series.map((d, i) => {
+    const cx = padL + step * i + step / 2;
+    const x = cx - barW / 2;
+    const h = d.volume_atomic > 0 ? Math.max(3, (d.volume_atomic / maxAtoms) * plotH) : 0;
+    const y = padT + plotH - h;
+    const dateLabel = i % labelEvery === 0 || i === series.length - 1
+      ? `<text x="${cx.toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="#8b94a7" font-size="10" font-family="monospace">${escapeHTML(d.date.slice(5))}</text>`
+      : "";
+    const tip = `${d.date}: ${d.volume_bnt} BNT (${d.confirmed_count} confirmed, ${d.created_count} created, ${d.payouts_bnt} BNT sent)`;
+    return `
+      <g>
+        <title>${escapeHTML(tip)}</title>
+        <rect x="${x.toFixed(1)}" y="${padT}" width="${barW.toFixed(1)}" height="${plotH}" fill="transparent" />
+        ${h > 0 ? `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="#aaff00" />` : `<rect x="${x.toFixed(1)}" y="${(padT + plotH - 2).toFixed(1)}" width="${barW.toFixed(1)}" height="2" rx="1" fill="#262b38" />`}
+        ${dateLabel}
+      </g>`;
+  }).join("");
+
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">${gridLines}${bars}</svg>`;
+}
+
 async function renderOverview() {
-  const data = await apiFetch("/admin/api/overview");
+  const [data, metrics] = await Promise.all([
+    apiFetch("/admin/api/overview"),
+    apiFetch(`/admin/api/metrics?days=${metricsDays}`),
+  ]);
   const node = data.node || {};
   const wallet = data.wallet || {};
   const counts = data.counts || {};
@@ -142,6 +185,23 @@ async function renderOverview() {
     ${handleHTML}
 
     <div class="card">
+      <div class="row" style="margin-bottom: 12px;">
+        <strong>Gateway Analytics (Daily Confirmed BNT)</strong>
+        <div style="display:flex; gap:6px;">
+          ${[7, 14, 30].map((d) => `<button class="btn btn-sm ${metricsDays === d ? "" : "btn-secondary"}" data-days="${d}">${d}d</button>`).join("")}
+        </div>
+      </div>
+      <div class="grid-stats" style="margin-bottom: 14px;">
+        <div class="stat"><div class="k">Total Volume</div><div class="v mono">${escapeHTML(metrics.total_volume_bnt)} <span class="small muted">BNT</span></div></div>
+        <div class="stat"><div class="k">24h Volume</div><div class="v mono">${escapeHTML(metrics.volume_24h_bnt)} <span class="small muted">BNT</span></div></div>
+        <div class="stat"><div class="k">Conversion</div><div class="v mono">${Number(metrics.conversion_rate || 0).toFixed(0)}%</div></div>
+        <div class="stat"><div class="k">Payouts Sent</div><div class="v mono">${escapeHTML(metrics.total_payouts_bnt)} <span class="small muted">BNT</span></div></div>
+        <div class="stat"><div class="k">Webhooks OK</div><div class="v mono">${Number(metrics.webhook_success_rate || 0).toFixed(0)}%</div></div>
+      </div>
+      ${renderVolumeChartSVG(metrics.series)}
+    </div>
+
+    <div class="card">
       <strong style="display:block;margin-bottom:10px;">Invoices</strong>
       <div class="grid-stats">
         ${["pending", "seen", "confirmed", "expired", "cancelled"]
@@ -159,6 +219,13 @@ async function renderOverview() {
       </form>
     </div>
   `;
+
+  contentEl.querySelectorAll("[data-days]").forEach((b) => {
+    b.onclick = () => {
+      metricsDays = Number(b.dataset.days);
+      renderOverview();
+    };
+  });
 
   document.getElementById("wallet-load-form").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -196,10 +263,11 @@ async function renderInvoices() {
     <div class="card">
       <div class="row" style="margin-bottom: 12px; flex-wrap: wrap;">
         <strong>Invoices</strong>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
           ${["", "pending", "seen", "confirmed", "expired", "cancelled"]
             .map((st) => `<button class="btn btn-sm ${invoiceStatusFilter === st ? "" : "btn-secondary"}" data-filter="${st}">${st || "All"}</button>`)
             .join("")}
+          <a class="btn btn-secondary btn-sm" href="/admin/api/invoices/export.csv${invoiceStatusFilter ? `?status=${encodeURIComponent(invoiceStatusFilter)}` : ""}">Export CSV</a>
         </div>
       </div>
       <table>
@@ -424,15 +492,16 @@ async function renderWebhooks() {
     <div class="card">
       <strong style="display:block;margin-bottom:10px;">Recent Deliveries</strong>
       <table>
-        <thead><tr><th>Event</th><th>Invoice</th><th>Attempts</th><th>Status</th><th>Delivered</th></tr></thead>
+        <thead><tr><th>Event</th><th>Invoice</th><th>Attempts</th><th>Status</th><th>Delivered</th><th>Action</th></tr></thead>
         <tbody>
-          ${dels.length === 0 ? `<tr><td colspan="5" class="muted">No deliveries yet</td></tr>` : dels.map((d) => `
+          ${dels.length === 0 ? `<tr><td colspan="6" class="muted">No deliveries yet</td></tr>` : dels.map((d) => `
             <tr>
               <td class="mono small">${escapeHTML(d.event)}</td>
               <td class="mono small">${escapeHTML(d.invoice_id || "—")}</td>
               <td>${d.attempts}</td>
               <td class="mono small">${d.last_status ?? "—"} ${d.last_error ? `<span class="muted">(${escapeHTML(d.last_error)})</span>` : ""}</td>
               <td class="small muted">${escapeHTML(formatTime(d.delivered_at))}</td>
+              <td>${d.delivered_at ? `<span class="badge badge-ok">Done</span>` : `<button class="btn btn-secondary btn-sm" data-retry-del="${d.id}">Retry</button>`}</td>
             </tr>`).join("")}
         </tbody>
       </table>
@@ -470,6 +539,17 @@ async function renderWebhooks() {
       renderWebhooks();
     };
   });
+  contentEl.querySelectorAll("[data-retry-del]").forEach((b) => {
+    b.onclick = async () => {
+      try {
+        await apiFetch(`/admin/api/deliveries/${b.dataset.retryDel}/retry`, { method: "POST" });
+        showFlash("ok", "Delivery queued for immediate retry.");
+        setTimeout(() => renderWebhooks(), 600);
+      } catch (err) {
+        showFlash("err", escapeHTML(err.message));
+      }
+    };
+  });
 }
 
 // --- Send / Payouts ---------------------------------------------------------
@@ -488,7 +568,10 @@ async function renderSend() {
     </div>
 
     <div class="card">
-      <strong style="display:block;margin-bottom:10px;">Payout History</strong>
+      <div class="row" style="margin-bottom: 10px;">
+        <strong>Payout History</strong>
+        <a class="btn btn-secondary btn-sm" href="/admin/api/payouts/export.csv">Export CSV</a>
+      </div>
       <table>
         <thead><tr><th>ID</th><th>Amount</th><th>Recipient</th><th>TxID / Error</th><th>Time</th></tr></thead>
         <tbody>

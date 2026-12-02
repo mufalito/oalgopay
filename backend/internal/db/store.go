@@ -428,6 +428,130 @@ func (s *Store) UpdateDelivery(id int64, attempts int, lastStatus *int, lastErro
 	return err
 }
 
+// RetryDelivery resets an undelivered webhook row so the dispatcher sends it
+// immediately. Returns false if the delivery does not exist or was already delivered.
+func (s *Store) RetryDelivery(id int64) (bool, error) {
+	res, err := s.DB.Exec(`
+		UPDATE webhook_deliveries
+		SET attempts = 0, next_attempt_at = ?, last_error = NULL
+		WHERE id = ? AND delivered_at IS NULL`,
+		time.Now().Unix(), id,
+	)
+	if err != nil {
+		return false, err
+	}
+	n, _ := res.RowsAffected()
+	return n > 0, nil
+}
+
+type DailyMetric struct {
+	Date           string `json:"date"`
+	VolumeAtomic   int64  `json:"volume_atomic"`
+	ConfirmedCount int    `json:"confirmed_count"`
+	CreatedCount   int    `json:"created_count"`
+	PayoutsAtomic  int64  `json:"payouts_atomic"`
+	PayoutsCount   int    `json:"payouts_count"`
+}
+
+type MetricsSummary struct {
+	TotalVolumeAtomic   int64         `json:"total_volume_atomic"`
+	Volume24hAtomic     int64         `json:"volume_24h_atomic"`
+	TotalPayoutsAtomic  int64         `json:"total_payouts_atomic"`
+	ConfirmedCount      int           `json:"confirmed_count"`
+	ExpiredCount        int           `json:"expired_count"`
+	DeliveriesTotal     int           `json:"deliveries_total"`
+	DeliveriesSucceeded int           `json:"deliveries_succeeded"`
+	Series              []DailyMetric `json:"series"`
+}
+
+func (s *Store) GetMetrics(days int) (*MetricsSummary, error) {
+	if days < 1 {
+		days = 14
+	}
+	if days > 90 {
+		days = 90
+	}
+	now := time.Now().UTC()
+	todayStart := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, time.UTC)
+	windowStart := todayStart.AddDate(0, 0, -(days - 1))
+
+	m := &MetricsSummary{}
+	_ = s.DB.QueryRow(`SELECT COALESCE(SUM(paid_atomic), 0), COUNT(*) FROM invoices WHERE status = 'confirmed'`).
+		Scan(&m.TotalVolumeAtomic, &m.ConfirmedCount)
+	_ = s.DB.QueryRow(`SELECT COALESCE(SUM(paid_atomic), 0) FROM invoices WHERE status = 'confirmed' AND COALESCE(confirmed_at, created_at) >= ?`,
+		now.Unix()-86400).Scan(&m.Volume24hAtomic)
+	_ = s.DB.QueryRow(`SELECT COUNT(*) FROM invoices WHERE status = 'expired'`).
+		Scan(&m.ExpiredCount)
+	_ = s.DB.QueryRow(`SELECT COALESCE(SUM(amount_atomic), 0) FROM payouts WHERE txid IS NOT NULL`).
+		Scan(&m.TotalPayoutsAtomic)
+	_ = s.DB.QueryRow(`SELECT COUNT(*), COALESCE(SUM(CASE WHEN delivered_at IS NOT NULL THEN 1 ELSE 0 END), 0) FROM webhook_deliveries`).
+		Scan(&m.DeliveriesTotal, &m.DeliveriesSucceeded)
+
+	byDate := make(map[string]*DailyMetric, days)
+	series := make([]DailyMetric, days)
+	for i := 0; i < days; i++ {
+		d := windowStart.AddDate(0, 0, i).Format("2006-01-02")
+		series[i] = DailyMetric{Date: d}
+		byDate[d] = &series[i]
+	}
+
+	startUnix := windowStart.Unix()
+	if rows, err := s.DB.Query(`
+		SELECT date(created_at, 'unixepoch') AS d, COUNT(*)
+		FROM invoices WHERE created_at >= ?
+		GROUP BY d`, startUnix); err == nil {
+		for rows.Next() {
+			var d string
+			var n int
+			if rows.Scan(&d, &n) == nil {
+				if cell, ok := byDate[d]; ok {
+					cell.CreatedCount = n
+				}
+			}
+		}
+		rows.Close()
+	}
+
+	if rows, err := s.DB.Query(`
+		SELECT date(COALESCE(confirmed_at, created_at), 'unixepoch') AS d, COUNT(*), COALESCE(SUM(paid_atomic), 0)
+		FROM invoices WHERE status = 'confirmed' AND COALESCE(confirmed_at, created_at) >= ?
+		GROUP BY d`, startUnix); err == nil {
+		for rows.Next() {
+			var d string
+			var n int
+			var vol int64
+			if rows.Scan(&d, &n, &vol) == nil {
+				if cell, ok := byDate[d]; ok {
+					cell.ConfirmedCount = n
+					cell.VolumeAtomic = vol
+				}
+			}
+		}
+		rows.Close()
+	}
+
+	if rows, err := s.DB.Query(`
+		SELECT date(created_at, 'unixepoch') AS d, COUNT(*), COALESCE(SUM(amount_atomic), 0)
+		FROM payouts WHERE txid IS NOT NULL AND created_at >= ?
+		GROUP BY d`, startUnix); err == nil {
+		for rows.Next() {
+			var d string
+			var n int
+			var vol int64
+			if rows.Scan(&d, &n, &vol) == nil {
+				if cell, ok := byDate[d]; ok {
+					cell.PayoutsCount = n
+					cell.PayoutsAtomic = vol
+				}
+			}
+		}
+		rows.Close()
+	}
+
+	m.Series = series
+	return m, nil
+}
+
 func (s *Store) ListDeliveries(limit int) ([]*DeliveryWithEndpoint, error) {
 	if limit <= 0 {
 		limit = 50
