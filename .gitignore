@@ -1,28 +1,18 @@
-# --- secrets & keys — NEVER commit ---
+# Secrets & runtime data
 config.json
-shop.wallet.dat
-shop.wallet.pw
-*.wallet.dat
-*.wallet.pw
 data/
-
-# --- node binaries (download per docs/INSTALL.md, ~40MB) ---
-bin/*.zip
-bin/blocknet-*
-bin/SHA256SUMS.txt
-
-# --- python ---
 wallets/
-__pycache__/
-*.pyc
-.pytest_cache/
-.ruff_cache/
+*.wallet
+*.wallet.*
 
-# --- runtime / editors ---
-*.log
+# Binaries & build artifacts
+bin/
+backend/data/
+*.db
+*.db-shm
+*.db-wal
+
+# OS / editor
 .DS_Store
 .idea/
 .vscode/
-
-# --- tailwind build artifacts ---
-node_modules/

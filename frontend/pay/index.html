@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pay with Blocknet — OalgoPay</title>
+  <link rel="stylesheet" href="/shared/styles.css" />
+</head>
+<body>
+  <div class="pay-container">
+    <div class="header">
+      <div class="brand"><span class="brand-dot"></span>OalgoPay</div>
+      <span id="status-badge" class="badge badge-pending">loading…</span>
+    </div>
+
+    <div id="error-box" class="banner banner-err hidden"></div>
+
+    <div id="pay-card" class="card hidden">
+      <div class="row">
+        <div>
+          <div id="inv-label" class="muted small"></div>
+          <div style="font-size: 1.75rem; font-weight: 700; margin-top: 2px;">
+            <span id="inv-amount"></span> <span class="muted" style="font-size: 1rem;">BNT</span>
+          </div>
+        </div>
+        <div style="text-align: right;">
+          <div class="muted small">Expires</div>
+          <div id="countdown" class="mono small">—</div>
+        </div>
+      </div>
+
+      <div id="qr-section" class="qr-wrap">
+        <img id="qr-img" alt="Blocknet payment QR code" />
+      </div>
+
+      <div class="field">
+        <label>Recipient</label>
+        <div class="copy-row">
+          <span id="inv-display" class="mono small break-all"></span>
+          <button id="copy-addr" class="btn btn-secondary btn-sm" type="button">Copy</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Amount (BNT)</label>
+        <div class="copy-row">
+          <span id="inv-amount-copy" class="mono small"></span>
+          <button id="copy-amt" class="btn btn-secondary btn-sm" type="button">Copy</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Memo (required for automatic matching)</label>
+        <div class="copy-row">
+          <span id="inv-memo" class="mono small"></span>
+          <button id="copy-memo" class="btn btn-secondary btn-sm" type="button">Copy</button>
+        </div>
+      </div>
+
+      <div id="action-buttons" style="display: flex; gap: 10px; margin-top: 16px;">
+        <a id="open-wallet" class="btn" style="flex: 1;" href="#">Open in Wallet</a>
+        <a id="bntpay-link" class="btn btn-secondary" style="flex: 1;" target="_blank" rel="noopener" href="#">bntpay.com</a>
+      </div>
+    </div>
+
+    <div id="status-card" class="card hidden">
+      <div class="row" style="margin-bottom: 10px;">
+        <strong>Payment Status</strong>
+        <span id="conf-progress" class="mono small muted"></span>
+      </div>
+      <div id="status-notes"></div>
+      <div id="payments-list" class="small"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/pay/pay.js"></script>
+</body>
+</html>

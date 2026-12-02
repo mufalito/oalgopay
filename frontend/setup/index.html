@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>First-Run Setup — OalgoPay</title>
+  <link rel="stylesheet" href="/shared/styles.css" />
+</head>
+<body>
+  <div class="setup-container">
+    <div class="header">
+      <div class="brand"><span class="brand-dot"></span>OalgoPay Setup</div>
+      <span class="badge badge-pending">Setup Mode</span>
+    </div>
+
+    <div id="setup-result"></div>
+
+    <form id="setup-form" class="card">
+      <div class="row" style="margin-bottom: 12px;">
+        <h3 style="margin: 0;">1. Blocknet Core Connection</h3>
+        <button id="check-btn" class="btn btn-secondary btn-sm" type="button">Re-test Connection</button>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Core API Base URL</label><input id="api_base" name="api_base" required /></div>
+        <div class="field"><label>Core Data Directory (api.cookie)</label><input id="datadir" name="datadir" required /></div>
+      </div>
+      <div id="check-results" style="margin-bottom: 14px;"></div>
+
+      <h3 style="margin: 20px 0 12px 0;">2. Credentials &amp; Public URL</h3>
+      <div class="grid-2">
+        <div class="field">
+          <label>Admin Password (min 8 chars, hashed at rest)</label>
+          <div style="display:flex; gap:6px;">
+            <input id="admin_password" name="admin_password" type="password" class="mono" required />
+            <button id="toggle-pw" class="btn btn-secondary btn-sm" type="button">Show</button>
+            <button id="copy-pw" class="btn btn-secondary btn-sm" type="button">Copy</button>
+            <button id="regen-pw" class="btn btn-secondary btn-sm" type="button">New</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Public Base URL</label>
+          <input id="public_base_url" name="public_base_url" placeholder="https://pay.example.com" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Initial Merchant API Token (min 16 chars)</label>
+        <div style="display:flex; gap:6px;">
+          <input id="api_token" name="api_token" class="mono" required />
+          <button id="copy-tok" class="btn btn-secondary btn-sm" type="button">Copy</button>
+          <button id="regen-tok" class="btn btn-secondary btn-sm" type="button">New</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Initial Payouts API Key (optional — can also generate later in Admin)</label>
+        <input id="payout_api_key" name="payout_api_key" class="mono" placeholder="Leave blank to disable payouts API for now" />
+      </div>
+
+      <h3 style="margin: 20px 0 12px 0;">3. Payment Defaults</h3>
+      <div class="grid-2">
+        <div class="field"><label>Confirmations Required (1–20)</label><input id="confirmations_required" name="confirmations_required" type="number" min="1" max="20" value="10" /></div>
+        <div class="field"><label>Expiry Minutes (1–10080)</label><input id="expiry_minutes" name="expiry_minutes" type="number" min="1" max="10080" value="60" /></div>
+        <div class="field"><label>Display Handle (optional)</label><input id="display_handle" name="display_handle" placeholder="$myshop" /></div>
+        <div class="field"><label>Initial Webhook URL (optional)</label><input id="webhook_url" name="webhook_url" placeholder="https://shop.example/webhook" /></div>
+      </div>
+
+      <details id="wallet-details" style="margin-top: 12px;">
+        <summary class="small muted" style="cursor: pointer; margin-bottom: 10px;">
+          Optional: Load wallet on core (one-shot, password never stored)
+        </summary>
+        <div class="grid-2">
+          <div class="field"><label>Wallet File Path</label><input id="wallet_path" name="wallet_path" placeholder="/wallets/shop.wallet" /></div>
+          <div class="field"><label>Wallet Password</label><input id="wallet_password" name="wallet_password" type="password" /></div>
+        </div>
+      </details>
+
+      <button id="submit-btn" class="btn" style="width: 100%; margin-top: 16px;" type="submit">Complete Setup</button>
+    </form>
+  </div>
+
+  <script type="module" src="/setup/setup.js"></script>
+</body>
+</html>

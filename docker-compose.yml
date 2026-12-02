@@ -5,10 +5,8 @@ services:
     build:
       context: .
       args:
-        # bake the running version into the image (logs print it at startup):
-        # OALGOPAY_VERSION="$(git describe --tags --always --dirty)" docker compose build
-        OALGOPAY_VERSION: ${OALGOPAY_VERSION:-unknown}
-    image: oalgopay        # gateway pins this name — keep the tag, or it runs a stale image
+        OALGOPAY_VERSION: ${OALGOPAY_VERSION:-1.0.0}
+    image: oalgopay
     restart: unless-stopped
     entrypoint: ["/app/bin/blocknet-core-amd64-linux"]
     command: ["--api", "0.0.0.0:18512", "--data", "/app/data/blocknet"]
@@ -16,7 +14,7 @@ services:
       - oalgopay-data:/app/data
       - ./wallets:/wallets
     ports:
-      - "28080:28080"   # p2p (optional, helps sync/relay)
+      - "28080:28080"
 
   gateway:
     image: oalgopay
@@ -24,15 +22,11 @@ services:
     depends_on:
       - core
     environment:
-      # the compose network is private; the wizard must stay reachable
-      # through the published port, so it may bind all interfaces unconfigured
       OALGOPAY_UNCONFIGURED_BIND: 0.0.0.0
-      # opt-in wallet auto-reload after core restarts (which unload the
-      # wallet) — mount the password file read-only and uncomment:
       # OALGOPAY_WALLET_PASSWORD_FILE: /run/secrets/wallet.pw
     volumes:
-      - oalgopay-data:/app/data          # shared: api.cookie + chain live here
-      - ./config.json:/app/config.json   # cp config.example.json config.json first
+      - oalgopay-data:/app/data
+      - ./config.json:/app/config.json
       # - ./wallets/shop.wallet.pw:/run/secrets/wallet.pw:ro
     ports:
       - "8096:8096"

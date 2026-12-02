@@ -1,224 +1,59 @@
-<h1 align="center">OalgoPay</h1>
+# OalgoPay (Go)
 
-<p align="center">
-  Self-hosted Blocknet (BNT) payment gateway.<br>
-  Merchant API · hosted pay page · signed webhooks · admin panel.<br><br>
-  <img src="https://img.shields.io/badge/network-Blocknet%20Mainnet-aaff00?style=flat-square&labelColor=000">
-  <img src="https://img.shields.io/badge/python-3.14-aaff00?style=flat-square&labelColor=000">
-  <img src="https://img.shields.io/badge/license-MIT-aaff00?style=flat-square&labelColor=000">
-  <img src="https://img.shields.io/badge/platform-Linux%20x86__64-aaff00?style=flat-square&labelColor=000">
-</p>
+Self-hosted Blocknet (BNT) payment gateway written in Go with a decoupled zero-build frontend.
 
-<p align="center">
-  <img src="docs/img/pay-page.png" width="400" alt="OalgoPay hosted pay page">
-  <img src="docs/img/admin-overview.png" width="440" alt="OalgoPay admin panel">
-  <br>
-  <img src="docs/img/admin-invoices.png" width="440" alt="Invoices with pay links and creation banner">
-  <img src="docs/img/admin-api-keys.png" width="440" alt="API key management">
-</p>
-
----
-
-## What is this?
-
-OalgoPay turns a [Blocknet](https://github.com/blocknetprivacy) node into a
-payment processor you fully control: create invoices from your shop, give
-customers a clean hosted pay page (QR, `blocknet://` one-tap, bntpay.com
-link), watch the chain for their payment, and get cryptographically signed
-webhooks the moment money is seen and confirmed. No third party, no custody —
-your node, your wallet, your gateway.
-
-```
-Blocknet core (headless) ──api.cookie──▶ watcher (SSE + poll) ──▶ SQLAlchemy (SQLite default)
-                                                │
-              merchant REST API ◀────────────── ┴──▶ signed webhooks ──▶ your shop
-              hosted pay page (/pay/{id}, QR)
-              admin panel (/admin)
-```
-
-Storage is SQLite at `data/gateway.db` by default (WAL). Point the
-`database_url` config key — or the `OALGOPAY_DATABASE_URL` env var — at
-another SQLAlchemy URL (e.g. PostgreSQL) to move it; schema migrations run
-automatically on boot either way.
+- **100% drop-in compatible** with [blocknetfaucet](https://github.com/mufalito/blocknetfaucet), existing `config.json`, and existing `data/gateway.db` SQLite databases.
+- **Pure-Go single binary** (`CGO_ENABLED=0`, `modernc.org/sqlite`, stdlib `net/http`, `crypto/ed25519`, `crypto/pbkdf2`, `log/slog`).
+- **Decoupled architecture**: `backend/` (JSON REST API + SSE + background workers) and `frontend/` (vanilla HTML/ES modules/CSS for `/pay/{id}`, `/p/{slug}`, `/admin`, `/setup`, and `widget.js`).
 
 ## Features
 
-| | |
-|---|---|
-| **Invoices** | `INV-` ids double as payment memos; BNT or atomic amounts (≤ 8 dp); labels + arbitrary metadata; forward-only lifecycle `pending → seen → confirmed` (+ `expired`, `cancelled`) |
-| **Pay page** | QR of the `blocknet://` URI, copy buttons, live status, countdown, "Open in Wallet", bntpay.com link, blocknet explorer links on payments — htmx-polled, no page reloads |
-| **Matching** | memo-first; optional exact-amount fallback (oldest unpaid invoice); idempotent by txid+output; overpaid / underpaid / late-payment flags |
-| **Webhooks** | `payment.seen`, `invoice.confirmed`, `invoice.expired` (+ manual resend, test pings); `event_id` for dedupe, `previous_status` for transitions; HMAC-SHA256 signatures with timestamp binding; retries 30 s → 2 h |
-| **Admin panel** | node/wallet/handle health, invoice CRUD + manual confirm, webhook management + delivery log, manual payouts with audit trail, API key management, live settings |
-| **Setup wizard** | first run at `/setup`: detects your core, live-tests the connection, generates secrets — no config editing required |
-| **Payouts API** | separate payouts key + `POST /api/v1/payouts` with client idempotency keys — retry-safe automation that can never double-pay |
-| **Sign-in API** | `auth` key + `POST /api/v1/auth/challenge|verify` — "Sign in with Blocknet wallet" for your other services, without hosting their own node |
-| **API keys** | panel-managed merchant/payouts/auth credentials — hashed at rest, revocable, shown once; kind isolation (invoice keys ≠ coin-movement keys ≠ sign-in keys) |
-| **API docs** | OpenAPI at `/docs` + `/redoc`, typed schemas, working Authorize button |
-| **Examples** | three FastAPI demos in `examples/` — digital goods shop, API credit top-up, automated payouts |
-| **Self-contained** | one directory: app, core binary, chain data, wallet. Nothing phones home. |
+- **Merchant Invoices API** (`POST/GET /api/v1/invoices`, `POST /api/v1/invoices/{id}/cancel`): exact integer BNT↔atomic arithmetic (≤ 8 dp), `INV-` memo matching, height-guarded exact-amount fallback, `blocknet://` URIs, `bntpay.com` links, and SVG QR codes.
+- **Reusable Payment Links** (`/p/{slug}`, `GET/POST/DELETE /api/v1/payment_links`): fixed-price items or open-amount tips/donations that instantiate fresh `INV-...` invoices on checkout.
+- **Embeddable Checkout Widget** (`/widget.js`): drop-in modal checkout (`data-oalgopay-invoice`, `data-oalgopay-link`, or `OalgoPay.open()` / `OalgoPay.openLink()`) with `postMessage` status callbacks.
+- **Payouts API** (`POST/GET /api/v1/payouts`): isolated `payouts` API key + atomic `idempotency_key` reservation so concurrent retries can never double-spend.
+- **Wallet Sign-In Verification API** (`POST /api/v1/auth/challenge`, `POST /api/v1/auth/verify`): isolated `auth` API key for "Sign in with Blocknet wallet" in external apps like `blocknetfaucet`.
+- **Signed Webhooks**: `payment.seen`, `invoice.confirmed`, `invoice.expired` signed with `X-OalgoPay-Signature: t=<unix>,v1=<hex>` and 5-step exponential retry (`30s` → `2h`).
+- **Live SSE Updates**: instant pay-page updates for `seen`, confirmation ticks (`1/N → 2/N → …`), and `confirmed`, with anti-double-pay UI controls.
+- **Security**: PBKDF2-SHA256 hashed admin password at rest (with legacy plaintext `config.json` compatibility), `/admin/login` IP lockout, opt-in `trust_proxy_headers`, loopback-bound setup mode, and zero wallet key custody.
 
-## Quick start
-
-1. Install [uv](https://docs.astral.sh/uv/) and Python 3.14+, then:
-
-   ```bash
-   uv sync
-   uv run run.py
-   ```
-
-   Prefer Docker? `cp config.example.json config.json && docker compose up -d --build`
-   — core + gateway containers, wallet flow included ([docs/DOCKER.md](docs/DOCKER.md)).
-
-2. Open `http://localhost:8096` — the [setup wizard](docs/INSTALL.md) walks
-   you through the rest: core address, secrets (generated for you),
-   public URL, payment defaults.
-
-3. Start (or point at) a Blocknet core and load your wallet — the wizard's
-   connection test tells you exactly what's missing.
-
-<p align="center">
-  <img src="docs/img/setup-wizard.png" width="420" alt="OalgoPay first-run setup wizard">
-</p>
-
-> **Core binary:** download the daemon-only build that matches your chain
-> data from [blocknetprivacy/core](https://github.com/blocknetprivacy/core)
-> releases (verify against `SHA256SUMS.txt`) — see [bin/README.md](bin/README.md).
-
-### Create your first invoice
+## Quick Start
 
 ```bash
-TOKEN=…   # a merchant API key (admin panel → API keys tab)
+# Build static binary & run
+make build
+./bin/gateway
 
-curl -s -X POST localhost:8096/api/v1/invoices \
-  -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
-  -d '{"amount_bnt":"12.5", "label":"order 1001", "metadata":{"cart_id":1001}}'
+# Or run directly
+make run
+
+# Run full test suite with race detector
+make test
 ```
 
-The response carries everything you need: `pay_url` (the link to give the
-customer), the `blocknet://` URI, a bntpay.com checkout, and the QR. Full
-reference: **`/docs`** on your running gateway, or [docs/API.md](docs/API.md).
+Open `http://127.0.0.1:8096/setup` on first run (or copy `config.example.json` to `config.json` and edit it).
 
-### Send your first payout
+### Embed Checkout on Any Page
 
-Payouts use a **separate API key** — not the merchant token above. This is
-deliberate: apps that create invoices cannot move coins. You need a
-`payouts` key from the admin panel (**API keys** tab → Generate → kind:
-`payouts`). It's shown once — store it securely.
-
-```bash
-PK=…   # payouts API key (admin panel → API keys → kind: payouts)
-
-curl -s -X POST localhost:8096/api/v1/payouts \
-  -H "Authorization: Bearer $PK" -H 'Content-Type: application/json' \
-  -d '{"address":"ADDRESS…", "amount_bnt":"1.25", "memo":"withdrawal #77",
-       "idempotency_key":"withdraw-77"}'
+```html
+<script src="https://pay.yoursite.com/widget.js"></script>
+<button data-oalgopay-invoice="INV-ABCDEFGH">Pay with BNT</button>
+<button data-oalgopay-link="donate">Donate BNT</button>
 ```
 
-**The `idempotency_key` is what makes this safe for automation** — it's
-your own identifier for this payout. If your script retries (network
-timeout, crash, deploy), sending the exact same request returns the
-original result with `"replayed": true` instead of sending coins twice.
-Use a unique key per logical payout (e.g. `withdraw-{user_id}-{timestamp}`).
+## Architecture
 
-```json
-{
-  "txid": "876c6f6d…",
-  "amount_atomic": 125000000,
-  "fee_atomic": 69370,
-  "idempotency_key": "withdraw-77",
-  "replayed": false
-}
-```
-
-Check status and history:
-
-```bash
-curl -s -H "Authorization: Bearer $PK" localhost:8096/api/v1/payouts?limit=10
-curl -s -H "Authorization: Bearer $PK" localhost:8096/api/v1/payouts/4
-```
-
-### Verify your first wallet sign-in
-
-Sign-in verification uses a **separate `auth` API key** — server-to-server
-only, never in browser code. This is what lets your *other* services (faucet,
-forum, dashboard) offer "Sign in with Blocknet wallet" without hosting their
-own node. You need an `auth` key from the admin panel (**API keys** tab →
-Generate → kind: `auth`). It's shown once — store it securely.
-
-```bash
-AK=…   # auth API key (admin panel → API keys → kind: auth)
-
-# 1. mint a single-use challenge (your backend)
-curl -s -X POST localhost:8096/api/v1/auth/challenge -H "Authorization: Bearer $AK"
-# → {"nonce":"9f86d081…","message":"oalgopay:login:9f86d081…","expires_at":1793218743}
-
-# 2. show `message` to the user — their Blocknet wallet signs it
-#    ("sign message" feature)
-
-# 3. verify the address+signature pair they hand back
-curl -s -X POST localhost:8096/api/v1/auth/verify \
-  -H "Authorization: Bearer $AK" -H 'Content-Type: application/json' \
-  -d '{"nonce":"9f86d081…", "address":"ADDRESS…", "signature":"<128 hex chars>"}'
-```
-
-```json
-{"nonce": "9f86d081…", "address": "ADDRESS…", "verified": true}
-```
-
-**The `oalgopay:login:<nonce>` message is what blocks replay** — the nonce is
-globally single-use and the prefix is fixed, so a signature obtained for any
-other site's challenge can never verify here. On `verified: true`, log the
-user into *your* service (`address` is the identity); the challenge is burned
-— replaying it returns 400. A 503 means the node was unreachable and
-**nothing was consumed**: retry the same nonce. Full reference and the
-error/lockout table: [docs/API.md](docs/API.md).
-
-### Receive webhooks
-
-```json
-{
-  "event_id": "evt_ff9274aea3289f25",
-  "event": "invoice.confirmed",
-  "event_created_at": 1793329011,
-  "previous_status": "seen",
-  "invoice": { "…": "…" }
-}
-```
-
-Signed with `X-OalgoPay-Signature: t=<unix>,v1=<hex>` —
-`v1 = HMAC-SHA256(secret, "<t>." + raw_body)`. Verification snippets and the
-retry/dedupe contract: [docs/WEBHOOKS.md](docs/WEBHOOKS.md).
-
----
-
-## Documentation
-
-- [Installation & Operations](docs/INSTALL.md) — first start, systemd, backup/restore, upgrades, troubleshooting
-- [Merchant API Reference](docs/API.md) — every endpoint, schema, and error
-- [Webhooks Guide](docs/WEBHOOKS.md) — events, payloads, signature verification, testing
-- [Admin Panel Guide](docs/ADMIN.md) — invoices & matching rules, payouts, settings
-- [Persistence Internals](docs/DATABASE.md) — SQLAlchemy 2.x design notes: entities vs Core, detached instances, migrations
-- Interactive OpenAPI: `/docs` (Swagger UI) and `/redoc` on the running gateway
-
-## Security
-
-- The core API stays localhost-bound; the gateway authenticates with the
-  regenerated `api.cookie` and holds **no wallet keys** — wallet loads are
-  explicit (wizard/panel), or the opt-in `OALGOPAY_WALLET_PASSWORD_FILE`
-  auto-reload for unattended core restarts (password used once, never stored).
-- Only the admin panel's Send feature can move coins (admin session required);
-  the merchant API is create/read-only.
-- Keep `config.json`, `data/`, and `shop.wallet.*` private (600/0700) — they
-  are git-ignored by design. Serve the panel over TLS before exposing the
-  gateway beyond your LAN.
-
-## Tests
-
-```bash
-uv run python -m unittest          # or: uv run pytest
-uv run python scripts/e2e_test.py  # real-money end-to-end: pay → seen → confirmed → signed webhooks
-```
+- `backend/cmd/gateway` — binary entrypoint (`--config`, `--host`, `--port`) and graceful shutdown.
+- `backend/internal/config` — `config.json` + `OALGOPAY_*` env loader, setup-mode detection, `data/session_secret`.
+- `backend/internal/db` — pure-Go SQLite store (WAL, FK, 1:1 legacy schema compatibility, atomic payout idempotency, payment links).
+- `backend/internal/blocknet` — Blocknet core daemon REST + SSE client (`api.cookie` auth with 401 re-read & retry).
+- `backend/internal/invoices` — exact integer BNT↔atomic conversion, `INV-` ID minting, pure payment matcher, SVG QR generator.
+- `backend/internal/watcher` — 2016-block startup reconciliation, SSE consumer, adaptive 5s/60s polling, 30s expiry sweep, opt-in `OALGOPAY_WALLET_PASSWORD_FILE` auto-reload.
+- `backend/internal/webhooks` — HMAC-SHA256 signed webhook dispatcher with exponential retry.
+- `backend/internal/handle` — `blocknet.id` `$handle` resolution with stdlib Ed25519 signature verification.
+- `backend/internal/sse` — in-process pub/sub broker for real-time `/pay/{id}/events` status updates.
+- `backend/internal/api` — Merchant, Payment Links, Payouts, Sign-In, Public Pay, Admin JSON, Setup, and OpenAPI (`/docs`, `/openapi.json`) handlers.
+- `frontend/` — decoupled static UI (`pay/`, `link/`, `admin/`, `setup/`, `shared/`, `widget.js`).
 
 ## License
 

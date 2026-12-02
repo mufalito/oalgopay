@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin — OalgoPay</title>
+  <link rel="stylesheet" href="/shared/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">
+        <span class="brand-dot"></span>OalgoPay
+        <span id="version-tag" class="muted small mono"></span>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <a href="/docs" target="_blank" class="small muted">API Docs</a>
+        <button id="logout-btn" class="btn btn-secondary btn-sm hidden" type="button">Log out</button>
+      </div>
+    </div>
+
+    <div id="login-view" class="card hidden" style="max-width: 400px; margin: 48px auto;">
+      <h2 style="margin: 0 0 14px 0; font-size: 1.15rem;">Admin Sign In</h2>
+      <div id="login-error" class="banner banner-err hidden"></div>
+      <form id="login-form">
+        <div class="field">
+          <label for="admin-pw">Admin Password</label>
+          <input id="admin-pw" type="password" autocomplete="current-password" required />
+        </div>
+        <button class="btn" style="width: 100%;" type="submit">Sign In</button>
+      </form>
+    </div>
+
+    <div id="app-view" class="hidden">
+      <div class="tabs" id="nav-tabs">
+        <button class="tab-btn active" data-tab="overview">Overview</button>
+        <button class="tab-btn" data-tab="invoices">Invoices</button>
+        <button class="tab-btn" data-tab="links">Payment Links</button>
+        <button class="tab-btn" data-tab="webhooks">Webhooks</button>
+        <button class="tab-btn" data-tab="send">Send / Payouts</button>
+        <button class="tab-btn" data-tab="keys">API Keys</button>
+        <button class="tab-btn" data-tab="settings">Settings</button>
+      </div>
+      <div id="flash"></div>
+      <div id="tab-content"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/admin/admin.js"></script>
+</body>
+</html>
