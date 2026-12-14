@@ -23,9 +23,9 @@ COPY backend/ ./
 RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /out/gateway ./cmd/gateway
 
 # ---- stage 3: minimal runtime image ----------------------------------------
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 ARG OALGOPAY_VERSION=1.0.0
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates tzdata && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates tzdata libstdc++6 && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 
 COPY --from=builder /out/gateway /app/gateway
