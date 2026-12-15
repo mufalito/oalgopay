@@ -1,0 +1,2647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OalgoPay — Self-Hosted Blocknet (BNT) Payments</title>
+  <style>
+    :root {
+      /* Pastelized OalgoPay palette (derived from #0c0e12 / #14171f / #aaff00 / #38bdf8) */
+      --bg: #1d222e;
+      --bg-deep: #171b25;
+      --surface: #252b3a;
+      --surface-2: #2d3447;
+      --surface-well: #1a1f2a;
+      --border: #374056;
+      --border-hi: #48536e;
+      --text: #f2f5fa;
+      --text-2: #cad2e2;
+      --muted: #94a0b8;
+
+      --accent: #cde995;
+      --accent-hi: #e1f5b8;
+      --accent-lo: #b6d876;
+      --accent-border: #8eb34d;
+      --accent-ink: #17210b;
+
+      --sky: #a5d6f2;
+      --mint: #97dfb5;
+      --butter: #f2cf8a;
+      --rose: #eca2a2;
+
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-ui: "Lucida Grande", "Lucida Sans Unicode", Verdana, Tahoma, sans-serif;
+      --font-mono: "Consolas", "Monaco", "Liberation Mono", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      line-height: 1.58;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 75% 45% at 22% 0%, rgba(205, 233, 149, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 70% 45% at 82% 0%, rgba(165, 214, 242, 0.08) 0%, transparent 60%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.018) 0px,
+          rgba(255, 255, 255, 0.018) 1px,
+          transparent 1px,
+          transparent 16px
+        ),
+        linear-gradient(180deg, #212736 0%, #1d222e 50%, #181d27 100%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code, pre {
+      font-family: var(--font-mono);
+    }
+
+    /* ================= 2009–2011 SATIN MASTHEAD ================= */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(180deg, #31394d 0%, #272e3f 49%, #222838 51%, #282f40 100%);
+      border-bottom: 1px solid #141822;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.11),
+        0 1px 0 rgba(255, 255, 255, 0.05),
+        0 4px 14px rgba(10, 13, 20, 0.42);
+    }
+
+    .masthead-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 9px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-lockup:hover {
+      text-decoration: none;
+    }
+
+    .brand-emblem {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 1px 3px rgba(10, 14, 20, 0.45));
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      text-shadow: 0 1px 2px rgba(10, 13, 20, 0.55);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+
+    .nav-strip {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      border: 1px solid #151923;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: 0;
+      border-right: 1px solid #181d28;
+      background: linear-gradient(180deg, #353e54 0%, #2b3245 49%, #252b3c 51%, #2c3447 100%);
+      color: var(--text-2);
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: bold;
+      padding: 6px 12px;
+      cursor: pointer;
+      text-shadow: 0 -1px 0 rgba(12, 15, 22, 0.65);
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .seg-btn:last-child {
+      border-right: 0;
+    }
+    .seg-btn:hover {
+      background: linear-gradient(180deg, #3d4760 0%, #323a4f 49%, #2b3346 51%, #333c52 100%);
+      color: var(--text);
+    }
+    .seg-btn.active {
+      background: linear-gradient(180deg, var(--accent-hi) 0%, var(--accent) 49%, var(--accent-lo) 51%, var(--accent) 100%);
+      color: var(--accent-ink);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    /* ================= REFINED 2010 SATIN BUTTONS ================= */
+    .btn-gloss {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border-hi);
+      background: linear-gradient(180deg, #374057 0%, #2c3447 49%, #262d3e 51%, #2d3548 100%);
+      color: var(--text);
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      font-weight: bold;
+      text-shadow: 0 -1px 0 rgba(12, 15, 22, 0.65);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 1px 3px rgba(10, 13, 20, 0.35);
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.08s ease;
+    }
+    .btn-gloss:hover {
+      background: linear-gradient(180deg, #404b66 0%, #343d54 49%, #2d354a 51%, #353f57 100%);
+      border-color: rgba(205, 233, 149, 0.65);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .btn-gloss:active {
+      transform: translateY(1px);
+      box-shadow: inset 0 1px 3px rgba(10, 13, 20, 0.5);
+    }
+    .btn-gloss:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-gloss-primary {
+      border-color: var(--accent-border);
+      background: linear-gradient(180deg, var(--accent-hi) 0%, var(--accent) 49%, var(--accent-lo) 51%, var(--accent) 100%);
+      color: var(--accent-ink);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.72),
+        0 1px 4px rgba(10, 13, 20, 0.38);
+    }
+    .btn-gloss-primary:hover {
+      background: linear-gradient(180deg, #eaf9cb 0%, #d8f0a6 49%, #c5e386 51%, #d6ee9f 100%);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-gloss-sm {
+      padding: 4px 10px;
+      font-size: 11px;
+      border-radius: 5px;
+    }
+
+    /* ================= PAGE SHELL ================= */
+    .desk-shell {
+      max-width: 1060px;
+      margin: 22px auto 44px;
+      padding: 0 18px;
+    }
+
+    /* ================= 1. TELLER'S CLEARING WINDOW ================= */
+    .teller-window {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: stretch;
+      margin-bottom: 30px;
+    }
+
+    /* Left Dossier Sheet */
+    .dossier-sheet {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 8px 24px rgba(10, 13, 20, 0.34);
+      overflow: hidden;
+    }
+
+    .dossier-ribbon-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 18px;
+      background: linear-gradient(180deg, #2e3548 0%, #262c3d 100%);
+      border-bottom: 1px solid var(--border);
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .stamp-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .stamp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border-hi);
+      background: linear-gradient(180deg, #323a4f 0%, #262d3e 100%);
+      color: var(--text-2);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: bold;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .dot-enamel {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      background: radial-gradient(circle at 32% 30%, #f0fad6 0%, var(--accent) 68%, #7fa33c 100%);
+      box-shadow: 0 0 6px rgba(205, 233, 149, 0.55);
+    }
+
+    .dossier-body {
+      padding: 22px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .dossier-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--sky);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+
+    .dossier-headline {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      line-height: 1.15;
+      font-weight: normal;
+      color: var(--text);
+      margin: 0 0 13px;
+      letter-spacing: -0.02em;
+    }
+
+    .dossier-headline em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .dossier-lead {
+      font-size: 13.5px;
+      color: var(--text-2);
+      margin: 0 0 18px;
+      line-height: 1.62;
+    }
+
+    /* Tactile 4-Mode Use-Case Dial */
+    .dial-box {
+      background: var(--surface-well);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 18px;
+      box-shadow: inset 0 1px 4px rgba(10, 13, 20, 0.45);
+    }
+
+    .dial-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
+      font-size: 10px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .dial-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .dial-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 7px 6px;
+      background: linear-gradient(180deg, #30384c 0%, #252b3b 100%);
+      color: var(--text-2);
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+      text-shadow: 0 -1px 0 rgba(10, 13, 20, 0.55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: border-color 0.12s ease, color 0.12s ease;
+    }
+    .dial-btn:hover {
+      border-color: rgba(205, 233, 149, 0.55);
+      color: var(--text);
+    }
+    .dial-btn.active {
+      border-color: var(--accent-border);
+      background: linear-gradient(180deg, var(--accent-hi) 0%, var(--accent) 49%, var(--accent-lo) 51%, var(--accent) 100%);
+      color: var(--accent-ink);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .dial-readout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 11px 13px;
+      font-size: 12px;
+      color: var(--text-2);
+      line-height: 1.55;
+    }
+
+    .dial-readout-title {
+      font-weight: bold;
+      color: var(--text);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .route-chip {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      background: rgba(205, 233, 149, 0.12);
+      border: 1px solid rgba(205, 233, 149, 0.34);
+      color: var(--accent);
+      padding: 1px 7px;
+      border-radius: 4px;
+    }
+
+    .dossier-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .ledger-facts {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px dashed var(--border-hi);
+      padding-top: 13px;
+      gap: 12px;
+    }
+
+    .ledger-fact-label {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .ledger-fact-val {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: bold;
+      color: var(--text);
+    }
+
+    /* ================= RIGHT COLUMN: LIVE CLEARING TRAY ================= */
+    .clipboard-tray {
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #2c3346 0%, #232938 100%);
+      border: 1px solid var(--border-hi);
+      border-radius: 8px;
+      padding: 13px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.09),
+        0 8px 24px rgba(10, 13, 20, 0.36);
+    }
+
+    .clipboard-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .clipboard-label {
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 0.03em;
+      color: var(--text);
+      text-shadow: 0 -1px 0 rgba(10, 13, 20, 0.65);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      border: 1px solid #161a24;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .mode-pill {
+      appearance: none;
+      border: 0;
+      border-right: 1px solid #181d28;
+      background: linear-gradient(180deg, #343d52 0%, #272e3f 100%);
+      color: var(--muted);
+      font-family: var(--font-ui);
+      font-size: 10.5px;
+      font-weight: bold;
+      padding: 4px 9px;
+      cursor: pointer;
+    }
+    .mode-pill:last-child {
+      border-right: 0;
+    }
+    .mode-pill:hover {
+      color: var(--text);
+    }
+    .mode-pill.active {
+      background: linear-gradient(180deg, var(--accent-hi) 0%, var(--accent) 50%, var(--accent-lo) 100%);
+      color: var(--accent-ink);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    /* Clearing slip panel */
+    .clearing-slip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      box-shadow: 0 3px 10px rgba(10, 13, 20, 0.3);
+      overflow: hidden;
+    }
+
+    .slip-head {
+      background: linear-gradient(180deg, #2e3548 0%, #252b3b 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .slip-id-block {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .slip-route {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: bold;
+      color: var(--accent);
+    }
+
+    .slip-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 12px;
+      border: 1px solid var(--border-hi);
+      background: linear-gradient(180deg, #30374b 0%, #242a39 100%);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: bold;
+      color: var(--text-2);
+      text-transform: uppercase;
+    }
+
+    .led-bulb {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #e0f3fd, var(--sky));
+      box-shadow: 0 0 5px rgba(165, 214, 242, 0.5);
+    }
+    .status-badge.seen .led-bulb,
+    .status-badge.confirming .led-bulb {
+      background: radial-gradient(circle at 32% 30%, #fff0cc, var(--butter));
+      box-shadow: 0 0 6px rgba(242, 207, 138, 0.65);
+      animation: pulseLed 1s infinite alternate;
+    }
+    .status-badge.confirmed .led-bulb {
+      background: radial-gradient(circle at 32% 30%, #dcf7e7, var(--mint));
+      box-shadow: 0 0 6px rgba(151, 223, 181, 0.65);
+    }
+    .status-badge.expired .led-bulb {
+      background: radial-gradient(circle at 32% 30%, #fae0e0, var(--rose));
+      box-shadow: 0 0 6px rgba(236, 162, 162, 0.65);
+    }
+
+    @keyframes pulseLed {
+      from { opacity: 0.55; }
+      to { opacity: 1; }
+    }
+
+    .slip-body {
+      padding: 14px;
+    }
+
+    .slip-top-grid {
+      display: grid;
+      grid-template-columns: 114px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+      margin-bottom: 12px;
+    }
+
+    .qr-well {
+      background: var(--surface-well);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 7px;
+      text-align: center;
+      box-shadow: inset 0 1px 3px rgba(10, 13, 20, 0.45);
+    }
+
+    .qr-well svg {
+      width: 98px;
+      height: 98px;
+      display: block;
+      margin: 0 auto 5px;
+      border-radius: 3px;
+    }
+
+    .qr-caption {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--muted);
+    }
+
+    .slip-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .field-label {
+      font-size: 9.5px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .input-2010 {
+      width: 100%;
+      padding: 5px 9px;
+      border: 1px solid var(--border);
+      border-top-color: #141822;
+      border-radius: 4px;
+      background: var(--surface-well);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      box-shadow: inset 0 1px 3px rgba(10, 13, 20, 0.5);
+    }
+    .input-2010:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: inset 0 1px 3px rgba(10, 13, 20, 0.5), 0 0 0 2px rgba(205, 233, 149, 0.22);
+    }
+
+    .atomic-readout {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--accent);
+      background: rgba(205, 233, 149, 0.09);
+      border: 1px solid rgba(205, 233, 149, 0.28);
+      border-radius: 4px;
+      padding: 4px 8px;
+    }
+
+    .uri-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 11px;
+    }
+
+    .uri-box {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--sky);
+      background: var(--surface-well);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 5px 8px;
+    }
+
+    /* Classic 2010 candy-striped progress meter in pastel pistachio */
+    .conf-meter-wrap {
+      margin-bottom: 11px;
+    }
+
+    .conf-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-family: var(--font-mono);
+    }
+
+    .candy-track {
+      height: 14px;
+      border-radius: 7px;
+      background: linear-gradient(180deg, #141822 0%, #1d2230 100%);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 4px rgba(10, 13, 20, 0.65);
+      overflow: hidden;
+    }
+
+    .candy-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 6px;
+      background-color: var(--accent);
+      background-image:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.06) 50%, rgba(16, 24, 10, 0.18) 100%),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(23, 33, 11, 0.16) 0px,
+          rgba(23, 33, 11, 0.16) 7px,
+          transparent 7px,
+          transparent 14px
+        );
+      background-size: 100% 100%, 28px 28px;
+      transition: width 0.35s ease;
+    }
+
+    .candy-fill.animating {
+      animation: candySlide 0.85s linear infinite;
+    }
+
+    .candy-fill.confirmed {
+      background-color: var(--mint);
+    }
+
+    .candy-fill.expired {
+      background-color: var(--rose);
+    }
+
+    @keyframes candySlide {
+      from { background-position: 0 0, 0 0; }
+      to { background-position: 0 0, 28px 0; }
+    }
+
+    .antidouble-banner {
+      display: none;
+      margin-bottom: 10px;
+      padding: 6px 10px;
+      border-radius: 4px;
+      border: 1px solid rgba(205, 233, 149, 0.35);
+      background: rgba(205, 233, 149, 0.09);
+      color: var(--text);
+      font-size: 11px;
+    }
+    .antidouble-banner strong {
+      color: var(--accent);
+    }
+    .antidouble-banner.visible {
+      display: block;
+    }
+
+    .slip-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-hi);
+    }
+
+    /* Perforated Wire Tape */
+    .wire-tape {
+      margin-top: 10px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-well);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .wire-tape-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      background: linear-gradient(180deg, #2b3245 0%, #232938 100%);
+      border-bottom: 1px dashed var(--border-hi);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .wire-log {
+      margin: 0;
+      padding: 9px 11px;
+      min-height: 112px;
+      max-height: 150px;
+      overflow-y: auto;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      line-height: 1.52;
+      color: var(--accent);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* ================= SECTION HEADERS ================= */
+    .section-band {
+      margin-bottom: 30px;
+    }
+
+    .section-banner {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--border-hi);
+      box-shadow: 0 1px 0 rgba(205, 233, 149, 0.14);
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: normal;
+      color: var(--text);
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .section-note {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* ================= 2. SIX-DRAWER FILING CABINET ================= */
+    .folder-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding-left: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .folder-tab {
+      appearance: none;
+      border: 1px solid var(--border);
+      border-bottom: 0;
+      border-radius: 6px 6px 0 0;
+      padding: 7px 14px 6px;
+      background: linear-gradient(180deg, #2d3448 0%, #232938 100%);
+      color: var(--muted);
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      font-weight: bold;
+      cursor: pointer;
+      text-shadow: 0 -1px 0 rgba(10, 13, 20, 0.6);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      position: relative;
+      top: 1px;
+    }
+    .folder-tab:hover {
+      background: linear-gradient(180deg, #353e55 0%, #293042 100%);
+      color: var(--text);
+    }
+    .folder-tab.active {
+      background: linear-gradient(180deg, #2b3245 0%, var(--surface) 100%);
+      color: var(--text);
+      border-color: var(--border-hi);
+      padding-bottom: 8px;
+      z-index: 3;
+      box-shadow: inset 0 2px 0 var(--accent);
+    }
+
+    .folder-num {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--accent);
+      margin-right: 5px;
+    }
+
+    .cabinet-body {
+      background: var(--surface);
+      border: 1px solid var(--border-hi);
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(10, 13, 20, 0.34);
+      padding: 20px 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .drawer-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: normal;
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+
+    .drawer-desc {
+      margin: 0 0 13px;
+      color: var(--text-2);
+      font-size: 13px;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 13px;
+      font-size: 11.5px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .spec-table th {
+      text-align: left;
+      background: linear-gradient(180deg, #2e364a 0%, #262c3d 100%);
+      color: var(--muted);
+      padding: 7px 9px;
+      border-bottom: 1px solid var(--border-hi);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .spec-table td {
+      padding: 7px 9px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text-2);
+    }
+
+    .spec-table td code {
+      color: var(--sky);
+    }
+
+    .spec-table tr:nth-child(even) td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .method-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: bold;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background: rgba(205, 233, 149, 0.13);
+      border: 1px solid rgba(205, 233, 149, 0.35);
+      color: var(--accent);
+    }
+
+    .invariant-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-2);
+      font-size: 12px;
+    }
+    .invariant-list li {
+      margin-bottom: 5px;
+    }
+
+    /* Code Slip Panel */
+    .code-slip {
+      background: var(--surface-well);
+      border: 1px solid var(--border-hi);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 3px rgba(10, 13, 20, 0.45);
+    }
+
+    .code-slip-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 7px 11px;
+      background: linear-gradient(180deg, #2e364a 0%, #252b3b 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lang-tabs {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 1px solid var(--border-hi);
+      border-radius: 4px;
+      background: linear-gradient(180deg, #353e55 0%, #293042 100%);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: bold;
+      padding: 3px 8px;
+      cursor: pointer;
+    }
+    .lang-btn:hover {
+      color: var(--text);
+    }
+    .lang-btn.active {
+      background: linear-gradient(180deg, var(--accent-hi) 0%, var(--accent) 100%);
+      border-color: var(--accent-border);
+      color: var(--accent-ink);
+    }
+
+    .code-pre {
+      margin: 0;
+      padding: 13px 14px;
+      font-size: 11.5px;
+      line-height: 1.54;
+      color: var(--text);
+      overflow-x: auto;
+      background: var(--bg-deep);
+    }
+
+    /* ================= 3. INTERACTIVE BLUEPRINT ================= */
+    .blueprint-frame {
+      background-color: #1a202c;
+      background-image:
+        linear-gradient(to right, rgba(165, 214, 242, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(165, 214, 242, 0.06) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border: 1px solid var(--border-hi);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 8px 24px rgba(10, 13, 20, 0.34);
+    }
+
+    .blueprint-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .bp-tier {
+      margin-bottom: 14px;
+    }
+    .bp-tier:last-child {
+      margin-bottom: 0;
+    }
+
+    .bp-tier-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sky);
+      margin-bottom: 7px;
+    }
+
+    .bp-nodes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+      gap: 8px;
+    }
+
+    .bp-node {
+      appearance: none;
+      text-align: left;
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border-hi);
+      border-radius: 5px;
+      background: linear-gradient(180deg, #2b3245 0%, #222838 100%);
+      color: var(--text);
+      cursor: pointer;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 2px 6px rgba(10, 13, 20, 0.32);
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    .bp-node:hover {
+      border-color: rgba(205, 233, 149, 0.65);
+      background: linear-gradient(180deg, #323b52 0%, #282f42 100%);
+    }
+    .bp-node.active {
+      border-color: var(--accent-border);
+      background: linear-gradient(180deg, var(--accent-hi) 0%, var(--accent) 50%, var(--accent-lo) 100%);
+      color: var(--accent-ink);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.6),
+        0 2px 10px rgba(205, 233, 149, 0.22);
+    }
+
+    .bp-node-path {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: bold;
+      margin-bottom: 2px;
+    }
+
+    .bp-node-role {
+      display: block;
+      font-size: 10.5px;
+      opacity: 0.84;
+    }
+
+    /* Inspector Plate */
+    .inspector-plate {
+      background: var(--surface);
+      border: 1px solid var(--border-hi);
+      border-radius: 6px;
+      padding: 16px 18px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.07),
+        0 4px 14px rgba(10, 13, 20, 0.32);
+    }
+
+    .inspector-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 9px;
+      margin-bottom: 11px;
+      border-bottom: 1px dashed var(--border-hi);
+    }
+
+    .inspector-path {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: bold;
+      color: var(--accent);
+    }
+
+    .inspector-layer {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-hi);
+      color: var(--sky);
+    }
+
+    .inspector-summary {
+      font-size: 12.5px;
+      color: var(--text);
+      margin: 0 0 10px;
+    }
+
+    .inspector-list {
+      margin: 0 0 11px;
+      padding-left: 17px;
+      font-size: 11.5px;
+      color: var(--text-2);
+    }
+    .inspector-list li {
+      margin-bottom: 5px;
+    }
+
+    .inspector-io {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      background: var(--surface-well);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 7px 10px;
+      color: var(--muted);
+    }
+
+    /* ================= 4. SECURITY NAMEPLATE & FIRST-RUN BENCH ================= */
+    .deploy-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .nameplate {
+      position: relative;
+      background: linear-gradient(180deg, #2b3245 0%, #242a3a 52%, #1f2533 100%);
+      border: 1px solid var(--border-hi);
+      border-radius: 8px;
+      padding: 20px 22px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.09),
+        0 8px 24px rgba(10, 13, 20, 0.34);
+    }
+
+    .rivet {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 32%, #7684a3 0%, #3d465e 58%, #1a1f2b 100%);
+      border: 1px solid #141822;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .rivet.tl { top: 9px; left: 9px; }
+    .rivet.tr { top: 9px; right: 9px; }
+    .rivet.bl { bottom: 9px; left: 9px; }
+    .rivet.br { bottom: 9px; right: 9px; }
+
+    .nameplate-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: normal;
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+
+    .security-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .sec-item {
+      background: rgba(23, 27, 37, 0.62);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 10px 11px;
+    }
+
+    .sec-item strong {
+      display: block;
+      font-size: 11.5px;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .sec-item span {
+      font-size: 11.5px;
+      color: var(--text-2);
+      line-height: 1.5;
+    }
+
+    .sec-item code {
+      color: var(--sky);
+    }
+
+    .bench-card {
+      background: var(--surface);
+      border: 1px solid var(--border-hi);
+      border-radius: 8px;
+      padding: 20px 22px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.07),
+        0 8px 24px rgba(10, 13, 20, 0.34);
+    }
+
+    .bench-cmd-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .bench-terminal {
+      background: var(--surface-well);
+      border: 1px solid var(--border-hi);
+      border-radius: 5px;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: inset 0 1px 4px rgba(10, 13, 20, 0.55);
+    }
+
+    .bench-terminal code {
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .bench-hint {
+      font-size: 11.5px;
+      color: var(--text-2);
+    }
+    .bench-hint code {
+      color: var(--sky);
+    }
+
+    .examples-list {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .examples-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 11px;
+      border-bottom: 1px solid var(--border);
+      font-size: 11.5px;
+      background: var(--surface-2);
+      color: var(--text-2);
+    }
+    .examples-list li:nth-child(even) {
+      background: var(--surface);
+    }
+    .examples-list li:last-child {
+      border-bottom: 0;
+    }
+    .examples-list code {
+      color: var(--text);
+    }
+
+    /* ================= FOOTER COLOPHON ================= */
+    .colophon {
+      margin-top: 26px;
+      padding: 13px 18px;
+      background: linear-gradient(180deg, #2a3144 0%, #232938 100%);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--muted);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+    .colophon strong {
+      color: var(--text);
+    }
+
+    /* ================= TOAST ================= */
+    .toast-2010 {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--accent-border);
+      background: linear-gradient(180deg, var(--accent-hi) 0%, var(--accent) 100%);
+      color: var(--accent-ink);
+      font-size: 12px;
+      font-weight: bold;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+      box-shadow: 0 4px 16px rgba(10, 13, 20, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .toast-2010.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 860px) {
+      .teller-window,
+      .drawer-grid,
+      .blueprint-grid,
+      .deploy-split {
+        grid-template-columns: 1fr;
+      }
+      .dial-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .ledger-facts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .slip-top-grid {
+        grid-template-columns: 1fr;
+      }
+      .security-grid {
+        grid-template-columns: 1fr;
+      }
+      .dossier-headline {
+        font-size: 25px;
+      }
+      .masthead-inner {
+        padding: 8px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ================= TOP SATIN MASTHEAD ================= -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand-lockup" href="#clearing-desk">
+        <svg class="brand-emblem" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="badgeBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e4f7be" />
+              <stop offset="49%" stop-color="#cde995" />
+              <stop offset="51%" stop-color="#b4d772" />
+              <stop offset="100%" stop-color="#cbe792" />
+            </linearGradient>
+            <linearGradient id="badgeGloss" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06" />
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="36" height="36" rx="8" fill="url(#badgeBg)" stroke="#7c9f3f" stroke-width="1.5" />
+          <path d="M5 6 C5 4.5 6.5 4 8 4 L32 4 C33.5 4 35 4.5 35 6 L35 17 C27 20 13 20 5 17 Z" fill="url(#badgeGloss)" />
+          <circle cx="20" cy="20" r="9.5" fill="none" stroke="#18220c" stroke-width="2.5" />
+          <path d="M16 20 L19 23 L25 16.5" fill="none" stroke="#18220c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>
+          <span class="brand-title">OalgoPay</span>
+          <span class="brand-sub">Self-Hosted Blocknet (BNT) Payments</span>
+        </span>
+      </a>
+
+      <nav class="nav-strip" aria-label="Primary navigation">
+        <div class="seg-group" role="tablist">
+          <button type="button" class="seg-btn active" data-jump="clearing-desk">Clearing Desk</button>
+          <button type="button" class="seg-btn" data-jump="filing-cabinet">API Drawers</button>
+          <button type="button" class="seg-btn" data-jump="blueprint-room">Blueprint</button>
+          <button type="button" class="seg-btn" data-jump="deploy-bench">Quick Start</button>
+        </div>
+        <a class="btn-gloss btn-gloss-primary" href="https://github.com/mufalito/oalgopay" target="_blank" rel="noopener noreferrer">
+          GitHub Repo
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="desk-shell">
+    <!-- ================= 1. TELLER'S CLEARING WINDOW ================= -->
+    <section id="clearing-desk" class="teller-window">
+      <!-- Left: Spec Dossier -->
+      <article class="dossier-sheet">
+        <div class="dossier-ribbon-bar">
+          <span>Merchant Gateway · v1</span>
+          <div class="stamp-pills">
+            <span class="stamp-pill"><span class="dot-enamel"></span>Blocknet Mainnet</span>
+            <span class="stamp-pill">Go 1.25+</span>
+            <span class="stamp-pill">Static Binary</span>
+            <span class="stamp-pill">MIT</span>
+          </div>
+        </div>
+
+        <div class="dossier-body">
+          <p class="dossier-kicker">ONE BINARY · YOUR SERVER · ZERO CUSTODY</p>
+          <h1 class="dossier-headline">
+            Accept <em>Blocknet</em> directly. Keep every key.
+          </h1>
+          <p class="dossier-lead">
+            Drop one static binary beside your Blocknet daemon and start taking BNT in minutes.
+            Hosted checkout pages, reusable payment links, a modal widget, idempotent payouts,
+            and wallet sign-in—all stored in a single SQLite file with signed webhooks.
+          </p>
+
+          <!-- Interactive Use-Case Dial -->
+          <div class="dial-box">
+            <div class="dial-header">
+              <span>Pick a flow to preview</span>
+              <span>Updates live slip →</span>
+            </div>
+            <div class="dial-tabs" role="tablist">
+              <button type="button" class="dial-btn active" data-usecase="merchant">Invoices</button>
+              <button type="button" class="dial-btn" data-usecase="links">Pay Links</button>
+              <button type="button" class="dial-btn" data-usecase="payouts">Payouts</button>
+              <button type="button" class="dial-btn" data-usecase="signin">Wallet Auth</button>
+            </div>
+            <div class="dial-readout" id="dial-readout">
+              <div class="dial-readout-title">
+                <span id="dial-title">Merchant Invoices</span>
+                <span class="route-chip" id="dial-route">POST /api/v1/invoices</span>
+              </div>
+              <div id="dial-copy">
+                Integer-exact BNT math down to 8 decimals, automatic INV- memo matching with exact-amount
+                fallback, blocknet:// URIs, bntpay.com links, and crisp SVG QR codes.
+              </div>
+            </div>
+          </div>
+
+          <div class="dossier-actions">
+            <button type="button" class="btn-gloss btn-gloss-primary" id="hero-sim-btn">
+              Simulate Settlement
+            </button>
+            <button type="button" class="btn-gloss" id="hero-copy-build">
+              Copy Build Command
+            </button>
+            <a class="btn-gloss" href="https://github.com/mufalito/oalgopay/tree/main/examples" target="_blank" rel="noopener noreferrer">
+              5 Examples
+            </a>
+          </div>
+
+          <div class="ledger-facts">
+            <div>
+              <div class="ledger-fact-label">Drop-In Upgrade</div>
+              <div class="ledger-fact-val">config.json &amp; gateway.db</div>
+            </div>
+            <div>
+              <div class="ledger-fact-label">Storage Engine</div>
+              <div class="ledger-fact-val">SQLite WAL (CGO=0)</div>
+            </div>
+            <div>
+              <div class="ledger-fact-label">Webhook Retries</div>
+              <div class="ledger-fact-val">5 steps (30s → 2h)</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Right: Interactive Live Clearing Slip -->
+      <aside class="clipboard-tray" aria-label="Interactive OalgoPay Clearing Slip Simulator">
+        <div class="clipboard-bar">
+          <div class="clipboard-label">
+            <span>LIVE CLEARING SLIP</span>
+            <span class="stamp-pill" id="slip-mode-tag">/pay/{id}</span>
+          </div>
+          <div class="mode-switch" role="tablist">
+            <button type="button" class="mode-pill active" data-slip-mode="invoice">Hosted Pay</button>
+            <button type="button" class="mode-pill" data-slip-mode="link">Link /p/</button>
+            <button type="button" class="mode-pill" data-slip-mode="widget">widget.js</button>
+          </div>
+        </div>
+
+        <div class="clearing-slip">
+          <div class="slip-head">
+            <div class="slip-id-block">
+              <span class="slip-route" id="slip-route-label">/pay/INV-7K4M9Q2X</span>
+              <span class="slip-sub" id="slip-sub-label">SSE stream: /pay/INV-7K4M9Q2X/events</span>
+            </div>
+            <span class="status-badge pending" id="slip-status-badge">
+              <span class="led-bulb"></span>
+              <span id="slip-status-text">pending</span>
+            </span>
+          </div>
+
+          <div class="slip-body">
+            <div class="slip-top-grid">
+              <div class="qr-well">
+                <svg id="slip-qr-svg" viewBox="0 0 21 21" role="img" aria-label="Deterministic invoice QR preview"></svg>
+                <div class="qr-caption">SVG QR · BNT</div>
+              </div>
+
+              <div class="slip-fields">
+                <div class="field-row">
+                  <label class="field-label" for="slip-amount-input">Amount (BNT, ≤ 8 dp)</label>
+                  <input id="slip-amount-input" class="input-2010" type="text" value="2.5" inputmode="decimal" />
+                </div>
+                <div class="atomic-readout" id="slip-atomic-out">
+                  Exact Integer: 250,000,000 atomic
+                </div>
+                <div class="field-row">
+                  <label class="field-label" for="slip-memo-input">Memo / Label</label>
+                  <input id="slip-memo-input" class="input-2010" type="text" value="Order #1001" />
+                </div>
+              </div>
+            </div>
+
+            <div class="uri-row">
+              <div class="uri-box" id="slip-uri-text">blocknet://pay?amount=2.5&amp;memo=INV-7K4M9Q2X</div>
+              <button type="button" class="btn-gloss btn-gloss-sm" id="copy-uri-btn">Copy URI</button>
+            </div>
+
+            <div class="conf-meter-wrap">
+              <div class="conf-meta">
+                <span id="conf-label">Confirmations: 0 / 6</span>
+                <span id="bntpay-preview">bntpay.com/INV-7K4M9Q2X</span>
+              </div>
+              <div class="candy-track">
+                <div class="candy-fill" id="candy-fill"></div>
+              </div>
+            </div>
+
+            <div class="antidouble-banner" id="antidouble-banner">
+              <strong>Anti-double-pay lock active:</strong> Payment seen on-chain; controls stay locked while confirmations climb.
+            </div>
+
+            <div class="slip-controls">
+              <button type="button" class="btn-gloss btn-gloss-primary btn-gloss-sm" id="btn-sim-pay">
+                Broadcast Tx
+              </button>
+              <button type="button" class="btn-gloss btn-gloss-sm" id="btn-sim-expire">
+                Expire Slip
+              </button>
+              <button type="button" class="btn-gloss btn-gloss-sm" id="btn-mint-id">
+                New INV-
+              </button>
+              <button type="button" class="btn-gloss btn-gloss-sm" id="btn-reset-slip">
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="wire-tape">
+          <div class="wire-tape-head">
+            <span>LIVE SSE &amp; SIGNED WEBHOOK TAPE</span>
+            <button type="button" class="btn-gloss btn-gloss-sm" id="btn-clear-log">Clear</button>
+          </div>
+          <pre class="wire-log" id="wire-log">[ready] Listening on /pay/INV-7K4M9Q2X/events — hit "Broadcast Tx" to watch SSE ticks and X-OalgoPay-Signature webhooks.</pre>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ================= 2. SIX-DRAWER FILING CABINET ================= -->
+    <section id="filing-cabinet" class="section-band">
+      <div class="section-banner">
+        <h2 class="section-title">Protocol Filing Cabinet</h2>
+        <span class="section-note">OpenAPI docs served at /docs &amp; /openapi.json</span>
+      </div>
+
+      <div class="folder-tabs" role="tablist" aria-label="OalgoPay API Modules">
+        <button type="button" class="folder-tab active" data-drawer="invoices"><span class="folder-num">01</span>Invoices</button>
+        <button type="button" class="folder-tab" data-drawer="links"><span class="folder-num">02</span>Payment Links</button>
+        <button type="button" class="folder-tab" data-drawer="widget"><span class="folder-num">03</span>Widget.js</button>
+        <button type="button" class="folder-tab" data-drawer="payouts"><span class="folder-num">04</span>Payouts</button>
+        <button type="button" class="folder-tab" data-drawer="auth"><span class="folder-num">05</span>Wallet Sign-In</button>
+        <button type="button" class="folder-tab" data-drawer="webhooks"><span class="folder-num">06</span>Webhooks &amp; SSE</button>
+      </div>
+
+      <div class="cabinet-body">
+        <div class="drawer-grid">
+          <div>
+            <h3 class="drawer-title" id="drawer-title">Merchant Invoices</h3>
+            <p class="drawer-desc" id="drawer-desc"></p>
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th style="width: 88px;">Method</th>
+                  <th>Route / Surface</th>
+                  <th>What it does</th>
+                </tr>
+              </thead>
+              <tbody id="drawer-routes-body"></tbody>
+            </table>
+            <ul class="invariant-list" id="drawer-invariants"></ul>
+          </div>
+
+          <div class="code-slip">
+            <div class="code-slip-bar">
+              <div class="lang-tabs" role="tablist">
+                <button type="button" class="lang-btn active" data-lang="curl">cURL</button>
+                <button type="button" class="lang-btn" data-lang="html">HTML Widget</button>
+                <button type="button" class="lang-btn" data-lang="go">Go</button>
+                <button type="button" class="lang-btn" data-lang="node">Node.js</button>
+                <button type="button" class="lang-btn" data-lang="python">Python</button>
+              </div>
+              <button type="button" class="btn-gloss btn-gloss-sm" id="copy-code-btn">Copy</button>
+            </div>
+            <pre class="code-pre"><code id="drawer-code"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. INTERACTIVE ARCHITECTURE BLUEPRINT ================= -->
+    <section id="blueprint-room" class="section-band">
+      <div class="section-banner">
+        <h2 class="section-title">Inside the Binary</h2>
+        <span class="section-note">Select any package to inspect its role</span>
+      </div>
+
+      <div class="blueprint-frame">
+        <div class="blueprint-grid">
+          <div>
+            <div class="bp-tier">
+              <div class="bp-tier-label">Layer 1 · Static UI &amp; HTTP/SSE Edge</div>
+              <div class="bp-nodes">
+                <button type="button" class="bp-node active" data-mod="frontend">
+                  <span class="bp-node-path">frontend/</span>
+                  <span class="bp-node-role">pay/, link/, admin/, setup/, widget.js</span>
+                </button>
+                <button type="button" class="bp-node" data-mod="api">
+                  <span class="bp-node-path">internal/api</span>
+                  <span class="bp-node-role">REST, Admin, Setup, /docs, /openapi.json</span>
+                </button>
+                <button type="button" class="bp-node" data-mod="sse">
+                  <span class="bp-node-path">internal/sse</span>
+                  <span class="bp-node-role">Live pub/sub for /pay/{id}/events</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="bp-tier">
+              <div class="bp-tier-label">Layer 2 · Clearing &amp; Signing Core</div>
+              <div class="bp-nodes">
+                <button type="button" class="bp-node" data-mod="gateway">
+                  <span class="bp-node-path">cmd/gateway</span>
+                  <span class="bp-node-role">--config, --host, --port, clean stop</span>
+                </button>
+                <button type="button" class="bp-node" data-mod="config">
+                  <span class="bp-node-path">internal/config</span>
+                  <span class="bp-node-role">config.json, OALGOPAY_* env, secrets</span>
+                </button>
+                <button type="button" class="bp-node" data-mod="invoices">
+                  <span class="bp-node-path">internal/invoices</span>
+                  <span class="bp-node-role">Integer BNT math, INV- match, SVG QR</span>
+                </button>
+                <button type="button" class="bp-node" data-mod="handle">
+                  <span class="bp-node-path">internal/handle</span>
+                  <span class="bp-node-role">blocknet.id $handle + Ed25519 verify</span>
+                </button>
+                <button type="button" class="bp-node" data-mod="webhooks">
+                  <span class="bp-node-path">internal/webhooks</span>
+                  <span class="bp-node-role">HMAC-SHA256 + 5-step retry (30s → 2h)</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="bp-tier">
+              <div class="bp-tier-label">Layer 3 · Chain Watcher, Daemon &amp; SQLite</div>
+              <div class="bp-nodes">
+                <button type="button" class="bp-node" data-mod="watcher">
+                  <span class="bp-node-path">internal/watcher</span>
+                  <span class="bp-node-role">2016-block reconcile, SSE, 5s/60s poll</span>
+                </button>
+                <button type="button" class="bp-node" data-mod="blocknet">
+                  <span class="bp-node-path">internal/blocknet</span>
+                  <span class="bp-node-role">Daemon REST+SSE, api.cookie 401 retry</span>
+                </button>
+                <button type="button" class="bp-node" data-mod="db">
+                  <span class="bp-node-path">internal/db</span>
+                  <span class="bp-node-role">SQLite WAL, FK, payout idempotency</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="inspector-plate" id="inspector-plate">
+            <div class="inspector-head">
+              <span class="inspector-path" id="insp-path">frontend/</span>
+              <span class="inspector-layer" id="insp-layer">Static UI</span>
+            </div>
+            <p class="inspector-summary" id="insp-summary"></p>
+            <ul class="inspector-list" id="insp-points"></ul>
+            <div class="inspector-io" id="insp-io"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. SECURITY NAMEPLATE & FIRST-RUN BENCH ================= -->
+    <section id="deploy-bench" class="section-band">
+      <div class="section-banner">
+        <h2 class="section-title">Hardening &amp; First-Run Bench</h2>
+        <span class="section-note">No external runtime dependencies · First-run wizard at 127.0.0.1:8096/setup</span>
+      </div>
+
+      <div class="deploy-split">
+        <!-- Riveted Security Nameplate -->
+        <div class="nameplate">
+          <span class="rivet tl" aria-hidden="true"></span>
+          <span class="rivet tr" aria-hidden="true"></span>
+          <span class="rivet bl" aria-hidden="true"></span>
+          <span class="rivet br" aria-hidden="true"></span>
+
+          <h3 class="nameplate-title">Built to run unattended</h3>
+          <div class="security-grid">
+            <div class="sec-item">
+              <strong>Zero Key Custody</strong>
+              <span>Speaks to your Blocknet daemon over <code>api.cookie</code> with automatic 401 re-read and retry. Your wallet keys stay yours.</span>
+            </div>
+            <div class="sec-item">
+              <strong>PBKDF2 &amp; IP Lockout</strong>
+              <span>Admin credentials hashed with PBKDF2-SHA256 at rest (legacy <code>config.json</code> still works) plus <code>/admin/login</code> IP lockout.</span>
+            </div>
+            <div class="sec-item">
+              <strong>Scoped API Keys</strong>
+              <span>Separate <code>merchant</code>, <code>payouts</code>, and <code>auth</code> keys keep checkout, disbursements, and sign-in strictly isolated.</span>
+            </div>
+            <div class="sec-item">
+              <strong>Safe First Boot</strong>
+              <span>Setup binds strictly to <code>127.0.0.1:8096/setup</code>; reverse-proxy headers stay ignored until <code>trust_proxy_headers</code> is opted in.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- First-Run Bench -->
+        <div class="bench-card">
+          <h3 class="nameplate-title" style="margin-top: 0;">Build, Run &amp; Copy-Paste Examples</h3>
+          <div class="bench-cmd-bar">
+            <button type="button" class="btn-gloss btn-gloss-sm active" data-bench="build">Build Static Binary</button>
+            <button type="button" class="btn-gloss btn-gloss-sm" data-bench="run">Run Directly</button>
+            <button type="button" class="btn-gloss btn-gloss-sm" data-bench="test">Test + Race</button>
+          </div>
+          <div class="bench-terminal">
+            <code id="bench-cmd-code">make build &amp;&amp; ./bin/gateway</code>
+            <button type="button" class="btn-gloss btn-gloss-sm" id="copy-bench-btn">Copy</button>
+          </div>
+          <div class="bench-hint">
+            Open <code>http://127.0.0.1:8096/setup</code> on first boot, or copy <code>config.example.json</code> to <code>config.json</code>.
+          </div>
+
+          <ul class="examples-list">
+            <li>
+              <span><code>examples/curl/quickstart.sh</code> — Invoices, links, payouts &amp; sign-in</span>
+              <a href="https://github.com/mufalito/oalgopay/blob/main/examples/curl/quickstart.sh" target="_blank" rel="noopener noreferrer">Open →</a>
+            </li>
+            <li>
+              <span><code>examples/html-widget/index.html</code> — Modal checkout + <code>onPaid</code></span>
+              <a href="https://github.com/mufalito/oalgopay/blob/main/examples/html-widget/index.html" target="_blank" rel="noopener noreferrer">Open →</a>
+            </li>
+            <li>
+              <span><code>examples/node/shop-and-webhook.mjs</code> — Store + HMAC webhook</span>
+              <a href="https://github.com/mufalito/oalgopay/blob/main/examples/node/shop-and-webhook.mjs" target="_blank" rel="noopener noreferrer">Open →</a>
+            </li>
+            <li>
+              <span><code>examples/go/main.go</code> — Go stdlib invoice + signed webhook</span>
+              <a href="https://github.com/mufalito/oalgopay/blob/main/examples/go/main.go" target="_blank" rel="noopener noreferrer">Open →</a>
+            </li>
+            <li>
+              <span><code>examples/python/shop_and_payouts.py</code> — Invoices, payouts &amp; hooks</span>
+              <a href="https://github.com/mufalito/oalgopay/blob/main/examples/python/shop_and_payouts.py" target="_blank" rel="noopener noreferrer">Open →</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <div>
+        <strong>OalgoPay</strong> · Self-hosted Blocknet (BNT) payments · Go 1.25+ · MIT License
+      </div>
+      <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+        <a href="https://github.com/mufalito/oalgopay" target="_blank" rel="noopener noreferrer">github.com/mufalito/oalgopay</a>
+        <a href="https://github.com/mufalito/oalgopay/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+        <a href="https://github.com/mufalito/oalgopay/blob/main/README.md" target="_blank" rel="noopener noreferrer">README.md</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast-2010" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ================= GROUNDED DATA ================= */
+      const USE_CASES = {
+        merchant: {
+          title: "Merchant Invoices",
+          route: "POST /api/v1/invoices",
+          copy: "Integer-exact BNT math down to 8 decimals, automatic INV- memo matching with exact-amount fallback, blocknet:// URIs, bntpay.com links, and crisp SVG QR codes.",
+          slipMode: "invoice",
+          amount: "2.5",
+          memo: "Order #1001"
+        },
+        links: {
+          title: "Reusable Payment Links",
+          route: "GET /p/{slug}",
+          copy: "Publish fixed-price product pages or open-amount tip jars under /p/{slug}. Every visitor gets a fresh INV-... invoice with its own live confirmation stream.",
+          slipMode: "link",
+          amount: "5.0",
+          memo: "Pro Plan (Monthly)"
+        },
+        payouts: {
+          title: "Idempotent Payouts",
+          route: "POST /api/v1/payouts",
+          copy: "Send BNT using an isolated payouts key. Atomic idempotency_key reservations in SQLite make sure retries and timeouts never double-spend.",
+          slipMode: "invoice",
+          amount: "0.5",
+          memo: "withdrawal #77"
+        },
+        signin: {
+          title: "Wallet Sign-In",
+          route: "POST /api/v1/auth/challenge",
+          copy: "Let users sign in with their Blocknet wallet using a dedicated auth key, single-use challenges, and Ed25519-verified blocknet.id $handles.",
+          slipMode: "widget",
+          amount: "1.25",
+          memo: "Widget Modal Checkout"
+        }
+      };
+
+      const DRAWERS = {
+        invoices: {
+          title: "Merchant Invoices",
+          desc: "Mint, track, and cancel Blocknet invoices using integer atomic units—no floating-point rounding bugs.",
+          routes: [
+            ["POST", "/api/v1/invoices", "Create invoice with amount_bnt (≤ 8 dp), label, metadata"],
+            ["GET", "/api/v1/invoices", "Fetch invoice state, confirmations, and payment metadata"],
+            ["POST", "/api/v1/invoices/{id}/cancel", "Cancel an unpaid pending invoice"],
+            ["GET", "/pay/{id}", "Hosted pay page with blocknet:// URI, bntpay.com link & SVG QR"]
+          ],
+          invariants: [
+            "Exact integer BNT↔atomic math (1 BNT = 100,000,000 atomic units, up to 8 decimals).",
+            "INV- memo matching plus height-guarded exact-amount fallback when a buyer omits the memo.",
+            "Drop-in compatible with existing config.json and data/gateway.db SQLite files."
+          ]
+        },
+        links: {
+          title: "Reusable Payment Links",
+          desc: "Clean /p/{slug} pages for fixed-price items or open-amount tips and donations.",
+          routes: [
+            ["GET", "/p/{slug}", "Public checkout page that mints a fresh INV-... invoice"],
+            ["POST", "/api/v1/payment_links", "Create a fixed-price or open-amount payment link"],
+            ["GET", "/api/v1/payment_links", "List active payment links"],
+            ["DELETE", "/api/v1/payment_links", "Retire a payment link"]
+          ],
+          invariants: [
+            "Lock amount_bnt for fixed prices or leave it open for donations and tips.",
+            "Each buyer checkout instantiates an isolated INV-... invoice with live SSE status.",
+            "Trigger directly from any button with data-oalgopay-link=\"slug\"."
+          ]
+        },
+        widget: {
+          title: "Embeddable Checkout (/widget.js)",
+          desc: "Add modal BNT checkout to any page with one script tag—declarative HTML or JS callbacks.",
+          routes: [
+            ["SCRIPT", "/widget.js", "Served straight from your binary—no bundler or CDN required"],
+            ["ATTR", "data-oalgopay-invoice", "Open checkout for an existing INV-... invoice"],
+            ["ATTR", "data-oalgopay-link", "Open checkout for a reusable /p/{slug} payment link"],
+            ["JS API", "OalgoPay.open() / openLink()", "Programmatic modal with onStatus, onPaid, onClose callbacks"]
+          ],
+          invariants: [
+            "Relays live status, confirmations/confirmations_required, and paid_bnt over postMessage.",
+            "Zero third-party scripts—hosted directly on your own gateway origin.",
+            "Full working demo in examples/html-widget/index.html."
+          ]
+        },
+        payouts: {
+          title: "Idempotent Payouts",
+          desc: "Automate BNT withdrawals with a separate payouts key and atomic idempotency reservations.",
+          routes: [
+            ["POST", "/api/v1/payouts", "Disburse BNT with address, amount_bnt, memo, idempotency_key"],
+            ["GET", "/api/v1/payouts", "Inspect payout history and settlement status"]
+          ],
+          invariants: [
+            "Isolated payouts API key stays separate from merchant checkout and auth keys.",
+            "Atomic idempotency_key reservation in SQLite stops duplicate sends on retries.",
+            "Resolves blocknet.id $handles with stdlib Ed25519 signature checks."
+          ]
+        },
+        auth: {
+          title: "Wallet Sign-In Verification",
+          desc: "Passwordless 'Sign in with Blocknet wallet' for external apps and services.",
+          routes: [
+            ["POST", "/api/v1/auth/challenge", "Mint a single-use cryptographic sign-in challenge"],
+            ["POST", "/api/v1/auth/verify", "Verify the signed challenge against the caller's wallet"]
+          ],
+          invariants: [
+            "Dedicated auth API key keeps login traffic isolated from billing and payouts.",
+            "Single-use challenges shut down replay attacks across external logins.",
+            "Pairs directly with Ed25519-verified blocknet.id $handle resolution."
+          ]
+        },
+        webhooks: {
+          title: "Signed Webhooks & Live SSE",
+          desc: "Instant buyer updates over Server-Sent Events paired with HMAC-SHA256 merchant webhooks.",
+          routes: [
+            ["SSE", "/pay/{id}/events", "Streams seen, confirmation ticks (1/N → 2/N → …), confirmed"],
+            ["EVENT", "payment.seen", "Sent the moment an incoming BNT transaction hits the watcher"],
+            ["EVENT", "invoice.confirmed", "Sent once required block confirmations are met"],
+            ["EVENT", "invoice.expired", "Sent by the 30s expiry sweep when an invoice times out"]
+          ],
+          invariants: [
+            "Signed with X-OalgoPay-Signature: t=<unix>,v1=<hex> (HMAC-SHA256).",
+            "5-step exponential retry (30s → 2h) rides out brief downtime on your store.",
+            "Pay page locks payment controls as soon as a transaction is seen to stop double-pays."
+          ]
+        }
+      };
+
+      const SNIPPETS = {
+        curl: `# 1. Create a 2.5 BNT invoice
+curl -sf -X POST "http://127.0.0.1:8096/api/v1/invoices" \\
+  -H "Authorization: Bearer $MERCHANT_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{"amount_bnt":"2.5","label":"Order #1001","metadata":{"order_id":1001}}'
+
+# 2. Create a reusable payment link (/p/pro-plan)
+curl -sf -X POST "http://127.0.0.1:8096/api/v1/payment_links" \\
+  -H "Authorization: Bearer $MERCHANT_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{"slug":"pro-plan","title":"Pro Plan","amount_bnt":"5"}'
+
+# 3. Send an idempotent payout (isolated payouts key)
+curl -sf -X POST "http://127.0.0.1:8096/api/v1/payouts" \\
+  -H "Authorization: Bearer $PAYOUT_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{"address":"$RECIPIENT","amount_bnt":"0.5","memo":"withdrawal #77","idempotency_key":"withdraw-77"}'`,
+
+        html: `<!-- Zero-JS declarative buttons -->
+<script src="https://pay.yoursite.com/widget.js"><\/script>
+<button data-oalgopay-invoice="INV-ABCDEFGH">Pay with BNT</button>
+<button data-oalgopay-link="donate">Donate BNT</button>
+
+<!-- Programmatic checkout with live callbacks -->
+<script>
+  OalgoPay.open("INV-ABCDEFGH", {
+    onStatus(ev) {
+      console.log(ev.status, ev.confirmations + "/" + ev.confirmations_required);
+    },
+    onPaid(ev) {
+      console.log("CONFIRMED:", ev.invoice_id, ev.paid_bnt, "BNT");
+    },
+    onClose() { console.log("modal closed"); }
+  });
+<\/script>`,
+
+        go: `// Go stdlib: verify X-OalgoPay-Signature: t=<unix>,v1=<hex>
+// Full example: examples/go/main.go
+mac := hmac.New(sha256.New, []byte(webhookSecret))
+mac.Write([]byte(timestamp + "." + string(rawBody)))
+expected := hex.EncodeToString(mac.Sum(nil))
+if !hmac.Equal([]byte(sigV1), []byte(expected)) {
+    http.Error(w, "invalid signature", http.StatusUnauthorized)
+    return
+}
+// Handle payment.seen, invoice.confirmed, invoice.expired`,
+
+        node: `// Zero-dependency Node.js (examples/node/shop-and-webhook.mjs)
+import crypto from "node:crypto";
+
+export function verifyOalgoPaySignature(header, rawBody, secret) {
+  const parts = Object.fromEntries(header.split(",").map(p => p.split("=")));
+  const expected = crypto
+    .createHmac("sha256", secret)
+    .update(parts.t + "." + rawBody)
+    .digest("hex");
+  return crypto.timingSafeEqual(
+    Buffer.from(parts.v1 || "", "hex"),
+    Buffer.from(expected, "hex")
+  );
+}`,
+
+        python: `# Zero-dependency Python stdlib (examples/python/shop_and_payouts.py)
+import hmac, hashlib, json, urllib.request
+
+req = urllib.request.Request(
+    "http://127.0.0.1:8096/api/v1/invoices",
+    data=json.dumps({"amount_bnt": "2.5", "label": "Order #1001"}).encode(),
+    headers={"Authorization": f"Bearer {MERCHANT_KEY}", "Content-Type": "application/json"},
+)
+# Verify webhooks with hmac.compare_digest on X-OalgoPay-Signature`
+      };
+
+      const MODULES = {
+        frontend: {
+          path: "frontend/",
+          layer: "Static UI",
+          summary: "Vanilla HTML, ES modules, and CSS—zero build step, zero bundler, served right alongside the API.",
+          points: [
+            "Powers /pay/{id}, /p/{slug}, /admin, /setup, and shared assets.",
+            "Ships /widget.js for modal checkout with live postMessage callbacks.",
+            "Locks payment controls automatically on SSE seen/confirmed events."
+          ],
+          io: "Talks to: JSON REST API + /pay/{id}/events SSE"
+        },
+        api: {
+          path: "backend/internal/api",
+          layer: "HTTP & OpenAPI",
+          summary: "Stdlib net/http handlers for public checkout, merchant APIs, admin panel, and setup.",
+          points: [
+            "Serves Invoices, Payment Links, Payouts, and Wallet Sign-In endpoints.",
+            "Enforces /admin/login IP lockout and loopback-only setup mode.",
+            "Publishes live OpenAPI docs at /docs and /openapi.json."
+          ],
+          io: "Auth: Scoped Bearer keys (merchant / payouts / auth) + PBKDF2 admin session"
+        },
+        sse: {
+          path: "backend/internal/sse",
+          layer: "Realtime Broker",
+          summary: "In-process pub/sub broker pushing instant invoice updates straight to open browsers.",
+          points: [
+            "Drives /pay/{id}/events with zero external queue or Redis dependency.",
+            "Streams seen, confirmation ticks (1/N → 2/N → …), and confirmed."
+          ],
+          io: "Fed by: internal/watcher → Streams to: /pay/{id} & widget.js"
+        },
+        gateway: {
+          path: "backend/cmd/gateway",
+          layer: "Entrypoint",
+          summary: "Static binary entrypoint (CGO_ENABLED=0) with structured slog logs and graceful shutdown.",
+          points: [
+            "Takes --config, --host, and --port flags.",
+            "Boots SQLite, Blocknet daemon client, watcher, webhooks, and HTTP server."
+          ],
+          io: "Build: make build → ./bin/gateway"
+        },
+        config: {
+          path: "backend/internal/config",
+          layer: "Configuration",
+          summary: "Loads config.json and OALGOPAY_* environment variables with full drop-in compatibility.",
+          points: [
+            "Detects unconfigured first-run state and opens loopback /setup.",
+            "Manages data/session_secret and opt-in trust_proxy_headers."
+          ],
+          io: "Reads: config.json, OALGOPAY_* env, data/session_secret"
+        },
+        invoices: {
+          path: "backend/internal/invoices",
+          layer: "Accounting Core",
+          summary: "Integer BNT↔atomic conversion, INV- minting, payment matching, and inline SVG QR codes.",
+          points: [
+            "Handles up to 8 decimal places with exact integer math—never floats.",
+            "Matches INV- memos with height-guarded exact-amount fallback.",
+            "Renders crisp SVG QR codes plus blocknet:// and bntpay.com links."
+          ],
+          io: "Pure domain logic · Zero floating-point math"
+        },
+        handle: {
+          path: "backend/internal/handle",
+          layer: "Identity",
+          summary: "Resolves blocknet.id $handles and verifies signatures using Go stdlib Ed25519.",
+          points: [
+            "Cryptographically validates handle records with crypto/ed25519.",
+            "Feeds clean human-readable addresses into payouts and wallet sign-in."
+          ],
+          io: "Crypto: stdlib crypto/ed25519"
+        },
+        webhooks: {
+          path: "backend/internal/webhooks",
+          layer: "Outbound Delivery",
+          summary: "HMAC-SHA256 signed webhook dispatcher with resilient exponential backoff.",
+          points: [
+            "Signs payment.seen, invoice.confirmed, and invoice.expired with X-OalgoPay-Signature.",
+            "Retries across 5 exponential steps from 30s up to 2h."
+          ],
+          io: "Header: X-OalgoPay-Signature: t=<unix>,v1=<hex>"
+        },
+        watcher: {
+          path: "backend/internal/watcher",
+          layer: "Chain Sync",
+          summary: "Background watcher keeping every open invoice synced with the Blocknet chain.",
+          points: [
+            "Runs 2016-block startup reconciliation so restarts never drop payments.",
+            "Combines daemon SSE, adaptive 5s/60s polling, and a 30s expiry sweep.",
+            "Supports opt-in OALGOPAY_WALLET_PASSWORD_FILE auto-reload."
+          ],
+          io: "Updates: internal/db, internal/sse, internal/webhooks"
+        },
+        blocknet: {
+          path: "backend/internal/blocknet",
+          layer: "Daemon Client",
+          summary: "Direct Blocknet core daemon REST + SSE client with zero key custody.",
+          points: [
+            "Authenticates via api.cookie with automatic 401 re-read and retry.",
+            "Feeds live chain and wallet events straight into internal/watcher."
+          ],
+          io: "Protocol: Blocknet Core REST + SSE (api.cookie)"
+        },
+        db: {
+          path: "backend/internal/db",
+          layer: "Persistence",
+          summary: "Single-file SQLite store (modernc.org/sqlite) running in WAL mode with foreign keys.",
+          points: [
+            "1:1 compatible with legacy data/gateway.db databases.",
+            "Guarantees atomic payout idempotency_key reservations and link storage."
+          ],
+          io: "File: data/gateway.db (SQLite WAL + FK)"
+        }
+      };
+
+      const BENCH_CMDS = {
+        build: "make build && ./bin/gateway",
+        run: "make run",
+        test: "make test"
+      };
+
+      /* ================= STATE ================= */
+      const state = {
+        useCase: "merchant",
+        slipMode: "invoice",
+        invoiceId: "INV-7K4M9Q2X",
+        amountStr: "2.5",
+        memo: "Order #1001",
+        status: "pending",
+        confirmations: 0,
+        requiredConfirmations: 6,
+        timerId: null,
+        drawer: "invoices",
+        lang: "curl",
+        module: "frontend",
+        bench: "build"
+      };
+
+      /* ================= HELPERS ================= */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast("Copied " + label),
+            () => fallbackCopy(text, label)
+          );
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Copied " + label);
+        } catch (e) {
+          showToast("Select text to copy");
+        }
+        document.body.removeChild(ta);
+      }
+
+      function parseBntToAtomic(raw) {
+        const clean = String(raw || "").trim();
+        if (!/^\d+(\.\d{0,8})?$/.test(clean)) {
+          return { valid: false, formatted: "Invalid BNT (use digits, ≤ 8 decimals)" };
+        }
+        const parts = clean.split(".");
+        const whole = parts[0] || "0";
+        const frac = (parts[1] || "").padEnd(8, "0");
+        const combined = (whole + frac).replace(/^0+(?=\d)/, "");
+        const withCommas = combined.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        return { valid: true, rawAtomic: combined, formatted: "Exact Integer: " + withCommas + " atomic" };
+      }
+
+      function mintInvoiceId() {
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        let out = "INV-";
+        for (let i = 0; i < 8; i++) {
+          out += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return out;
+      }
+
+      function renderSvgQr(seedText) {
+        const svg = document.getElementById("slip-qr-svg");
+        const size = 21;
+        let hash = 2166136261;
+        for (let i = 0; i < seedText.length; i++) {
+          hash ^= seedText.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+
+        const isFinder = (r, c) =>
+          (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+
+        let rects = '<rect width="21" height="21" fill="#f7fafc"/>';
+        const drawFinder = (ox, oy) => {
+          rects += `<rect x="${ox}" y="${oy}" width="7" height="7" fill="#1d222e"/>`;
+          rects += `<rect x="${ox + 1}" y="${oy + 1}" width="5" height="5" fill="#f7fafc"/>`;
+          rects += `<rect x="${ox + 2}" y="${oy + 2}" width="3" height="3" fill="#6a8f34"/>`;
+        };
+        drawFinder(0, 0);
+        drawFinder(size - 7, 0);
+        drawFinder(0, size - 7);
+
+        let prng = hash >>> 0;
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (isFinder(r, c)) continue;
+            if ((r === 7 && c < 8) || (c === 7 && r < 8) || (r === 7 && c >= size - 8) || (c === size - 8 && r < 8) || (r === size - 8 && c < 8) || (c === 7 && r >= size - 8)) {
+              continue;
+            }
+            prng = (Math.imul(prng, 1664525) + 1013904223) >>> 0;
+            if ((prng & 1) === 1) {
+              rects += `<rect x="${c}" y="${r}" width="1" height="1" fill="#1d222e"/>`;
+            }
+          }
+        }
+        svg.innerHTML = rects;
+      }
+
+      function pseudoHmacHex(str) {
+        let h1 = 0xdeadbeef ^ str.length;
+        let h2 = 0x41c6ce57 ^ str.length;
+        for (let i = 0; i < str.length; i++) {
+          const ch = str.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        const p1 = ((h1 >>> 0).toString(16)).padStart(8, "0");
+        const p2 = ((h2 >>> 0).toString(16)).padStart(8, "0");
+        return (p1 + p2 + p1.split("").reverse().join("") + p2.split("").reverse().join("")).slice(0, 32);
+      }
+
+      function appendWire(line) {
+        const log = document.getElementById("wire-log");
+        const ts = new Date().toTimeString().slice(0, 8);
+        log.textContent = `[${ts}] ${line}\n` + log.textContent;
+      }
+
+      /* ================= RENDERERS ================= */
+      function renderUseCase() {
+        const uc = USE_CASES[state.useCase];
+        document.querySelectorAll(".dial-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.usecase === state.useCase);
+        });
+        document.getElementById("dial-title").textContent = uc.title;
+        document.getElementById("dial-route").textContent = uc.route;
+        document.getElementById("dial-copy").textContent = uc.copy;
+      }
+
+      function renderSlip() {
+        document.querySelectorAll(".mode-pill").forEach((b) => {
+          b.classList.toggle("active", b.dataset.slipMode === state.slipMode);
+        });
+
+        const modeTag = document.getElementById("slip-mode-tag");
+        const routeLbl = document.getElementById("slip-route-label");
+        const subLbl = document.getElementById("slip-sub-label");
+
+        if (state.slipMode === "invoice") {
+          modeTag.textContent = "/pay/{id}";
+          routeLbl.textContent = "/pay/" + state.invoiceId;
+          subLbl.textContent = "SSE stream: /pay/" + state.invoiceId + "/events";
+        } else if (state.slipMode === "link") {
+          modeTag.textContent = "/p/{slug}";
+          routeLbl.textContent = "/p/pro-plan → " + state.invoiceId;
+          subLbl.textContent = "Reusable link mints a fresh INV- invoice";
+        } else {
+          modeTag.textContent = "/widget.js";
+          routeLbl.textContent = "OalgoPay.open(\"" + state.invoiceId + "\")";
+          subLbl.textContent = "postMessage callbacks: onStatus · onPaid · onClose";
+        }
+
+        const parsed = parseBntToAtomic(state.amountStr);
+        document.getElementById("slip-atomic-out").textContent = parsed.formatted;
+
+        const cleanAmt = parsed.valid ? state.amountStr.trim() : "0";
+        const uri = `blocknet://pay?amount=${cleanAmt}&memo=${state.invoiceId}`;
+        document.getElementById("slip-uri-text").textContent = uri;
+        document.getElementById("bntpay-preview").textContent = "bntpay.com/" + state.invoiceId;
+        renderSvgQr(uri);
+
+        const badge = document.getElementById("slip-status-badge");
+        badge.className = "status-badge " + state.status;
+        document.getElementById("slip-status-text").textContent = state.status;
+
+        const pct = state.status === "expired"
+          ? 100
+          : Math.round((state.confirmations / state.requiredConfirmations) * 100);
+        const fill = document.getElementById("candy-fill");
+        fill.style.width = pct + "%";
+        fill.classList.toggle("animating", state.status === "seen" || state.status === "confirming");
+        fill.classList.toggle("confirmed", state.status === "confirmed");
+        fill.classList.toggle("expired", state.status === "expired");
+
+        document.getElementById("conf-label").textContent =
+          state.status === "expired"
+            ? "Expired (30s sweep)"
+            : `Confirmations: ${state.confirmations} / ${state.requiredConfirmations}`;
+
+        const antiDouble = document.getElementById("antidouble-banner");
+        const lockActive = state.status === "seen" || state.status === "confirming" || state.status === "confirmed";
+        antiDouble.classList.toggle("visible", lockActive);
+        if (state.status === "confirmed") {
+          antiDouble.innerHTML = "<strong>Settled:</strong> Invoice confirmed on-chain (" +
+            state.requiredConfirmations + "/" + state.requiredConfirmations + "). Anti-double-pay lock stays engaged.";
+        } else if (lockActive) {
+          antiDouble.innerHTML = "<strong>Anti-double-pay lock active:</strong> Payment seen on-chain; controls stay locked while confirmations climb.";
+        }
+
+        document.getElementById("slip-amount-input").disabled = lockActive;
+        document.getElementById("btn-sim-pay").disabled = lockActive;
+      }
+
+      function stopSimulation() {
+        if (state.timerId !== null) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+        }
+      }
+
+      function startSettlementSim() {
+        stopSimulation();
+        const parsed = parseBntToAtomic(state.amountStr);
+        if (!parsed.valid) {
+          showToast("Enter a valid BNT amount (≤ 8 decimals)");
+          return;
+        }
+
+        const unix = Math.floor(Date.now() / 1000);
+        state.status = "seen";
+        state.confirmations = 0;
+        renderSlip();
+
+        const seenSig = pseudoHmacHex(`${unix}.payment.seen.${state.invoiceId}`);
+        appendWire(`SSE event=seen invoice=${state.invoiceId} amount_bnt=${state.amountStr} atomic=${parsed.rawAtomic}`);
+        appendWire(`WEBHOOK payment.seen | X-OalgoPay-Signature: t=${unix},v1=${seenSig}`);
+
+        state.timerId = setInterval(() => {
+          state.confirmations += 1;
+          if (state.confirmations < state.requiredConfirmations) {
+            state.status = "confirming";
+            renderSlip();
+            appendWire(`SSE event=tick invoice=${state.invoiceId} conf=${state.confirmations}/${state.requiredConfirmations}`);
+          } else {
+            state.status = "confirmed";
+            stopSimulation();
+            renderSlip();
+            const confUnix = Math.floor(Date.now() / 1000);
+            const confSig = pseudoHmacHex(`${confUnix}.invoice.confirmed.${state.invoiceId}`);
+            appendWire(`SSE event=confirmed invoice=${state.invoiceId} conf=${state.confirmations}/${state.requiredConfirmations} paid_bnt=${state.amountStr}`);
+            appendWire(`WEBHOOK invoice.confirmed | X-OalgoPay-Signature: t=${confUnix},v1=${confSig}`);
+            showToast("Invoice " + state.invoiceId + " confirmed!");
+          }
+        }, 620);
+      }
+
+      function triggerExpirySim() {
+        stopSimulation();
+        state.status = "expired";
+        state.confirmations = 0;
+        renderSlip();
+        const unix = Math.floor(Date.now() / 1000);
+        const expSig = pseudoHmacHex(`${unix}.invoice.expired.${state.invoiceId}`);
+        appendWire(`SWEEP 30s expiry triggered for ${state.invoiceId}`);
+        appendWire(`WEBHOOK invoice.expired | X-OalgoPay-Signature: t=${unix},v1=${expSig}`);
+      }
+
+      function resetSlip(newId) {
+        stopSimulation();
+        if (newId) state.invoiceId = mintInvoiceId();
+        state.status = "pending";
+        state.confirmations = 0;
+        renderSlip();
+        appendWire(`RESET slip ready for ${state.invoiceId} (${state.amountStr} BNT)`);
+      }
+
+      function renderDrawer() {
+        const d = DRAWERS[state.drawer];
+        document.querySelectorAll(".folder-tab").forEach((t) => {
+          t.classList.toggle("active", t.dataset.drawer === state.drawer);
+        });
+        document.getElementById("drawer-title").textContent = d.title;
+        document.getElementById("drawer-desc").textContent = d.desc;
+
+        const tbody = document.getElementById("drawer-routes-body");
+        tbody.innerHTML = d.routes
+          .map(
+            (r) =>
+              `<tr><td><span class="method-tag">${r[0]}</span></td><td><code>${r[1]}</code></td><td>${r[2]}</td></tr>`
+          )
+          .join("");
+
+        const inv = document.getElementById("drawer-invariants");
+        inv.innerHTML = d.invariants.map((item) => `<li>${item}</li>`).join("");
+      }
+
+      function renderSnippet() {
+        document.querySelectorAll(".lang-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.lang === state.lang);
+        });
+        document.getElementById("drawer-code").textContent = SNIPPETS[state.lang];
+      }
+
+      function renderModuleInspector() {
+        const m = MODULES[state.module];
+        document.querySelectorAll(".bp-node").forEach((n) => {
+          n.classList.toggle("active", n.dataset.mod === state.module);
+        });
+        document.getElementById("insp-path").textContent = m.path;
+        document.getElementById("insp-layer").textContent = m.layer;
+        document.getElementById("insp-summary").textContent = m.summary;
+        document.getElementById("insp-points").innerHTML = m.points.map((p) => `<li>${p}</li>`).join("");
+        document.getElementById("insp-io").textContent = m.io;
+      }
+
+      function renderBench() {
+        document.querySelectorAll("[data-bench]").forEach((b) => {
+          b.classList.toggle("btn-gloss-primary", b.dataset.bench === state.bench);
+        });
+        document.getElementById("bench-cmd-code").textContent = BENCH_CMDS[state.bench];
+      }
+
+      /* ================= EVENT WIRING ================= */
+      document.querySelectorAll(".seg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".seg-btn").forEach((x) => x.classList.remove("active"));
+          btn.classList.add("active");
+          const target = document.getElementById(btn.dataset.jump);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      document.querySelectorAll(".dial-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.useCase = btn.dataset.usecase;
+          const uc = USE_CASES[state.useCase];
+          state.slipMode = uc.slipMode;
+          state.amountStr = uc.amount;
+          state.memo = uc.memo;
+          document.getElementById("slip-amount-input").value = uc.amount;
+          document.getElementById("slip-memo-input").value = uc.memo;
+          renderUseCase();
+          resetSlip(false);
+        });
+      });
+
+      document.querySelectorAll(".mode-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.slipMode = btn.dataset.slipMode;
+          renderSlip();
+        });
+      });
+
+      document.getElementById("slip-amount-input").addEventListener("input", (e) => {
+        state.amountStr = e.target.value;
+        renderSlip();
+      });
+
+      document.getElementById("slip-memo-input").addEventListener("input", (e) => {
+        state.memo = e.target.value;
+      });
+
+      document.getElementById("btn-sim-pay").addEventListener("click", startSettlementSim);
+      document.getElementById("hero-sim-btn").addEventListener("click", () => {
+        document.getElementById("clearing-desk").scrollIntoView({ behavior: "smooth" });
+        startSettlementSim();
+      });
+      document.getElementById("btn-sim-expire").addEventListener("click", triggerExpirySim);
+      document.getElementById("btn-mint-id").addEventListener("click", () => resetSlip(true));
+      document.getElementById("btn-reset-slip").addEventListener("click", () => resetSlip(false));
+      document.getElementById("btn-clear-log").addEventListener("click", () => {
+        document.getElementById("wire-log").textContent = "[cleared] Waiting for SSE / webhook events...";
+      });
+
+      document.getElementById("copy-uri-btn").addEventListener("click", () => {
+        copyText(document.getElementById("slip-uri-text").textContent, "blocknet:// URI");
+      });
+
+      document.getElementById("hero-copy-build").addEventListener("click", () => {
+        copyText("make build && ./bin/gateway", "build command");
+      });
+
+      document.querySelectorAll(".folder-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          state.drawer = tab.dataset.drawer;
+          if (state.drawer === "widget") state.lang = "html";
+          else if (state.drawer === "webhooks") state.lang = "go";
+          renderDrawer();
+          renderSnippet();
+        });
+      });
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.lang = btn.dataset.lang;
+          renderSnippet();
+        });
+      });
+
+      document.getElementById("copy-code-btn").addEventListener("click", () => {
+        copyText(SNIPPETS[state.lang], state.lang.toUpperCase() + " snippet");
+      });
+
+      document.querySelectorAll(".bp-node").forEach((node) => {
+        node.addEventListener("click", () => {
+          state.module = node.dataset.mod;
+          renderModuleInspector();
+        });
+      });
+
+      document.querySelectorAll("[data-bench]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.bench = btn.dataset.bench;
+          renderBench();
+        });
+      });
+
+      document.getElementById("copy-bench-btn").addEventListener("click", () => {
+        copyText(BENCH_CMDS[state.bench], "command");
+      });
+
+      /* ================= INIT ================= */
+      renderUseCase();
+      renderSlip();
+      renderDrawer();
+      renderSnippet();
+      renderModuleInspector();
+      renderBench();
+    })();
+  </script>
+</body>
+</html>
