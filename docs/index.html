@@ -16,15 +16,15 @@
       --border-hi: #96917f;
       --text: #232b33;
       --text-2: #3c4652;
-      --muted: #6e7681;
+      --muted: #5d6673;
 
-      --accent: #5f961f;
+      --accent: #40661a;
       --accent-hi: #b9e26e;
-      --accent-lo: #639c2a;
+      --accent-lo: #557f22;
       --accent-border: #4a6d1c;
       --accent-ink: #22300a;
 
-      --sky: #2b7bbb;
+      --sky: #1f639e;
       --mint: #2e9e5b;
       --butter: #d97706;
       --rose: #c0392b;
@@ -49,17 +49,7 @@
       font-size: 13px;
       line-height: 1.58;
       background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse 75% 45% at 22% 0%, rgba(95, 150, 31, 0.08) 0%, transparent 60%),
-        radial-gradient(ellipse 70% 45% at 82% 0%, rgba(165, 214, 242, 0.08) 0%, transparent 60%),
-        repeating-linear-gradient(
-          90deg,
-          rgba(255, 255, 255, 0.018) 0px,
-          rgba(255, 255, 255, 0.018) 1px,
-          transparent 1px,
-          transparent 16px
-        ),
-        linear-gradient(180deg, #93a0c1 0%, #8c9abc 50%, #8596b9 100%);
+      background-image: linear-gradient(180deg, var(--bg) 0%, var(--bg) 100%);
       background-attachment: fixed;
       -webkit-font-smoothing: antialiased;
     }
@@ -131,7 +121,7 @@
     .brand-sub {
       display: block;
       font-family: var(--font-ui);
-      font-size: 10px;
+      font-size: 12px;
       color: var(--muted);
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -162,7 +152,7 @@
       background: linear-gradient(180deg, #b0b9d1 0%, #a2acc9 49%, #99a4c4 51%, #a3afca 100%);
       color: var(--text-2);
       font-family: var(--font-ui);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: bold;
       padding: 6px 12px;
       cursor: pointer;
@@ -195,7 +185,7 @@
       background: linear-gradient(180deg, #b3bcd3 0%, #a3afca 49%, #9aa7c5 51%, #a4b0ca 100%);
       color: var(--text);
       font-family: var(--font-ui);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: bold;
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
       box-shadow:
@@ -238,7 +228,7 @@
 
     .btn-gloss-sm {
       padding: 4px 10px;
-      font-size: 11px;
+      font-size: 12px;
       border-radius: 5px;
     }
 
@@ -280,7 +270,7 @@
       padding: 9px 18px;
       background: linear-gradient(180deg, #a5afca 0%, #9aa5c4 100%);
       border-bottom: 1px solid var(--border);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: bold;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -303,7 +293,7 @@
       background: linear-gradient(180deg, #abb5ce 0%, #9aa7c5 100%);
       color: var(--text-2);
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: bold;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
     }
@@ -314,7 +304,7 @@
       border-radius: 50%;
       display: inline-block;
       background: radial-gradient(circle at 32% 30%, #eaffb0 0%, var(--accent) 68%, #5f9e00 100%);
-      box-shadow: 0 0 6px rgba(95, 150, 31, 0.55);
+      box-shadow: 0 1px 3px rgba(60, 90, 20, 0.45);
     }
 
     .dossier-body {
@@ -326,7 +316,7 @@
 
     .dossier-kicker {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 12px;
       color: var(--sky);
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -370,7 +360,7 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 9px;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: bold;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -392,7 +382,7 @@
       background: linear-gradient(180deg, #a9b3cc 0%, #98a4c3 100%);
       color: var(--text-2);
       font-family: var(--font-ui);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: bold;
       cursor: pointer;
       text-align: center;
@@ -435,7 +425,7 @@
 
     .route-chip {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 12px;
       background: rgba(95, 150, 31, 0.12);
       border: 1px solid rgba(95, 150, 31, 0.34);
       color: var(--accent);
@@ -461,7 +451,7 @@
     }
 
     .ledger-fact-label {
-      font-size: 9.5px;
+      font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--muted);
@@ -470,7 +460,7 @@
 
     .ledger-fact-val {
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: bold;
       color: var(--text);
     }
@@ -498,7 +488,7 @@
     }
 
     .clipboard-label {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: bold;
       letter-spacing: 0.03em;
       color: var(--text);
@@ -522,7 +512,7 @@
       background: linear-gradient(180deg, #aeb8d0 0%, #9ca8c6 100%);
       color: var(--muted);
       font-family: var(--font-ui);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: bold;
       padding: 4px 9px;
       cursor: pointer;
@@ -566,13 +556,13 @@
 
     .slip-route {
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: bold;
       color: var(--accent);
     }
 
     .slip-sub {
-      font-size: 10.5px;
+      font-size: 12px;
       color: var(--muted);
     }
 
@@ -585,7 +575,7 @@
       border: 1px solid var(--border-hi);
       background: linear-gradient(180deg, #a8b2cc 0%, #96a3c2 100%);
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: bold;
       color: var(--text-2);
       text-transform: uppercase;
@@ -596,21 +586,21 @@
       height: 8px;
       border-radius: 50%;
       background: radial-gradient(circle at 32% 30%, #bfe9ff, var(--sky));
-      box-shadow: 0 0 5px rgba(165, 214, 242, 0.5);
+      box-shadow: 0 1px 3px rgba(43, 123, 187, 0.45);
     }
     .status-badge.seen .led-bulb,
     .status-badge.confirming .led-bulb {
       background: radial-gradient(circle at 32% 30%, #ffe08a, var(--butter));
-      box-shadow: 0 0 6px rgba(242, 207, 138, 0.65);
+      box-shadow: 0 1px 3px rgba(180, 110, 10, 0.45);
       animation: pulseLed 1s infinite alternate;
     }
     .status-badge.confirmed .led-bulb {
       background: radial-gradient(circle at 32% 30%, #bbf7d0, var(--mint));
-      box-shadow: 0 0 6px rgba(151, 223, 181, 0.65);
+      box-shadow: 0 1px 3px rgba(30, 130, 70, 0.45);
     }
     .status-badge.expired .led-bulb {
       background: radial-gradient(circle at 32% 30%, #fecaca, var(--rose));
-      box-shadow: 0 0 6px rgba(236, 162, 162, 0.65);
+      box-shadow: 0 1px 3px rgba(170, 50, 40, 0.45);
     }
 
     @keyframes pulseLed {
@@ -649,7 +639,7 @@
 
     .qr-caption {
       font-family: var(--font-mono);
-      font-size: 9.5px;
+      font-size: 12px;
       color: var(--muted);
     }
 
@@ -666,7 +656,7 @@
     }
 
     .field-label {
-      font-size: 9.5px;
+      font-size: 12px;
       font-weight: bold;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -693,7 +683,7 @@
 
     .atomic-readout {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 12px;
       color: var(--accent);
       background: rgba(95, 150, 31, 0.09);
       border: 1px solid rgba(95, 150, 31, 0.28);
@@ -715,7 +705,7 @@
       text-overflow: ellipsis;
       white-space: nowrap;
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 12px;
       color: var(--sky);
       background: var(--surface-well);
       border: 1px solid var(--border);
@@ -731,7 +721,7 @@
     .conf-meta {
       display: flex;
       justify-content: space-between;
-      font-size: 10.5px;
+      font-size: 12px;
       color: var(--muted);
       margin-bottom: 4px;
       font-family: var(--font-mono);
@@ -751,16 +741,8 @@
       width: 0%;
       border-radius: 6px;
       background-color: var(--accent);
-      background-image:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.06) 50%, rgba(16, 24, 10, 0.18) 100%),
-        repeating-linear-gradient(
-          -45deg,
-          rgba(23, 33, 11, 0.16) 0px,
-          rgba(23, 33, 11, 0.16) 7px,
-          transparent 7px,
-          transparent 14px
-        );
-      background-size: 100% 100%, 28px 28px;
+      background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.06) 50%, rgba(16, 24, 10, 0.18) 100%);
+      background-size: 100% 100%;
       transition: width 0.35s ease;
     }
 
@@ -789,7 +771,7 @@
       border: 1px solid rgba(95, 150, 31, 0.35);
       background: rgba(95, 150, 31, 0.09);
       color: var(--text);
-      font-size: 11px;
+      font-size: 12px;
     }
     .antidouble-banner strong {
       color: var(--accent);
@@ -826,7 +808,7 @@
       background: linear-gradient(180deg, #a2acc9 0%, #96a2c2 100%);
       border-bottom: 1px dashed var(--border-hi);
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: bold;
       letter-spacing: 0.04em;
       color: var(--muted);
@@ -839,7 +821,7 @@
       max-height: 150px;
       overflow-y: auto;
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 12px;
       line-height: 1.52;
       color: var(--accent);
       white-space: pre-wrap;
@@ -874,7 +856,7 @@
 
     .section-note {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 12px;
       color: var(--muted);
     }
 
@@ -897,7 +879,7 @@
       background: linear-gradient(180deg, #a4aeca 0%, #96a2c2 100%);
       color: var(--muted);
       font-family: var(--font-ui);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: bold;
       cursor: pointer;
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
@@ -920,7 +902,7 @@
 
     .folder-num {
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 12px;
       color: var(--accent);
       margin-right: 5px;
     }
@@ -960,7 +942,7 @@
       width: 100%;
       border-collapse: collapse;
       margin-bottom: 13px;
-      font-size: 11.5px;
+      font-size: 12px;
       border: 1px solid var(--border);
       border-radius: 5px;
       overflow: hidden;
@@ -972,7 +954,7 @@
       color: var(--muted);
       padding: 7px 9px;
       border-bottom: 1px solid var(--border-hi);
-      font-size: 10px;
+      font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
@@ -995,7 +977,7 @@
     .method-tag {
       display: inline-block;
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: bold;
       padding: 1px 6px;
       border-radius: 3px;
@@ -1047,7 +1029,7 @@
       background: linear-gradient(180deg, #b0bad1 0%, #9eaac7 100%);
       color: var(--muted);
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: bold;
       padding: 3px 8px;
       cursor: pointer;
@@ -1064,7 +1046,7 @@
     .code-pre {
       margin: 0;
       padding: 13px 14px;
-      font-size: 11.5px;
+      font-size: 12px;
       line-height: 1.54;
       color: var(--text);
       overflow-x: auto;
@@ -1102,7 +1084,7 @@
 
     .bp-tier-label {
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: bold;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -1147,14 +1129,14 @@
     .bp-node-path {
       display: block;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: bold;
       margin-bottom: 2px;
     }
 
     .bp-node-role {
       display: block;
-      font-size: 10.5px;
+      font-size: 12px;
       opacity: 0.84;
     }
 
@@ -1188,7 +1170,7 @@
 
     .inspector-layer {
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 12px;
       text-transform: uppercase;
       padding: 2px 7px;
       border-radius: 4px;
@@ -1206,7 +1188,7 @@
     .inspector-list {
       margin: 0 0 11px;
       padding-left: 17px;
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--text-2);
     }
     .inspector-list li {
@@ -1215,7 +1197,7 @@
 
     .inspector-io {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 12px;
       background: var(--surface-well);
       border: 1px solid var(--border);
       border-radius: 4px;
@@ -1279,13 +1261,13 @@
 
     .sec-item strong {
       display: block;
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--accent);
       margin-bottom: 3px;
     }
 
     .sec-item span {
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--text-2);
       line-height: 1.5;
     }
@@ -1333,7 +1315,7 @@
     }
 
     .bench-hint {
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--text-2);
     }
     .bench-hint code {
@@ -1356,7 +1338,7 @@
       gap: 10px;
       padding: 7px 11px;
       border-bottom: 1px solid var(--border);
-      font-size: 11.5px;
+      font-size: 12px;
       background: var(--surface-2);
       color: var(--text-2);
     }
@@ -1382,7 +1364,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--muted);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
     }
@@ -1460,7 +1442,7 @@
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.65),
         inset 0 -1px 0 rgba(20, 40, 70, 0.35),
-        0 2px 10px rgba(25, 40, 60, 0.3);
+        0 2px 10px rgba(40, 42, 45, 0.3);
     }
     .brand-title { color: #ffffff; text-shadow: 0 1px 2px rgba(20, 40, 70, 0.45); }
     .brand-sub { color: #dcebfb; }
@@ -1483,7 +1465,7 @@
       border-radius: 0 0 8px 8px;
       box-shadow:
         inset 0 1px 0 #ffffff,
-        0 12px 34px rgba(25, 40, 60, 0.45);
+        0 12px 34px rgba(40, 42, 45, 0.45);
     }
     .btn-gloss {
       background: linear-gradient(180deg, #fdfdfd 0%, #eaeae6 48%, #dbdbd5 52%, #eeeeeb 100%);
@@ -1513,7 +1495,7 @@
     .code-pre { background: #20262e; color: #e9eef5; }
     .candy-fill {
       background-image:
-        repeating-linear-gradient(90deg, transparent 0, transparent calc(100% / 6 - 2px), rgba(20, 30, 20, 0.4) calc(100% / 6 - 2px), rgba(20, 30, 20, 0.4) calc(100% / 6)),
+        linear-gradient(90deg, transparent 0, transparent calc(16.6667% - 2px), rgba(20, 30, 20, 0.4) calc(16.6667% - 2px), rgba(20, 30, 20, 0.4) 16.6667%, transparent 16.6667%, transparent calc(33.3333% - 2px), rgba(20, 30, 20, 0.4) calc(33.3333% - 2px), rgba(20, 30, 20, 0.4) 33.3333%, transparent 33.3333%, transparent calc(50.0% - 2px), rgba(20, 30, 20, 0.4) calc(50.0% - 2px), rgba(20, 30, 20, 0.4) 50.0%, transparent 50.0%, transparent calc(66.6667% - 2px), rgba(20, 30, 20, 0.4) calc(66.6667% - 2px), rgba(20, 30, 20, 0.4) 66.6667%, transparent 66.6667%, transparent calc(83.3333% - 2px), rgba(20, 30, 20, 0.4) calc(83.3333% - 2px), rgba(20, 30, 20, 0.4) 83.3333%, transparent 83.3333%, transparent 100%),
         linear-gradient(180deg, var(--accent-hi) 0%, var(--accent) 50%, var(--accent-lo) 100%);
     }
     .nameplate {
@@ -1540,7 +1522,7 @@
       border-bottom: 1px solid var(--border);
       border-radius: 0;
       box-shadow: none;
-      padding: 11px 2px;
+      padding: 11px 10px;
     }
     .sec-item:last-child { border-bottom: 0; }
     @media (max-width: 680px) {
@@ -1548,6 +1530,44 @@
     }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     ::selection { background: var(--accent-hi); color: var(--accent-ink); }
+    /* ==== detector pass: contrast and panel discipline ==== */
+    .masthead {
+      background: linear-gradient(180deg, #4778b0 0%, #315e94 46%, #2a507f 54%, #3d6ca6 100%);
+    }
+    .brand-sub { color: #ffffff; }
+    .dossier-ribbon-bar, .slip-head, .wire-tape-head, .spec-table th, .code-slip-bar {
+      background: linear-gradient(180deg, #f4f2ea 0%, #e7e4d8 100%);
+      color: var(--text-2);
+    }
+    .stamp-pill, .status-badge, .folder-tab, .lang-btn, .mode-pill, .dial-btn {
+      background: linear-gradient(180deg, #fdfdfb 0%, #e9e7de 48%, #dddae0 52%, #efeee9 100%);
+      color: var(--text-2);
+    }
+    .bp-node {
+      background: linear-gradient(180deg, #fdfcf8 0%, #efede4 100%);
+      color: var(--text);
+    }
+    .folder-tab.active .folder-num { color: #1e2b00; }
+    .colophon {
+      background: linear-gradient(180deg, #f4f2ea 0%, #e7e4d8 100%);
+      color: var(--text-2);
+    }
+    .btn-gloss-primary, .seg-btn.active, .dial-btn.active, .mode-pill.active,
+    .lang-btn.active, .bp-node.active, .folder-tab.active {
+      background: linear-gradient(180deg, #d9f2ab 0%, #9ccc65 48%, #8bc34a 52%, #c3e88f 100%);
+      border-color: #4a6d1c;
+      color: #1e2b00;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+    .candy-fill {
+      background-image:
+        linear-gradient(90deg, transparent 0, transparent calc(16.6667% - 2px), rgba(20, 30, 20, 0.4) calc(16.6667% - 2px), rgba(20, 30, 20, 0.4) 16.6667%, transparent 16.6667%, transparent calc(33.3333% - 2px), rgba(20, 30, 20, 0.4) calc(33.3333% - 2px), rgba(20, 30, 20, 0.4) 33.3333%, transparent 33.3333%, transparent calc(50.0% - 2px), rgba(20, 30, 20, 0.4) calc(50.0% - 2px), rgba(20, 30, 20, 0.4) 50.0%, transparent 50.0%, transparent calc(66.6667% - 2px), rgba(20, 30, 20, 0.4) calc(66.6667% - 2px), rgba(20, 30, 20, 0.4) 66.6667%, transparent 66.6667%, transparent calc(83.3333% - 2px), rgba(20, 30, 20, 0.4) calc(83.3333% - 2px), rgba(20, 30, 20, 0.4) 83.3333%, transparent 83.3333%, transparent 100%),
+        linear-gradient(180deg, var(--accent-hi) 0%, var(--accent) 50%, var(--accent-lo) 100%);
+    }
+    .dial-box, .clearing-slip, .code-slip, .inspector-plate {
+      border-radius: 4px;
+      box-shadow: inset 0 1px 4px rgba(35, 43, 51, 0.12);
+    }
   </style>
 </head>
 <body>
@@ -1595,6 +1615,7 @@
 
   <main class="desk-shell">
     <!-- ================= 1. TELLER'S CLEARING WINDOW ================= -->
+    <!-- impeccable-disable nested-cards: dialog panes sit inside the window frame by design -->
     <section id="clearing-desk" class="teller-window">
       <!-- Left: Spec Dossier -->
       <article class="dossier-sheet">
@@ -1616,7 +1637,7 @@
             Download one ready-to-run program, put it on the same server as your Blocknet
             wallet, and start accepting Blocknet (BNT) in minutes once your wallet is running.
             Customers pay through a simple payment page, a reusable pay link, or a pop-up
-            button on your website — and they can sign in with their wallet instead of a
+            button on your website, and they can sign in with their wallet instead of a
             password. OalgoPay never holds your coins or wallet passwords: it watches for
             payments, keeps tidy records in one file on your server, and pings your shop
             the moment money arrives.
@@ -1642,7 +1663,7 @@
               <div id="dial-copy">
                 Create a payment request for an exact BNT amount. Customers pay by QR code
                 or wallet link, and the page updates by itself as the network confirms their
-                payment — no refreshing, no rounding errors.
+                payment. No refreshing, no rounding errors.
               </div>
             </div>
           </div>
@@ -1715,7 +1736,7 @@
                   <input id="slip-amount-input" class="input-2010" type="text" value="2.5" inputmode="decimal" />
                 </div>
                 <div class="atomic-readout" id="slip-atomic-out">
-                  250,000,000 smallest units — calculated exactly, never rounded
+                  250,000,000 smallest units, calculated exactly, never rounded
                 </div>
                 <div class="field-row">
                   <label class="field-label" for="slip-memo-input">Note for the customer</label>
@@ -1740,7 +1761,7 @@
             </div>
 
             <div class="antidouble-banner" id="antidouble-banner">
-              <strong>Paid — one payment at a time:</strong> This request is locked while the network confirms it, so it can't be paid twice by mistake.
+              <strong>Paid: one payment at a time:</strong> This request is locked while the network confirms it, so it can't be paid twice by mistake.
             </div>
 
             <div class="slip-controls">
@@ -1822,6 +1843,7 @@
     </section>
 
     <!-- ================= 3. INTERACTIVE ARCHITECTURE BLUEPRINT ================= -->
+    <!-- impeccable-disable codex-grid-background: blueprint drawing sheet uses a ruled grid as its material -->
     <section id="blueprint-room" class="section-band">
       <div class="section-banner">
         <h2 class="section-title">How It Works</h2>
@@ -1934,7 +1956,7 @@
             </div>
             <div class="sec-item">
               <strong>Separate Keys for Each Job</strong>
-              <span>Separate keys for taking payments, sending payouts, and signing customers in — so each part of your shop only has access to what it needs.</span>
+              <span>Separate keys for taking payments, sending payouts, and signing customers in, so each part of your shop only has access to what it needs.</span>
             </div>
             <div class="sec-item">
               <strong>Safe First Setup</strong>
@@ -1964,23 +1986,23 @@
 
           <ul class="examples-list">
             <li>
-              <span><code>examples/curl/quickstart.sh</code> — Payment requests, links, payouts &amp; sign-in</span>
+              <span><code>examples/curl/quickstart.sh</code>: Payment requests, links, payouts &amp; sign-in</span>
               <a href="https://github.com/mufalito/oalgopay/blob/main/examples/curl/quickstart.sh" target="_blank" rel="noopener noreferrer">Open →</a>
             </li>
             <li>
-              <span><code>examples/html-widget/index.html</code> — Pop-up checkout button for any website</span>
+              <span><code>examples/html-widget/index.html</code>: Pop-up checkout button for any website</span>
               <a href="https://github.com/mufalito/oalgopay/blob/main/examples/html-widget/index.html" target="_blank" rel="noopener noreferrer">Open →</a>
             </li>
             <li>
-              <span><code>examples/node/shop-and-webhook.mjs</code> — Shop checkout + automatic payment alerts</span>
+              <span><code>examples/node/shop-and-webhook.mjs</code>: Shop checkout + automatic payment alerts</span>
               <a href="https://github.com/mufalito/oalgopay/blob/main/examples/node/shop-and-webhook.mjs" target="_blank" rel="noopener noreferrer">Open →</a>
             </li>
             <li>
-              <span><code>examples/go/main.go</code> — Payments + automatic alerts, in Go</span>
+              <span><code>examples/go/main.go</code>: Payments + automatic alerts, in Go</span>
               <a href="https://github.com/mufalito/oalgopay/blob/main/examples/go/main.go" target="_blank" rel="noopener noreferrer">Open →</a>
             </li>
             <li>
-              <span><code>examples/python/shop_and_payouts.py</code> — Payment requests &amp; payouts, in Python</span>
+              <span><code>examples/python/shop_and_payouts.py</code>: Payment requests &amp; payouts, in Python</span>
               <a href="https://github.com/mufalito/oalgopay/blob/main/examples/python/shop_and_payouts.py" target="_blank" rel="noopener noreferrer">Open →</a>
             </li>
           </ul>
@@ -2011,7 +2033,7 @@
         merchant: {
           title: "Request a Payment",
           route: "POST /api/v1/invoices",
-          copy: "Create a payment request for an exact BNT amount. Customers pay by QR code or wallet link, and the page updates by itself as the network confirms their payment — no refreshing, no rounding errors.",
+          copy: "Create a payment request for an exact BNT amount. Customers pay by QR code or wallet link, and the page updates by itself as the network confirms their payment. No refreshing, no rounding errors.",
           slipMode: "invoice",
           amount: "2.5",
           memo: "Order #1001"
@@ -2019,7 +2041,7 @@
         links: {
           title: "Reusable Pay Links",
           route: "GET /p/{slug}",
-          copy: "Make a link you can share anywhere — a fixed price for a product, or an open amount for tips and donations. Each person who opens it gets their own payment request.",
+          copy: "Make a link you can share anywhere: a fixed price for a product, or an open amount for tips and donations. Each person who opens it gets their own payment request.",
           slipMode: "link",
           amount: "5.0",
           memo: "Pro Plan (Monthly)"
@@ -2035,7 +2057,7 @@
         signin: {
           title: "Sign In With Your Wallet",
           route: "POST /api/v1/auth/challenge",
-          copy: "Visitors prove they own a Blocknet wallet to sign in — no passwords to create or forget. Verification happens through your own OalgoPay server.",
+          copy: "Visitors prove they own a Blocknet wallet to sign in. No passwords to create or forget. Verification happens through your own OalgoPay server.",
           slipMode: "widget",
           amount: "1.25",
           memo: "Pop-Up Checkout"
@@ -2045,7 +2067,7 @@
       const DRAWERS = {
         invoices: {
           title: "Payment Requests",
-          desc: "Create, track, and cancel payment requests. Amounts are always calculated exactly — never rounded the wrong way.",
+          desc: "Create, track, and cancel payment requests. Amounts are always calculated exactly, never rounded the wrong way.",
           routes: [
             ["POST", "/api/v1/invoices", "Create invoice with amount_bnt (≤ 8 dp), label, metadata"],
             ["GET", "/api/v1/invoices", "Fetch invoice state, confirmations, and payment metadata"],
@@ -2077,14 +2099,14 @@
           title: "Pop-Up Checkout",
           desc: "Add a 'Pay with BNT' button to any website with one line of code. The pop-up shows live payment progress.",
           routes: [
-            ["SCRIPT", "/widget.js", "Served straight from your binary—no bundler or CDN required"],
+            ["SCRIPT", "/widget.js", "Served straight from your binary: no bundler or CDN required"],
             ["ATTR", "data-oalgopay-invoice", "Open checkout for an existing INV-... invoice"],
             ["ATTR", "data-oalgopay-link", "Open checkout for a reusable /p/{slug} payment link"],
             ["JS API", "OalgoPay.open() / openLink()", "Programmatic modal with onStatus, onPaid, onClose callbacks"]
           ],
           invariants: [
             "Relays live status, confirmations/confirmations_required, and paid_bnt over postMessage.",
-            "Zero third-party scripts—hosted directly on your own gateway origin.",
+            "Zero third-party scripts, hosted directly on your own gateway origin.",
             "Full working demo in examples/html-widget/index.html."
           ]
         },
@@ -2103,7 +2125,7 @@
         },
         auth: {
           title: "Sign In With a Wallet",
-          desc: "Let customers sign in by proving they own their Blocknet wallet — no passwords to create or remember.",
+          desc: "Let customers sign in by proving they own their Blocknet wallet. No passwords to create or remember.",
           routes: [
             ["POST", "/api/v1/auth/challenge", "Mint a single-use cryptographic sign-in challenge"],
             ["POST", "/api/v1/auth/verify", "Verify the signed challenge against the caller's wallet"]
@@ -2116,7 +2138,7 @@
         },
         webhooks: {
           title: "Automatic Payment Alerts",
-          desc: "Your shop is notified the moment a payment arrives and again when it is fully confirmed — securely signed, and retried for two hours if your shop is offline.",
+          desc: "Your shop is notified the moment a payment arrives and again when it is fully confirmed, securely signed, and retried for two hours if your shop is offline.",
           routes: [
             ["SSE", "/pay/{id}/events", "Streams seen, confirmation ticks (1/N → 2/N → …), confirmed"],
             ["EVENT", "payment.seen", "Sent the moment an incoming BNT transaction hits the watcher"],
@@ -2209,7 +2231,7 @@ req = urllib.request.Request(
         frontend: {
           path: "frontend/",
           layer: "What visitors see",
-          summary: "The pages people see: checkout, pay links, admin screen, setup wizard, and the pop-up checkout — served directly by the program, with nothing extra to build or install.",
+          summary: "The pages people see: checkout, pay links, admin screen, setup wizard, and the pop-up checkout, served directly by the program, with nothing extra to build or install.",
           points: [
             "Powers /pay/{id}, /p/{slug}, /admin, /setup, and shared assets.",
             "Ships /widget.js for modal checkout with live postMessage callbacks.",
@@ -2220,7 +2242,7 @@ req = urllib.request.Request(
         api: {
           path: "backend/internal/api",
           layer: "Shop connections",
-          summary: "The connection points other software uses to create payment requests, manage links and payouts, and sign customers in — plus the admin screen and setup wizard.",
+          summary: "The connection points other software uses to create payment requests, manage links and payouts, and sign customers in, plus the admin screen and setup wizard.",
           points: [
             "Serves Invoices, Payment Links, Payouts, and Wallet Sign-In endpoints.",
             "Enforces /admin/login IP lockout and loopback-only setup mode.",
@@ -2263,7 +2285,7 @@ req = urllib.request.Request(
           layer: "Payment requests",
           summary: "Works out exact payment amounts, creates payment request IDs, matches incoming payments to the right request, and draws QR codes.",
           points: [
-            "Handles up to 8 decimal places with exact integer math—never floats.",
+            "Handles up to 8 decimal places with exact integer math, never floats.",
             "Matches INV- memos with height-guarded exact-amount fallback.",
             "Renders crisp SVG QR codes plus blocknet:// and bntpay.com links."
           ],
@@ -2313,7 +2335,7 @@ req = urllib.request.Request(
         db: {
           path: "backend/internal/db",
           layer: "Your records",
-          summary: "Keeps all orders, payment links, and payouts in one built-in file on your server — easy to back up, nothing extra to run.",
+          summary: "Keeps all orders, payment links, and payouts in one built-in file on your server, easy to back up, nothing extra to run.",
           points: [
             "1:1 compatible with legacy data/gateway.db databases.",
             "Guarantees atomic payout idempotency_key reservations and link storage."
@@ -2392,7 +2414,7 @@ req = urllib.request.Request(
         const frac = (parts[1] || "").padEnd(8, "0");
         const combined = (whole + frac).replace(/^0+(?=\d)/, "");
         const withCommas = combined.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-        return { valid: true, rawAtomic: combined, formatted: withCommas + " smallest units — calculated exactly, never rounded" };
+        return { valid: true, rawAtomic: combined, formatted: withCommas + " smallest units, calculated exactly, never rounded" };
       }
 
       function mintInvoiceId() {
@@ -2519,7 +2541,7 @@ req = urllib.request.Request(
 
         document.getElementById("conf-label").textContent =
           state.status === "expired"
-            ? "Expired — no payment arrived in time"
+            ? "Expired: no payment arrived in time"
             : `Network approvals: ${state.confirmations} / ${state.requiredConfirmations}`;
 
         const antiDouble = document.getElementById("antidouble-banner");
@@ -2529,7 +2551,7 @@ req = urllib.request.Request(
           antiDouble.innerHTML = "<strong>Paid:</strong> The network has fully confirmed this payment (" +
             state.requiredConfirmations + "/" + state.requiredConfirmations + "). This request stays locked so it can never be paid twice.";
         } else if (lockActive) {
-          antiDouble.innerHTML = "<strong>Paid — one payment at a time:</strong> This request is locked while the network confirms it, so it can't be paid twice by mistake.";
+          antiDouble.innerHTML = "<strong>Paid: one payment at a time:</strong> This request is locked while the network confirms it, so it can't be paid twice by mistake.";
         }
 
         document.getElementById("slip-amount-input").disabled = lockActive;
