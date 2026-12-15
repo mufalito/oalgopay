@@ -1472,15 +1472,15 @@
         </svg>
         <span>
           <span class="brand-title">OalgoPay</span>
-          <span class="brand-sub">Self-Hosted Blocknet (BNT) Payments</span>
+          <span class="brand-sub">Accept Blocknet payments on your own server</span>
         </span>
       </a>
 
       <nav class="nav-strip" aria-label="Primary navigation">
         <div class="seg-group" role="tablist">
-          <button type="button" class="seg-btn active" data-jump="clearing-desk">Clearing Desk</button>
-          <button type="button" class="seg-btn" data-jump="filing-cabinet">API Drawers</button>
-          <button type="button" class="seg-btn" data-jump="blueprint-room">Blueprint</button>
+          <button type="button" class="seg-btn active" data-jump="clearing-desk">Try the Demo</button>
+          <button type="button" class="seg-btn" data-jump="filing-cabinet">For Developers</button>
+          <button type="button" class="seg-btn" data-jump="blueprint-room">How It Works</button>
           <button type="button" class="seg-btn" data-jump="deploy-bench">Quick Start</button>
         </div>
         <a class="btn-gloss btn-gloss-primary" href="https://github.com/mufalito/oalgopay" target="_blank" rel="noopener noreferrer">
@@ -1496,74 +1496,79 @@
       <!-- Left: Spec Dossier -->
       <article class="dossier-sheet">
         <div class="dossier-ribbon-bar">
-          <span>Merchant Gateway · v1</span>
+          <span>Payment Gateway · v1</span>
           <div class="stamp-pills">
             <span class="stamp-pill"><span class="dot-enamel"></span>Blocknet Mainnet</span>
             <span class="stamp-pill">Go 1.25+</span>
-            <span class="stamp-pill">Static Binary</span>
+            <span class="stamp-pill">One-File Download</span>
             <span class="stamp-pill">MIT</span>
           </div>
         </div>
 
         <div class="dossier-body">
-          <p class="dossier-kicker">ONE BINARY · YOUR SERVER · ZERO CUSTODY</p>
+          <p class="dossier-kicker">ONE DOWNLOAD · YOUR SERVER · YOUR MONEY STAYS YOURS</p>
           <h1 class="dossier-headline">
-            Accept <em>Blocknet</em> directly. Keep every key.
+            Accept <em>Blocknet</em> payments. Keep control of your money.
           </h1>
           <p class="dossier-lead">
-            Drop one static binary beside your Blocknet daemon and start taking BNT in minutes.
-            Hosted checkout pages, reusable payment links, a modal widget, idempotent payouts,
-            and wallet sign-in—all stored in a single SQLite file with signed webhooks.
+            Download one ready-to-run program, put it on the same server as your Blocknet
+            wallet, and start accepting Blocknet (BNT) in minutes once your wallet is running.
+            Customers pay through a simple payment page, a reusable pay link, or a pop-up
+            button on your website — and they can sign in with their wallet instead of a
+            password. OalgoPay never holds your coins or wallet passwords: it watches for
+            payments, keeps tidy records in one file on your server, and pings your shop
+            the moment money arrives.
           </p>
 
           <!-- Interactive Use-Case Dial -->
           <div class="dial-box">
             <div class="dial-header">
-              <span>Pick a flow to preview</span>
-              <span>Updates live slip →</span>
+              <span>Choose what you'd like to do</span>
+              <span>See it in the demo →</span>
             </div>
             <div class="dial-tabs" role="tablist">
-              <button type="button" class="dial-btn active" data-usecase="merchant">Invoices</button>
+              <button type="button" class="dial-btn active" data-usecase="merchant">Request Payment</button>
               <button type="button" class="dial-btn" data-usecase="links">Pay Links</button>
-              <button type="button" class="dial-btn" data-usecase="payouts">Payouts</button>
-              <button type="button" class="dial-btn" data-usecase="signin">Wallet Auth</button>
+              <button type="button" class="dial-btn" data-usecase="payouts">Pay Someone Back</button>
+              <button type="button" class="dial-btn" data-usecase="signin">Wallet Sign-In</button>
             </div>
             <div class="dial-readout" id="dial-readout">
               <div class="dial-readout-title">
-                <span id="dial-title">Merchant Invoices</span>
+                <span id="dial-title">Request a Payment</span>
                 <span class="route-chip" id="dial-route">POST /api/v1/invoices</span>
               </div>
               <div id="dial-copy">
-                Integer-exact BNT math down to 8 decimals, automatic INV- memo matching with exact-amount
-                fallback, blocknet:// URIs, bntpay.com links, and crisp SVG QR codes.
+                Create a payment request for an exact BNT amount. Customers pay by QR code
+                or wallet link, and the page updates by itself as the network confirms their
+                payment — no refreshing, no rounding errors.
               </div>
             </div>
           </div>
 
           <div class="dossier-actions">
             <button type="button" class="btn-gloss btn-gloss-primary" id="hero-sim-btn">
-              Simulate Settlement
+              Try the Live Demo
             </button>
             <button type="button" class="btn-gloss" id="hero-copy-build">
-              Copy Build Command
+              Copy Install Command
             </button>
             <a class="btn-gloss" href="https://github.com/mufalito/oalgopay/tree/main/examples" target="_blank" rel="noopener noreferrer">
-              5 Examples
+              See the 5 Examples
             </a>
           </div>
 
           <div class="ledger-facts">
             <div>
-              <div class="ledger-fact-label">Drop-In Upgrade</div>
+              <div class="ledger-fact-label">Keeps Your Existing Setup</div>
               <div class="ledger-fact-val">config.json &amp; gateway.db</div>
             </div>
             <div>
-              <div class="ledger-fact-label">Storage Engine</div>
-              <div class="ledger-fact-val">SQLite WAL (CGO=0)</div>
+              <div class="ledger-fact-label">Your Records</div>
+              <div class="ledger-fact-val">One file, on your server</div>
             </div>
             <div>
-              <div class="ledger-fact-label">Webhook Retries</div>
-              <div class="ledger-fact-val">5 steps (30s → 2h)</div>
+              <div class="ledger-fact-label">Automatic Payment Alerts</div>
+              <div class="ledger-fact-val">Retried for 2 hours if offline</div>
             </div>
           </div>
         </div>
@@ -1573,13 +1578,13 @@
       <aside class="clipboard-tray" aria-label="Interactive OalgoPay Clearing Slip Simulator">
         <div class="clipboard-bar">
           <div class="clipboard-label">
-            <span>LIVE CLEARING SLIP</span>
+            <span>LIVE DEMO PAYMENT</span>
             <span class="stamp-pill" id="slip-mode-tag">/pay/{id}</span>
           </div>
           <div class="mode-switch" role="tablist">
-            <button type="button" class="mode-pill active" data-slip-mode="invoice">Hosted Pay</button>
-            <button type="button" class="mode-pill" data-slip-mode="link">Link /p/</button>
-            <button type="button" class="mode-pill" data-slip-mode="widget">widget.js</button>
+            <button type="button" class="mode-pill active" data-slip-mode="invoice">Payment Page</button>
+            <button type="button" class="mode-pill" data-slip-mode="link">Pay Link</button>
+            <button type="button" class="mode-pill" data-slip-mode="widget">Pop-Up Checkout</button>
           </div>
         </div>
 
@@ -1587,7 +1592,7 @@
           <div class="slip-head">
             <div class="slip-id-block">
               <span class="slip-route" id="slip-route-label">/pay/INV-7K4M9Q2X</span>
-              <span class="slip-sub" id="slip-sub-label">SSE stream: /pay/INV-7K4M9Q2X/events</span>
+              <span class="slip-sub" id="slip-sub-label">Updates live as the payment is confirmed</span>
             </div>
             <span class="status-badge pending" id="slip-status-badge">
               <span class="led-bulb"></span>
@@ -1604,14 +1609,14 @@
 
               <div class="slip-fields">
                 <div class="field-row">
-                  <label class="field-label" for="slip-amount-input">Amount (BNT, ≤ 8 dp)</label>
+                  <label class="field-label" for="slip-amount-input">Amount in BNT</label>
                   <input id="slip-amount-input" class="input-2010" type="text" value="2.5" inputmode="decimal" />
                 </div>
                 <div class="atomic-readout" id="slip-atomic-out">
-                  Exact Integer: 250,000,000 atomic
+                  250,000,000 smallest units — calculated exactly, never rounded
                 </div>
                 <div class="field-row">
-                  <label class="field-label" for="slip-memo-input">Memo / Label</label>
+                  <label class="field-label" for="slip-memo-input">Note for the customer</label>
                   <input id="slip-memo-input" class="input-2010" type="text" value="Order #1001" />
                 </div>
               </div>
@@ -1619,12 +1624,12 @@
 
             <div class="uri-row">
               <div class="uri-box" id="slip-uri-text">blocknet://pay?amount=2.5&amp;memo=INV-7K4M9Q2X</div>
-              <button type="button" class="btn-gloss btn-gloss-sm" id="copy-uri-btn">Copy URI</button>
+              <button type="button" class="btn-gloss btn-gloss-sm" id="copy-uri-btn">Copy Payment Link</button>
             </div>
 
             <div class="conf-meter-wrap">
               <div class="conf-meta">
-                <span id="conf-label">Confirmations: 0 / 6</span>
+                <span id="conf-label">Network approvals: 0 / 6</span>
                 <span id="bntpay-preview">bntpay.com/INV-7K4M9Q2X</span>
               </div>
               <div class="candy-track">
@@ -1633,18 +1638,18 @@
             </div>
 
             <div class="antidouble-banner" id="antidouble-banner">
-              <strong>Anti-double-pay lock active:</strong> Payment seen on-chain; controls stay locked while confirmations climb.
+              <strong>Paid — one payment at a time:</strong> This request is locked while the network confirms it, so it can't be paid twice by mistake.
             </div>
 
             <div class="slip-controls">
               <button type="button" class="btn-gloss btn-gloss-primary btn-gloss-sm" id="btn-sim-pay">
-                Broadcast Tx
+                Customer Pays (Demo)
               </button>
               <button type="button" class="btn-gloss btn-gloss-sm" id="btn-sim-expire">
-                Expire Slip
+                Let It Expire
               </button>
               <button type="button" class="btn-gloss btn-gloss-sm" id="btn-mint-id">
-                New INV-
+                New Payment Request
               </button>
               <button type="button" class="btn-gloss btn-gloss-sm" id="btn-reset-slip">
                 Reset
@@ -1655,10 +1660,10 @@
 
         <div class="wire-tape">
           <div class="wire-tape-head">
-            <span>LIVE SSE &amp; SIGNED WEBHOOK TAPE</span>
+            <span>WHAT YOUR SHOP SEES, LIVE</span>
             <button type="button" class="btn-gloss btn-gloss-sm" id="btn-clear-log">Clear</button>
           </div>
-          <pre class="wire-log" id="wire-log">[ready] Listening on /pay/INV-7K4M9Q2X/events — hit "Broadcast Tx" to watch SSE ticks and X-OalgoPay-Signature webhooks.</pre>
+          <pre class="wire-log" id="wire-log">[ready] Watching for a payment… press "Customer Pays (Demo)" to see your shop get notified automatically.</pre>
         </div>
       </aside>
     </section>
@@ -1666,23 +1671,23 @@
     <!-- ================= 2. SIX-DRAWER FILING CABINET ================= -->
     <section id="filing-cabinet" class="section-band">
       <div class="section-banner">
-        <h2 class="section-title">Protocol Filing Cabinet</h2>
-        <span class="section-note">OpenAPI docs served at /docs &amp; /openapi.json</span>
+        <h2 class="section-title">What It Can Do</h2>
+        <span class="section-note">Building something? Full developer details are in the OpenAPI docs at /docs</span>
       </div>
 
       <div class="folder-tabs" role="tablist" aria-label="OalgoPay API Modules">
-        <button type="button" class="folder-tab active" data-drawer="invoices"><span class="folder-num">01</span>Invoices</button>
+        <button type="button" class="folder-tab active" data-drawer="invoices"><span class="folder-num">01</span>Payment Requests</button>
         <button type="button" class="folder-tab" data-drawer="links"><span class="folder-num">02</span>Payment Links</button>
-        <button type="button" class="folder-tab" data-drawer="widget"><span class="folder-num">03</span>Widget.js</button>
+        <button type="button" class="folder-tab" data-drawer="widget"><span class="folder-num">03</span>Pop-Up Checkout</button>
         <button type="button" class="folder-tab" data-drawer="payouts"><span class="folder-num">04</span>Payouts</button>
         <button type="button" class="folder-tab" data-drawer="auth"><span class="folder-num">05</span>Wallet Sign-In</button>
-        <button type="button" class="folder-tab" data-drawer="webhooks"><span class="folder-num">06</span>Webhooks &amp; SSE</button>
+        <button type="button" class="folder-tab" data-drawer="webhooks"><span class="folder-num">06</span>Payment Alerts</button>
       </div>
 
       <div class="cabinet-body">
         <div class="drawer-grid">
           <div>
-            <h3 class="drawer-title" id="drawer-title">Merchant Invoices</h3>
+            <h3 class="drawer-title" id="drawer-title">Payment Requests</h3>
             <p class="drawer-desc" id="drawer-desc"></p>
             <table class="spec-table">
               <thead>
@@ -1717,71 +1722,71 @@
     <!-- ================= 3. INTERACTIVE ARCHITECTURE BLUEPRINT ================= -->
     <section id="blueprint-room" class="section-band">
       <div class="section-banner">
-        <h2 class="section-title">Inside the Binary</h2>
-        <span class="section-note">Select any package to inspect its role</span>
+        <h2 class="section-title">How It Works</h2>
+        <span class="section-note">Pick a part to see what it does</span>
       </div>
 
       <div class="blueprint-frame">
         <div class="blueprint-grid">
           <div>
             <div class="bp-tier">
-              <div class="bp-tier-label">Layer 1 · Static UI &amp; HTTP/SSE Edge</div>
+              <div class="bp-tier-label">What Visitors See</div>
               <div class="bp-nodes">
                 <button type="button" class="bp-node active" data-mod="frontend">
                   <span class="bp-node-path">frontend/</span>
-                  <span class="bp-node-role">pay/, link/, admin/, setup/, widget.js</span>
+                  <span class="bp-node-role">Payment page, pay links, admin screen, setup wizard, pop-up checkout</span>
                 </button>
                 <button type="button" class="bp-node" data-mod="api">
                   <span class="bp-node-path">internal/api</span>
-                  <span class="bp-node-role">REST, Admin, Setup, /docs, /openapi.json</span>
+                  <span class="bp-node-role">Where shops' software connects, plus admin screen and setup</span>
                 </button>
                 <button type="button" class="bp-node" data-mod="sse">
                   <span class="bp-node-path">internal/sse</span>
-                  <span class="bp-node-role">Live pub/sub for /pay/{id}/events</span>
+                  <span class="bp-node-role">Live payment updates, no page refresh needed</span>
                 </button>
               </div>
             </div>
 
             <div class="bp-tier">
-              <div class="bp-tier-label">Layer 2 · Clearing &amp; Signing Core</div>
+              <div class="bp-tier-label">Handling Payments</div>
               <div class="bp-nodes">
                 <button type="button" class="bp-node" data-mod="gateway">
                   <span class="bp-node-path">cmd/gateway</span>
-                  <span class="bp-node-role">--config, --host, --port, clean stop</span>
+                  <span class="bp-node-role">Starts the program and shuts it down cleanly</span>
                 </button>
                 <button type="button" class="bp-node" data-mod="config">
                   <span class="bp-node-path">internal/config</span>
-                  <span class="bp-node-role">config.json, OALGOPAY_* env, secrets</span>
+                  <span class="bp-node-role">Your settings file and secret keys</span>
                 </button>
                 <button type="button" class="bp-node" data-mod="invoices">
                   <span class="bp-node-path">internal/invoices</span>
-                  <span class="bp-node-role">Integer BNT math, INV- match, SVG QR</span>
+                  <span class="bp-node-role">Creates payment requests and QR codes</span>
                 </button>
                 <button type="button" class="bp-node" data-mod="handle">
                   <span class="bp-node-path">internal/handle</span>
-                  <span class="bp-node-role">blocknet.id $handle + Ed25519 verify</span>
+                  <span class="bp-node-role">Checks Blocknet username sign-ins</span>
                 </button>
                 <button type="button" class="bp-node" data-mod="webhooks">
                   <span class="bp-node-path">internal/webhooks</span>
-                  <span class="bp-node-role">HMAC-SHA256 + 5-step retry (30s → 2h)</span>
+                  <span class="bp-node-role">Sends automatic payment alerts, retrying if offline</span>
                 </button>
               </div>
             </div>
 
             <div class="bp-tier">
-              <div class="bp-tier-label">Layer 3 · Chain Watcher, Daemon &amp; SQLite</div>
+              <div class="bp-tier-label">Talking to Blocknet &amp; Keeping Records</div>
               <div class="bp-nodes">
                 <button type="button" class="bp-node" data-mod="watcher">
                   <span class="bp-node-path">internal/watcher</span>
-                  <span class="bp-node-role">2016-block reconcile, SSE, 5s/60s poll</span>
+                  <span class="bp-node-role">Watches the Blocknet network for incoming payments</span>
                 </button>
                 <button type="button" class="bp-node" data-mod="blocknet">
                   <span class="bp-node-path">internal/blocknet</span>
-                  <span class="bp-node-role">Daemon REST+SSE, api.cookie 401 retry</span>
+                  <span class="bp-node-role">Talks to your Blocknet wallet program</span>
                 </button>
                 <button type="button" class="bp-node" data-mod="db">
                   <span class="bp-node-path">internal/db</span>
-                  <span class="bp-node-role">SQLite WAL, FK, payout idempotency</span>
+                  <span class="bp-node-role">Keeps orders and payment records in one file</span>
                 </button>
               </div>
             </div>
@@ -1803,8 +1808,8 @@
     <!-- ================= 4. SECURITY NAMEPLATE & FIRST-RUN BENCH ================= -->
     <section id="deploy-bench" class="section-band">
       <div class="section-banner">
-        <h2 class="section-title">Hardening &amp; First-Run Bench</h2>
-        <span class="section-note">No external runtime dependencies · First-run wizard at 127.0.0.1:8096/setup</span>
+        <h2 class="section-title">Safe by Default</h2>
+        <span class="section-note">Nothing extra to install · First setup happens in your browser at 127.0.0.1:8096/setup</span>
       </div>
 
       <div class="deploy-split">
@@ -1815,62 +1820,62 @@
           <span class="rivet bl" aria-hidden="true"></span>
           <span class="rivet br" aria-hidden="true"></span>
 
-          <h3 class="nameplate-title">Built to run unattended</h3>
+          <h3 class="nameplate-title">Runs Quietly on Your Server</h3>
           <div class="security-grid">
             <div class="sec-item">
-              <strong>Zero Key Custody</strong>
-              <span>Speaks to your Blocknet daemon over <code>api.cookie</code> with automatic 401 re-read and retry. Your wallet keys stay yours.</span>
+              <strong>Your Wallet Stays Yours</strong>
+              <span>OalgoPay talks to your Blocknet wallet program on your own server, and reconnects automatically if needed. Your wallet passwords never leave your machine.</span>
             </div>
             <div class="sec-item">
-              <strong>PBKDF2 &amp; IP Lockout</strong>
-              <span>Admin credentials hashed with PBKDF2-SHA256 at rest (legacy <code>config.json</code> still works) plus <code>/admin/login</code> IP lockout.</span>
+              <strong>Strong Password Protection</strong>
+              <span>Your admin password is stored scrambled so it cannot be read back, and repeated failed logins from the same address are blocked. Existing setups keep working.</span>
             </div>
             <div class="sec-item">
-              <strong>Scoped API Keys</strong>
-              <span>Separate <code>merchant</code>, <code>payouts</code>, and <code>auth</code> keys keep checkout, disbursements, and sign-in strictly isolated.</span>
+              <strong>Separate Keys for Each Job</strong>
+              <span>Separate keys for taking payments, sending payouts, and signing customers in — so each part of your shop only has access to what it needs.</span>
             </div>
             <div class="sec-item">
-              <strong>Safe First Boot</strong>
-              <span>Setup binds strictly to <code>127.0.0.1:8096/setup</code>; reverse-proxy headers stay ignored until <code>trust_proxy_headers</code> is opted in.</span>
+              <strong>Safe First Setup</strong>
+              <span>The setup wizard only opens on your own machine (<code>127.0.0.1:8096/setup</code>) until you have finished it, so nobody else can claim your server first.</span>
             </div>
           </div>
         </div>
 
         <!-- First-Run Bench -->
         <div class="bench-card">
-          <h3 class="nameplate-title" style="margin-top: 0;">Build, Run &amp; Copy-Paste Examples</h3>
+          <h3 class="nameplate-title" style="margin-top: 0;">Install &amp; Try It</h3>
           <div class="bench-cmd-bar">
-            <button type="button" class="btn-gloss btn-gloss-sm active" data-bench="build">Build Static Binary</button>
-            <button type="button" class="btn-gloss btn-gloss-sm" data-bench="run">Run Directly</button>
-            <button type="button" class="btn-gloss btn-gloss-sm" data-bench="test">Test + Race</button>
+            <button type="button" class="btn-gloss btn-gloss-sm active" data-bench="build">1 · Build It</button>
+            <button type="button" class="btn-gloss btn-gloss-sm" data-bench="run">2 · Run It</button>
+            <button type="button" class="btn-gloss btn-gloss-sm" data-bench="test">3 · Test It</button>
           </div>
           <div class="bench-terminal">
             <code id="bench-cmd-code">make build &amp;&amp; ./bin/gateway</code>
             <button type="button" class="btn-gloss btn-gloss-sm" id="copy-bench-btn">Copy</button>
           </div>
           <div class="bench-hint">
-            Open <code>http://127.0.0.1:8096/setup</code> on first boot, or copy <code>config.example.json</code> to <code>config.json</code>.
+            Open <code>http://127.0.0.1:8096/setup</code> in your browser on first run to create your account — or copy <code>config.example.json</code> to <code>config.json</code> and edit it by hand.
           </div>
 
           <ul class="examples-list">
             <li>
-              <span><code>examples/curl/quickstart.sh</code> — Invoices, links, payouts &amp; sign-in</span>
+              <span><code>examples/curl/quickstart.sh</code> — Payment requests, links, payouts &amp; sign-in</span>
               <a href="https://github.com/mufalito/oalgopay/blob/main/examples/curl/quickstart.sh" target="_blank" rel="noopener noreferrer">Open →</a>
             </li>
             <li>
-              <span><code>examples/html-widget/index.html</code> — Modal checkout + <code>onPaid</code></span>
+              <span><code>examples/html-widget/index.html</code> — Pop-up checkout button for any website</span>
               <a href="https://github.com/mufalito/oalgopay/blob/main/examples/html-widget/index.html" target="_blank" rel="noopener noreferrer">Open →</a>
             </li>
             <li>
-              <span><code>examples/node/shop-and-webhook.mjs</code> — Store + HMAC webhook</span>
+              <span><code>examples/node/shop-and-webhook.mjs</code> — Shop checkout + automatic payment alerts</span>
               <a href="https://github.com/mufalito/oalgopay/blob/main/examples/node/shop-and-webhook.mjs" target="_blank" rel="noopener noreferrer">Open →</a>
             </li>
             <li>
-              <span><code>examples/go/main.go</code> — Go stdlib invoice + signed webhook</span>
+              <span><code>examples/go/main.go</code> — Payments + automatic alerts, in Go</span>
               <a href="https://github.com/mufalito/oalgopay/blob/main/examples/go/main.go" target="_blank" rel="noopener noreferrer">Open →</a>
             </li>
             <li>
-              <span><code>examples/python/shop_and_payouts.py</code> — Invoices, payouts &amp; hooks</span>
+              <span><code>examples/python/shop_and_payouts.py</code> — Payment requests &amp; payouts, in Python</span>
               <a href="https://github.com/mufalito/oalgopay/blob/main/examples/python/shop_and_payouts.py" target="_blank" rel="noopener noreferrer">Open →</a>
             </li>
           </ul>
@@ -1880,7 +1885,7 @@
 
     <footer class="colophon">
       <div>
-        <strong>OalgoPay</strong> · Self-hosted Blocknet (BNT) payments · Go 1.25+ · MIT License
+        <strong>OalgoPay</strong> · Accept Blocknet payments on your own server · MIT License
       </div>
       <div style="display: flex; gap: 14px; flex-wrap: wrap;">
         <a href="https://github.com/mufalito/oalgopay" target="_blank" rel="noopener noreferrer">github.com/mufalito/oalgopay</a>
@@ -1899,43 +1904,43 @@
       /* ================= GROUNDED DATA ================= */
       const USE_CASES = {
         merchant: {
-          title: "Merchant Invoices",
+          title: "Request a Payment",
           route: "POST /api/v1/invoices",
-          copy: "Integer-exact BNT math down to 8 decimals, automatic INV- memo matching with exact-amount fallback, blocknet:// URIs, bntpay.com links, and crisp SVG QR codes.",
+          copy: "Create a payment request for an exact BNT amount. Customers pay by QR code or wallet link, and the page updates by itself as the network confirms their payment — no refreshing, no rounding errors.",
           slipMode: "invoice",
           amount: "2.5",
           memo: "Order #1001"
         },
         links: {
-          title: "Reusable Payment Links",
+          title: "Reusable Pay Links",
           route: "GET /p/{slug}",
-          copy: "Publish fixed-price product pages or open-amount tip jars under /p/{slug}. Every visitor gets a fresh INV-... invoice with its own live confirmation stream.",
+          copy: "Make a link you can share anywhere — a fixed price for a product, or an open amount for tips and donations. Each person who opens it gets their own payment request.",
           slipMode: "link",
           amount: "5.0",
           memo: "Pro Plan (Monthly)"
         },
         payouts: {
-          title: "Idempotent Payouts",
+          title: "Pay Someone Back, Safely",
           route: "POST /api/v1/payouts",
-          copy: "Send BNT using an isolated payouts key. Atomic idempotency_key reservations in SQLite make sure retries and timeouts never double-spend.",
+          copy: "Send BNT to a customer or team member. Even if the request is sent twice or times out, safeguards make sure nobody gets paid twice by accident.",
           slipMode: "invoice",
           amount: "0.5",
           memo: "withdrawal #77"
         },
         signin: {
-          title: "Wallet Sign-In",
+          title: "Sign In With Your Wallet",
           route: "POST /api/v1/auth/challenge",
-          copy: "Let users sign in with their Blocknet wallet using a dedicated auth key, single-use challenges, and Ed25519-verified blocknet.id $handles.",
+          copy: "Visitors prove they own a Blocknet wallet to sign in — no passwords to create or forget. Verification happens through your own OalgoPay server.",
           slipMode: "widget",
           amount: "1.25",
-          memo: "Widget Modal Checkout"
+          memo: "Pop-Up Checkout"
         }
       };
 
       const DRAWERS = {
         invoices: {
-          title: "Merchant Invoices",
-          desc: "Mint, track, and cancel Blocknet invoices using integer atomic units—no floating-point rounding bugs.",
+          title: "Payment Requests",
+          desc: "Create, track, and cancel payment requests. Amounts are always calculated exactly — never rounded the wrong way.",
           routes: [
             ["POST", "/api/v1/invoices", "Create invoice with amount_bnt (≤ 8 dp), label, metadata"],
             ["GET", "/api/v1/invoices", "Fetch invoice state, confirmations, and payment metadata"],
@@ -1950,7 +1955,7 @@
         },
         links: {
           title: "Reusable Payment Links",
-          desc: "Clean /p/{slug} pages for fixed-price items or open-amount tips and donations.",
+          desc: "Shareable pages for fixed-price items or open amounts for tips and donations. Each visitor gets their own payment request.",
           routes: [
             ["GET", "/p/{slug}", "Public checkout page that mints a fresh INV-... invoice"],
             ["POST", "/api/v1/payment_links", "Create a fixed-price or open-amount payment link"],
@@ -1964,8 +1969,8 @@
           ]
         },
         widget: {
-          title: "Embeddable Checkout (/widget.js)",
-          desc: "Add modal BNT checkout to any page with one script tag—declarative HTML or JS callbacks.",
+          title: "Pop-Up Checkout",
+          desc: "Add a 'Pay with BNT' button to any website with one line of code. The pop-up shows live payment progress.",
           routes: [
             ["SCRIPT", "/widget.js", "Served straight from your binary—no bundler or CDN required"],
             ["ATTR", "data-oalgopay-invoice", "Open checkout for an existing INV-... invoice"],
@@ -1979,8 +1984,8 @@
           ]
         },
         payouts: {
-          title: "Idempotent Payouts",
-          desc: "Automate BNT withdrawals with a separate payouts key and atomic idempotency reservations.",
+          title: "Paying People Back",
+          desc: "Send BNT payouts with their own dedicated key. Built-in safeguards make sure a payout can never be sent twice by accident.",
           routes: [
             ["POST", "/api/v1/payouts", "Disburse BNT with address, amount_bnt, memo, idempotency_key"],
             ["GET", "/api/v1/payouts", "Inspect payout history and settlement status"]
@@ -1992,8 +1997,8 @@
           ]
         },
         auth: {
-          title: "Wallet Sign-In Verification",
-          desc: "Passwordless 'Sign in with Blocknet wallet' for external apps and services.",
+          title: "Sign In With a Wallet",
+          desc: "Let customers sign in by proving they own their Blocknet wallet — no passwords to create or remember.",
           routes: [
             ["POST", "/api/v1/auth/challenge", "Mint a single-use cryptographic sign-in challenge"],
             ["POST", "/api/v1/auth/verify", "Verify the signed challenge against the caller's wallet"]
@@ -2005,8 +2010,8 @@
           ]
         },
         webhooks: {
-          title: "Signed Webhooks & Live SSE",
-          desc: "Instant buyer updates over Server-Sent Events paired with HMAC-SHA256 merchant webhooks.",
+          title: "Automatic Payment Alerts",
+          desc: "Your shop is notified the moment a payment arrives and again when it is fully confirmed — securely signed, and retried for two hours if your shop is offline.",
           routes: [
             ["SSE", "/pay/{id}/events", "Streams seen, confirmation ticks (1/N → 2/N → …), confirmed"],
             ["EVENT", "payment.seen", "Sent the moment an incoming BNT transaction hits the watcher"],
@@ -2098,8 +2103,8 @@ req = urllib.request.Request(
       const MODULES = {
         frontend: {
           path: "frontend/",
-          layer: "Static UI",
-          summary: "Vanilla HTML, ES modules, and CSS—zero build step, zero bundler, served right alongside the API.",
+          layer: "What visitors see",
+          summary: "The pages people see: checkout, pay links, admin screen, setup wizard, and the pop-up checkout — served directly by the program, with nothing extra to build or install.",
           points: [
             "Powers /pay/{id}, /p/{slug}, /admin, /setup, and shared assets.",
             "Ships /widget.js for modal checkout with live postMessage callbacks.",
@@ -2109,8 +2114,8 @@ req = urllib.request.Request(
         },
         api: {
           path: "backend/internal/api",
-          layer: "HTTP & OpenAPI",
-          summary: "Stdlib net/http handlers for public checkout, merchant APIs, admin panel, and setup.",
+          layer: "Shop connections",
+          summary: "The connection points other software uses to create payment requests, manage links and payouts, and sign customers in — plus the admin screen and setup wizard.",
           points: [
             "Serves Invoices, Payment Links, Payouts, and Wallet Sign-In endpoints.",
             "Enforces /admin/login IP lockout and loopback-only setup mode.",
@@ -2120,8 +2125,8 @@ req = urllib.request.Request(
         },
         sse: {
           path: "backend/internal/sse",
-          layer: "Realtime Broker",
-          summary: "In-process pub/sub broker pushing instant invoice updates straight to open browsers.",
+          layer: "Live updates",
+          summary: "Watches for payment activity and updates open payment pages instantly, so buyers see confirmations arrive without refreshing.",
           points: [
             "Drives /pay/{id}/events with zero external queue or Redis dependency.",
             "Streams seen, confirmation ticks (1/N → 2/N → …), and confirmed."
@@ -2130,8 +2135,8 @@ req = urllib.request.Request(
         },
         gateway: {
           path: "backend/cmd/gateway",
-          layer: "Entrypoint",
-          summary: "Static binary entrypoint (CGO_ENABLED=0) with structured slog logs and graceful shutdown.",
+          layer: "Getting started",
+          summary: "The program itself: one self-contained file that starts, logs what it is doing, and shuts down cleanly when stopped.",
           points: [
             "Takes --config, --host, and --port flags.",
             "Boots SQLite, Blocknet daemon client, watcher, webhooks, and HTTP server."
@@ -2140,8 +2145,8 @@ req = urllib.request.Request(
         },
         config: {
           path: "backend/internal/config",
-          layer: "Configuration",
-          summary: "Loads config.json and OALGOPAY_* environment variables with full drop-in compatibility.",
+          layer: "Settings",
+          summary: "Reads your settings file (and optional environment overrides) so existing setups keep working unchanged.",
           points: [
             "Detects unconfigured first-run state and opens loopback /setup.",
             "Manages data/session_secret and opt-in trust_proxy_headers."
@@ -2150,8 +2155,8 @@ req = urllib.request.Request(
         },
         invoices: {
           path: "backend/internal/invoices",
-          layer: "Accounting Core",
-          summary: "Integer BNT↔atomic conversion, INV- minting, payment matching, and inline SVG QR codes.",
+          layer: "Payment requests",
+          summary: "Works out exact payment amounts, creates payment request IDs, matches incoming payments to the right request, and draws QR codes.",
           points: [
             "Handles up to 8 decimal places with exact integer math—never floats.",
             "Matches INV- memos with height-guarded exact-amount fallback.",
@@ -2161,8 +2166,8 @@ req = urllib.request.Request(
         },
         handle: {
           path: "backend/internal/handle",
-          layer: "Identity",
-          summary: "Resolves blocknet.id $handles and verifies signatures using Go stdlib Ed25519.",
+          layer: "Sign-in checks",
+          summary: "Confirms Blocknet username sign-ins by checking the signature on every response.",
           points: [
             "Cryptographically validates handle records with crypto/ed25519.",
             "Feeds clean human-readable addresses into payouts and wallet sign-in."
@@ -2171,8 +2176,8 @@ req = urllib.request.Request(
         },
         webhooks: {
           path: "backend/internal/webhooks",
-          layer: "Outbound Delivery",
-          summary: "HMAC-SHA256 signed webhook dispatcher with resilient exponential backoff.",
+          layer: "Automatic alerts",
+          summary: "Sends automatic 'payment received' messages to your shop system, signed so they cannot be faked, and keeps retrying for two hours if your shop is offline.",
           points: [
             "Signs payment.seen, invoice.confirmed, and invoice.expired with X-OalgoPay-Signature.",
             "Retries across 5 exponential steps from 30s up to 2h."
@@ -2181,8 +2186,8 @@ req = urllib.request.Request(
         },
         watcher: {
           path: "backend/internal/watcher",
-          layer: "Chain Sync",
-          summary: "Background watcher keeping every open invoice synced with the Blocknet chain.",
+          layer: "Watching the network",
+          summary: "Keeps an eye on the Blocknet network around the clock so every open payment request stays up to date.",
           points: [
             "Runs 2016-block startup reconciliation so restarts never drop payments.",
             "Combines daemon SSE, adaptive 5s/60s polling, and a 30s expiry sweep.",
@@ -2192,8 +2197,8 @@ req = urllib.request.Request(
         },
         blocknet: {
           path: "backend/internal/blocknet",
-          layer: "Daemon Client",
-          summary: "Direct Blocknet core daemon REST + SSE client with zero key custody.",
+          layer: "Your Blocknet wallet",
+          summary: "Talks to your Blocknet wallet program on your server. Your wallet passwords never leave your machine.",
           points: [
             "Authenticates via api.cookie with automatic 401 re-read and retry.",
             "Feeds live chain and wallet events straight into internal/watcher."
@@ -2202,8 +2207,8 @@ req = urllib.request.Request(
         },
         db: {
           path: "backend/internal/db",
-          layer: "Persistence",
-          summary: "Single-file SQLite store (modernc.org/sqlite) running in WAL mode with foreign keys.",
+          layer: "Your records",
+          summary: "Keeps all orders, payment links, and payouts in one built-in file on your server — easy to back up, nothing extra to run.",
           points: [
             "1:1 compatible with legacy data/gateway.db databases.",
             "Guarantees atomic payout idempotency_key reservations and link storage."
@@ -2275,14 +2280,14 @@ req = urllib.request.Request(
       function parseBntToAtomic(raw) {
         const clean = String(raw || "").trim();
         if (!/^\d+(\.\d{0,8})?$/.test(clean)) {
-          return { valid: false, formatted: "Invalid BNT (use digits, ≤ 8 decimals)" };
+          return { valid: false, formatted: "Enter an amount in BNT (up to 8 decimal places)" };
         }
         const parts = clean.split(".");
         const whole = parts[0] || "0";
         const frac = (parts[1] || "").padEnd(8, "0");
         const combined = (whole + frac).replace(/^0+(?=\d)/, "");
         const withCommas = combined.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-        return { valid: true, rawAtomic: combined, formatted: "Exact Integer: " + withCommas + " atomic" };
+        return { valid: true, rawAtomic: combined, formatted: withCommas + " smallest units — calculated exactly, never rounded" };
       }
 
       function mintInvoiceId() {
@@ -2374,15 +2379,15 @@ req = urllib.request.Request(
         if (state.slipMode === "invoice") {
           modeTag.textContent = "/pay/{id}";
           routeLbl.textContent = "/pay/" + state.invoiceId;
-          subLbl.textContent = "SSE stream: /pay/" + state.invoiceId + "/events";
+          subLbl.textContent = "Updates live as the payment is confirmed";
         } else if (state.slipMode === "link") {
           modeTag.textContent = "/p/{slug}";
           routeLbl.textContent = "/p/pro-plan → " + state.invoiceId;
-          subLbl.textContent = "Reusable link mints a fresh INV- invoice";
+          subLbl.textContent = "Every visitor gets a fresh payment request";
         } else {
           modeTag.textContent = "/widget.js";
           routeLbl.textContent = "OalgoPay.open(\"" + state.invoiceId + "\")";
-          subLbl.textContent = "postMessage callbacks: onStatus · onPaid · onClose";
+          subLbl.textContent = "Pop-up checkout with live status updates";
         }
 
         const parsed = parseBntToAtomic(state.amountStr);
@@ -2409,17 +2414,17 @@ req = urllib.request.Request(
 
         document.getElementById("conf-label").textContent =
           state.status === "expired"
-            ? "Expired (30s sweep)"
-            : `Confirmations: ${state.confirmations} / ${state.requiredConfirmations}`;
+            ? "Expired — no payment arrived in time"
+            : `Network approvals: ${state.confirmations} / ${state.requiredConfirmations}`;
 
         const antiDouble = document.getElementById("antidouble-banner");
         const lockActive = state.status === "seen" || state.status === "confirming" || state.status === "confirmed";
         antiDouble.classList.toggle("visible", lockActive);
         if (state.status === "confirmed") {
-          antiDouble.innerHTML = "<strong>Settled:</strong> Invoice confirmed on-chain (" +
-            state.requiredConfirmations + "/" + state.requiredConfirmations + "). Anti-double-pay lock stays engaged.";
+          antiDouble.innerHTML = "<strong>Paid:</strong> The network has fully confirmed this payment (" +
+            state.requiredConfirmations + "/" + state.requiredConfirmations + "). This request stays locked so it can never be paid twice.";
         } else if (lockActive) {
-          antiDouble.innerHTML = "<strong>Anti-double-pay lock active:</strong> Payment seen on-chain; controls stay locked while confirmations climb.";
+          antiDouble.innerHTML = "<strong>Paid — one payment at a time:</strong> This request is locked while the network confirms it, so it can't be paid twice by mistake.";
         }
 
         document.getElementById("slip-amount-input").disabled = lockActive;
@@ -2437,7 +2442,7 @@ req = urllib.request.Request(
         stopSimulation();
         const parsed = parseBntToAtomic(state.amountStr);
         if (!parsed.valid) {
-          showToast("Enter a valid BNT amount (≤ 8 decimals)");
+          showToast("Enter an amount in BNT (up to 8 decimal places)");
           return;
         }
 
@@ -2464,7 +2469,7 @@ req = urllib.request.Request(
             const confSig = pseudoHmacHex(`${confUnix}.invoice.confirmed.${state.invoiceId}`);
             appendWire(`SSE event=confirmed invoice=${state.invoiceId} conf=${state.confirmations}/${state.requiredConfirmations} paid_bnt=${state.amountStr}`);
             appendWire(`WEBHOOK invoice.confirmed | X-OalgoPay-Signature: t=${confUnix},v1=${confSig}`);
-            showToast("Invoice " + state.invoiceId + " confirmed!");
+            showToast("Payment " + state.invoiceId + " confirmed!");
           }
         }, 620);
       }
@@ -2584,15 +2589,15 @@ req = urllib.request.Request(
       document.getElementById("btn-mint-id").addEventListener("click", () => resetSlip(true));
       document.getElementById("btn-reset-slip").addEventListener("click", () => resetSlip(false));
       document.getElementById("btn-clear-log").addEventListener("click", () => {
-        document.getElementById("wire-log").textContent = "[cleared] Waiting for SSE / webhook events...";
+        document.getElementById("wire-log").textContent = "[cleared] Watching for a payment…";
       });
 
       document.getElementById("copy-uri-btn").addEventListener("click", () => {
-        copyText(document.getElementById("slip-uri-text").textContent, "blocknet:// URI");
+        copyText(document.getElementById("slip-uri-text").textContent, "payment link");
       });
 
       document.getElementById("hero-copy-build").addEventListener("click", () => {
-        copyText("make build && ./bin/gateway", "build command");
+        copyText("make build && ./bin/gateway", "install command");
       });
 
       document.querySelectorAll(".folder-tab").forEach((tab) => {
