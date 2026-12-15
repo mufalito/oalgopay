@@ -1552,6 +1552,12 @@
       background: linear-gradient(180deg, #f4f2ea 0%, #e7e4d8 100%);
       color: var(--text-2);
     }
+    @media (max-width: 640px) {
+      .spec-table thead { display: none; }
+      .spec-table, .spec-table tbody, .spec-table tr, .spec-table td { display: block; width: 100% !important; }
+      .spec-table tr { padding: 8px 0; border-bottom: 1px solid var(--border); }
+      .spec-table td { border: 0; padding: 2px 9px; }
+    }
     .btn-gloss-primary, .seg-btn.active, .dial-btn.active, .mode-pill.active,
     .lang-btn.active, .bp-node.active, .folder-tab.active {
       background: linear-gradient(180deg, #d9f2ab 0%, #9ccc65 48%, #8bc34a 52%, #c3e88f 100%);
