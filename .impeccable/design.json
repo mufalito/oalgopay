@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T18:40:26Z",
+  "title": "Design System: OalgoPay",
+  "extensions": {
+    "colorMeta": {
+      "gloss-lime": { "role": "primary", "displayName": "Gloss Lime", "canonical": "#40661a", "tonalRamp": ["#26331a", "#405926", "#59842f", "#80cb34", "#a6d07b", "#c7dcb2", "#e0ead7", "#f2f5ef"] },
+      "gloss-lime-light": { "role": "primary", "displayName": "Gloss Lime Light", "canonical": "#b9e26e", "tonalRamp": ["#2a3418", "#485c23", "#678929", "#98d42b", "#b4d676", "#cedfaf", "#e3ebd6", "#f3f6ef"] },
+      "gloss-lime-mid": { "role": "primary", "displayName": "Gloss Lime Mid", "canonical": "#557f22", "tonalRamp": ["#27321a", "#425927", "#5d8330", "#87c936", "#aacf7c", "#c9dcb2", "#e1e9d7", "#f3f5ef"] },
+      "gloss-lime-border": { "role": "primary", "displayName": "Gloss Lime Border", "canonical": "#4a6d1c", "tonalRamp": ["#28331a", "#435926", "#5f842f", "#8acb34", "#acd07b", "#cadcb2", "#e2ead7", "#f3f5ef"] },
+      "gloss-lime-ink": { "role": "primary", "displayName": "Gloss Lime Ink", "canonical": "#22300a", "tonalRamp": ["#2a3419", "#475c24", "#66882a", "#95d32c", "#b2d577", "#cddeb0", "#e3ebd6", "#f3f6ef"] },
+      "pistachio-active-light": { "role": "primary", "displayName": "Pistachio Active Light", "canonical": "#d9f2ab", "tonalRamp": ["#2b3617", "#495f20", "#698e25", "#9bdd22", "#b5da71", "#cfe1ad", "#e4ecd5", "#f3f6ee"] },
+      "pistachio-active": { "role": "primary", "displayName": "Pistachio Active", "canonical": "#9ccc65", "tonalRamp": ["#27311c", "#41552a", "#5c7d35", "#84c03f", "#a8ca82", "#c8d9b5", "#e1e8d9", "#f2f5f0"] },
+      "pistachio-active-deep": { "role": "primary", "displayName": "Pistachio Active Deep", "canonical": "#8bc34a", "tonalRamp": ["#27311c", "#41552a", "#5c7d35", "#84c03f", "#a8ca82", "#c8d9b5", "#e1e8d9", "#f2f5f0"] },
+      "pistachio-active-soft": { "role": "primary", "displayName": "Pistachio Active Soft", "canonical": "#c3e88f", "tonalRamp": ["#293419", "#455c23", "#61892a", "#8ed42b", "#aed576", "#cbdeaf", "#e2ebd6", "#f3f6ef"] },
+      "active-ink": { "role": "primary", "displayName": "Active Ink", "canonical": "#1e2b00", "tonalRamp": ["#2e3b11", "#516b15", "#76a111", "#b2ff00", "#c2ee5e", "#d5eba3", "#e7f0d1", "#f4f8ed"] },
+      "aero-blue-light": { "role": "secondary", "displayName": "Aero Blue Light", "canonical": "#4778b0", "tonalRamp": ["#1d262f", "#2d3f52", "#3b5778", "#497cb6", "#87a4c4", "#b8c6d6", "#dae0e7", "#f0f2f4"] },
+      "aero-blue": { "role": "secondary", "displayName": "Aero Blue", "canonical": "#315e94", "tonalRamp": ["#1c2531", "#2a3e55", "#35567d", "#3f7ac0", "#82a2ca", "#b5c5d9", "#d9e0e8", "#f0f2f5"] },
+      "aero-blue-deep": { "role": "secondary", "displayName": "Aero Blue Deep", "canonical": "#2a507f", "tonalRamp": ["#1c2531", "#2a3d55", "#35557d", "#3f79c0", "#82a2ca", "#b5c5d9", "#d9e0e8", "#f0f2f5"] },
+      "aero-blue-soft": { "role": "secondary", "displayName": "Aero Blue Soft", "canonical": "#3d6ca6", "tonalRamp": ["#1d2530", "#2c3e54", "#38567a", "#4579ba", "#85a2c7", "#b6c5d7", "#d9e0e8", "#f0f2f5"] },
+      "aero-border": { "role": "secondary", "displayName": "Aero Border", "canonical": "#2c4f76", "tonalRamp": ["#1d2630", "#2c3f53", "#38577a", "#457cba", "#85a4c7", "#b7c6d7", "#d9e0e7", "#f0f2f5"] },
+      "desk-blue-light": { "role": "secondary", "displayName": "Desk Blue Light", "canonical": "#7d9bbd", "tonalRamp": ["#1f262d", "#323f4e", "#425871", "#567da9", "#8ea4bd", "#bbc6d3", "#dbe0e5", "#f1f2f4"] },
+      "desk-blue": { "role": "secondary", "displayName": "Desk Blue", "canonical": "#5a7595", "tonalRamp": ["#21262b", "#353f4a", "#48586b", "#607d9f", "#94a4b7", "#bec6d0", "#dde0e4", "#f1f2f4"] },
+      "desk-blue-deep": { "role": "secondary", "displayName": "Desk Blue Deep", "canonical": "#465e7a", "tonalRamp": ["#21262c", "#343f4b", "#46586d", "#5d7da2", "#92a4b9", "#bdc6d1", "#dce0e5", "#f1f2f4"] },
+      "dialog-shell-light": { "role": "neutral", "displayName": "Dialog Shell Light", "canonical": "#f7f6f1", "tonalRamp": ["#2c2a21", "#4b4834", "#6d6646", "#a2975d", "#b9b392", "#d1cdbd", "#e5e3dc", "#f4f3f1"] },
+      "dialog-body": { "role": "neutral", "displayName": "Dialog Body", "canonical": "#f5f3ec", "tonalRamp": ["#2d2a20", "#4d4732", "#706643", "#a79558", "#bcb28f", "#d2cdbc", "#e5e3dc", "#f4f3f1"] },
+      "dialog-shell-deep": { "role": "neutral", "displayName": "Dialog Shell Deep", "canonical": "#f1efe7", "tonalRamp": ["#2c2a21", "#4b4834", "#6c6546", "#a1945e", "#b9b193", "#d0cdbe", "#e4e3dc", "#f4f3f1"] },
+      "dialog-body-deep": { "role": "neutral", "displayName": "Dialog Body Deep", "canonical": "#ece9df", "tonalRamp": ["#2c2921", "#4b4635", "#6c6347", "#a0915f", "#b8b093", "#d0ccbe", "#e4e3dc", "#f4f3f1"] },
+      "inset-well": { "role": "neutral", "displayName": "Inset Well", "canonical": "#ffffff", "tonalRamp": ["#262626", "#404040", "#595959", "#808080", "#a6a6a6", "#c7c7c7", "#e0e0e0", "#f2f2f2"] },
+      "warm-border": { "role": "neutral", "displayName": "Warm Border", "canonical": "#a49d8c", "tonalRamp": ["#292724", "#45423b", "#625d51", "#8e8671", "#aea99d", "#cbc9c3", "#e2e1df", "#f3f3f2"] },
+      "warm-border-deep": { "role": "neutral", "displayName": "Warm Border Deep", "canonical": "#96917f", "tonalRamp": ["#282724", "#44423c", "#605d52", "#8c8773", "#adaa9f", "#cac9c3", "#e2e1df", "#f3f3f2"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#232b33", "tonalRamp": ["#22262a", "#384048", "#4c5967", "#687f97", "#98a6b3", "#c0c7ce", "#dee0e3", "#f1f2f3"] },
+      "ink-2": { "role": "neutral", "displayName": "Ink Secondary", "canonical": "#3c4652", "tonalRamp": ["#232629", "#393f46", "#4e5864", "#6c7e93", "#9ba5b1", "#c1c6cc", "#dee0e3", "#f1f2f3"] },
+      "muted-ink": { "role": "neutral", "displayName": "Muted Ink", "canonical": "#5d6673", "tonalRamp": ["#242628", "#3b3f46", "#525861", "#727d8d", "#9ea4ad", "#c3c6cb", "#dfe0e2", "#f2f2f3"] },
+      "button-ink": { "role": "neutral", "displayName": "Button Ink", "canonical": "#2c3846", "tonalRamp": ["#21262b", "#363f4a", "#49586a", "#627d9d", "#95a4b6", "#bfc6cf", "#dde0e4", "#f1f2f3"] },
+      "button-ink-hover": { "role": "neutral", "displayName": "Button Ink Hover", "canonical": "#1c2733", "tonalRamp": ["#20262c", "#333f4c", "#44586e", "#5a7ea5", "#91a5bb", "#bdc6d1", "#dce0e5", "#f1f2f3"] },
+      "steel-sky": { "role": "secondary", "displayName": "Steel Sky", "canonical": "#1f639e", "tonalRamp": ["#182734", "#23425d", "#295d8a", "#2a86d5", "#75a9d6", "#afc9df", "#d6e1eb", "#eff3f6"] },
+      "signal-mint": { "role": "tertiary", "displayName": "Signal Mint", "canonical": "#2e9e5b", "tonalRamp": ["#1b3224", "#28573b", "#328152", "#3ac572", "#7ecd9e", "#b3dac3", "#d8e9df", "#eff5f2"] },
+      "signal-butter": { "role": "tertiary", "displayName": "Signal Butter", "canonical": "#d97706", "tonalRamp": ["#3a2813", "#684317", "#9d5e15", "#f88807", "#eaab62", "#e9c9a5", "#efe1d2", "#f7f3ed"] },
+      "signal-rose": { "role": "tertiary", "displayName": "Signal Rose", "canonical": "#c0392b", "tonalRamp": ["#331c19", "#5b2a24", "#87342c", "#d03e2f", "#d38178", "#deb5b0", "#ead8d7", "#f6f0ef"] },
+      "code-well": { "role": "neutral", "displayName": "Code Well", "canonical": "#20262e", "tonalRamp": ["#23262a", "#383f47", "#4c5766", "#697c96", "#99a4b3", "#c0c6cd", "#dee0e3", "#f1f2f3"] },
+      "code-well-ink": { "role": "neutral", "displayName": "Code Well Ink", "canonical": "#e9eef5", "tonalRamp": ["#1e252e", "#303d50", "#3e5574", "#5078af", "#8ba1c1", "#bac5d4", "#dbdfe6", "#f0f2f4"] },
+      "silver-light": { "role": "neutral", "displayName": "Silver Light", "canonical": "#fdfdfb", "tonalRamp": ["#282824", "#43433d", "#5e5e55", "#868679", "#aaaaa1", "#cacac4", "#e2e2df", "#f3f3f2"] },
+      "silver-mid": { "role": "neutral", "displayName": "Silver Mid", "canonical": "#e9e7de", "tonalRamp": ["#2a2922", "#484537", "#68624b", "#999066", "#b4af97", "#cecbc0", "#e3e2dd", "#f3f3f1"] },
+      "silver-deep": { "role": "neutral", "displayName": "Silver Deep", "canonical": "#dddae0", "tonalRamp": ["#262428", "#403c44", "#595360", "#80748b", "#a69fac", "#c7c4ca", "#e0dfe2", "#f2f2f3"] },
+      "silver-soft": { "role": "neutral", "displayName": "Silver Soft", "canonical": "#efeee9", "tonalRamp": ["#2a2823", "#474439", "#65614e", "#948d6b", "#b1ad9a", "#cdcbc1", "#e3e2de", "#f3f3f1"] },
+      "emblem-lime": { "role": "primary", "displayName": "Emblem Lime", "canonical": "#aaff00", "tonalRamp": ["#2d3b11", "#4e6b15", "#71a111", "#aaff00", "#beee5e", "#d3eba3", "#e6f0d1", "#f4f8ed"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headline only; italic lime emphasis inside it." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles." },
+      "title": { "displayName": "Title", "purpose": "Drawer titles." },
+      "brand": { "displayName": "Brand", "purpose": "OalgoPay wordmark in the aero title bar." },
+      "body": { "displayName": "Body", "purpose": "All operating UI text at 13px." },
+      "lead": { "displayName": "Lead", "purpose": "Hero lead paragraph at 13.5px." },
+      "label": { "displayName": "Label", "purpose": "Uppercase UI labels, kickers, and field labels at 12px bold." },
+      "mono": { "displayName": "Mono", "purpose": "Routes, amounts, logs, stamp pills, and code at 12px." }
+    },
+    "shadows": [
+      { "name": "window-drop", "value": "inset 0 1px 0 #ffffff, 0 12px 34px rgba(40,42,45,0.45)", "purpose": "The desk-shell dialog body; largest shadow on the page." },
+      { "name": "title-bar-bevel", "value": "inset 0 1px 0 rgba(255,255,255,0.65), inset 0 -1px 0 rgba(20,40,70,0.35), 0 2px 10px rgba(40,42,45,0.3)", "purpose": "Aero title bar top gloss and bottom shade." },
+      { "name": "pane-raised", "value": "inset 0 1px 0 rgba(255,255,255,0.08), 0 8px 24px rgba(10,13,20,0.34)", "purpose": "Dossier sheet, cabinet body, clipboard tray, blueprint frame, nameplate, bench card." },
+      { "name": "button-raised", "value": "inset 0 1px 0 #ffffff, inset 0 -1px 0 rgba(0,0,0,0.08), 0 1px 2px rgba(35,43,51,0.25)", "purpose": "Silver gloss buttons." },
+      { "name": "button-primary-raised", "value": "inset 0 1px 0 rgba(255,255,255,0.75), inset 0 -1px 0 rgba(34,48,10,0.25), 0 1px 3px rgba(35,43,51,0.3)", "purpose": "Glossy lime primary buttons." },
+      { "name": "button-active-inset", "value": "inset 0 1px 3px rgba(10,13,20,0.5)", "purpose": "Pressed silver button, paired with translateY(1px)." },
+      { "name": "well-inset-strong", "value": "inset 0 1px 3px rgba(10,13,20,0.45)", "purpose": "Inputs, QR well, bench terminal, code slip; up to 0.5-0.55 alpha by rule." },
+      { "name": "well-inset-detector", "value": "inset 0 1px 4px rgba(35,43,51,0.12)", "purpose": "Final softened inset for dial box, clearing slip, code slip, inspector plate." },
+      { "name": "meter-track-inset", "value": "inset 0 1px 4px rgba(10,13,20,0.65)", "purpose": "Candy meter track well." },
+      { "name": "input-focus-halo", "value": "inset 0 1px 3px rgba(10,13,20,0.5), 0 0 0 2px rgba(95,150,31,0.22)", "purpose": "Focused text input." }
+    ],
+    "motion": [
+      { "name": "seg-transition", "value": "background 0.14s ease, color 0.14s ease", "purpose": "Segmented nav buttons." },
+      { "name": "button-transition", "value": "border-color 0.14s ease, background 0.14s ease, transform 0.08s ease", "purpose": "Gloss buttons; press translates 1px." },
+      { "name": "control-transition", "value": "border-color 0.12s ease, color 0.12s ease", "purpose": "Dial buttons and blueprint nodes." },
+      { "name": "meter-width", "value": "width 0.35s ease", "purpose": "Candy meter fill advancing to a confirmation count." },
+      { "name": "toast-transition", "value": "opacity 0.18s ease, transform 0.18s ease", "purpose": "Toast fade and 8px rise into place." },
+      { "name": "pulse-led", "value": "pulseLed 1s infinite alternate (opacity 0.55 to 1)", "purpose": "Seen/confirming LED bulb." },
+      { "name": "candy-slide", "value": "candySlide 0.85s linear infinite (background-position 0 to 28px)", "purpose": "Animating candy fill stripes." },
+      { "name": "smooth-scroll", "value": "scroll-behavior: smooth", "purpose": "In-page anchor navigation on the root element." }
+    ],
+    "breakpoints": [
+      { "name": "lg-collapse", "value": "860px", "purpose": "Teller window, drawer grid, blueprint grid, and deploy split go single-column; dial tabs 4 to 2; ledger facts stack." },
+      { "name": "security-stack", "value": "680px", "purpose": "Security ledger rows go single-column." },
+      { "name": "table-stack", "value": "640px", "purpose": "Spec tables restack as blocks; thead hidden." },
+      { "name": "sm", "value": "520px", "purpose": "Slip top grid and security grid single-column; display headline 25px; title-bar padding 8px 12px." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Aero Title Bar",
+      "kind": "custom",
+      "refersTo": "title-bar",
+      "description": "Sticky blue aero window title bar with wordmark; fused to the dialog shell below it.",
+      "html": "<header class=\"ds-titlebar\"><span class=\"ds-titlebar-brand\">OalgoPay</span><span class=\"ds-titlebar-sub\">Accept Blocknet payments on your own server</span></header>",
+      "css": ".ds-titlebar { background: linear-gradient(180deg, #4778b0 0%, #315e94 46%, #2a507f 54%, #3d6ca6 100%); border: 1px solid #2c4f76; border-bottom: 0; border-radius: 10px 10px 0 0; padding: 9px 18px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), inset 0 -1px 0 rgba(20,40,70,0.35), 0 2px 10px rgba(40,42,45,0.3); } .ds-titlebar-brand { font-family: Georgia, 'Times New Roman', serif; font-size: 20px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.1; color: #ffffff; text-shadow: 0 1px 2px rgba(20,40,70,0.45); } .ds-titlebar-sub { display: block; font-family: \"Lucida Grande\", \"Lucida Sans Unicode\", Verdana, Tahoma, sans-serif; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #ffffff; }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Glossy pistachio-lime primary action with dark ink; the one imperative per section.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Copy Install Command</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 14px; border-radius: 6px; border: 1px solid #4a6d1c; background: linear-gradient(180deg, #d9f2ab 0%, #9ccc65 48%, #8bc34a 52%, #c3e88f 100%); color: #1e2b00; font-family: \"Lucida Grande\", \"Lucida Sans Unicode\", Verdana, Tahoma, sans-serif; font-size: 12px; font-weight: bold; text-shadow: 0 1px 0 rgba(255,255,255,0.55); box-shadow: inset 0 1px 0 rgba(255,255,255,0.75), inset 0 -1px 0 rgba(34,48,10,0.25), 0 1px 3px rgba(35,43,51,0.3); cursor: pointer; transition: border-color 0.14s ease, background 0.14s ease, transform 0.08s ease; } .ds-btn-primary:hover { background: linear-gradient(180deg, #d4f29a 0%, #8cc84e 48%, #72ab3b 52%, #a9dc72 100%); } .ds-btn-primary:active { transform: translateY(1px); box-shadow: inset 0 1px 3px rgba(10,13,20,0.5); } .ds-btn-primary:focus-visible { outline: 2px solid #40661a; outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }"
+    },
+    {
+      "name": "Silver Button",
+      "kind": "button",
+      "refersTo": "button-silver",
+      "description": "Ordinary bevelled silver dialog button; hover brightens and takes a lime border.",
+      "html": "<button type=\"button\" class=\"ds-btn-silver\">Try the Live Demo</button>",
+      "css": ".ds-btn-silver { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 14px; border-radius: 6px; border: 1px solid #9a958a; background: linear-gradient(180deg, #fdfdfd 0%, #eaeae6 48%, #dbdbd5 52%, #eeeeeb 100%); color: #2c3846; font-family: \"Lucida Grande\", \"Lucida Sans Unicode\", Verdana, Tahoma, sans-serif; font-size: 12px; font-weight: bold; text-shadow: 0 1px 0 rgba(255,255,255,0.85); box-shadow: inset 0 1px 0 #ffffff, inset 0 -1px 0 rgba(0,0,0,0.08), 0 1px 2px rgba(35,43,51,0.25); cursor: pointer; transition: border-color 0.14s ease, background 0.14s ease, transform 0.08s ease; } .ds-btn-silver:hover { background: linear-gradient(180deg, #ffffff 0%, #f2f2ee 48%, #e4e4de 52%, #f4f4f1 100%); border-color: #4a6d1c; color: #1c2733; } .ds-btn-silver:active { transform: translateY(1px); box-shadow: inset 0 1px 3px rgba(10,13,20,0.5); } .ds-btn-silver:focus-visible { outline: 2px solid #40661a; outline-offset: 2px; } .ds-btn-silver:disabled { opacity: 0.45; cursor: not-allowed; }"
+    },
+    {
+      "name": "Segmented Navigation",
+      "kind": "nav",
+      "refersTo": "nav-seg-active",
+      "description": "Joined title-bar navigation strip; the active segment takes pistachio gloss.",
+      "html": "<nav class=\"ds-seg-group\"><button type=\"button\" class=\"ds-seg-btn ds-seg-active\">Try the Demo</button><button type=\"button\" class=\"ds-seg-btn\">For Developers</button><button type=\"button\" class=\"ds-seg-btn\">Quick Start</button></nav>",
+      "css": ".ds-seg-group { display: inline-flex; border: 1px solid #2c4f76; border-radius: 6px; overflow: hidden; box-shadow: inset 0 1px 3px rgba(20,40,70,0.4), 0 1px 0 rgba(255,255,255,0.35); } .ds-seg-btn { appearance: none; border: 0; border-right: 1px solid #a7b0b8; background: linear-gradient(180deg, #fdfdfd 0%, #e6e9eb 48%, #d3d9de 52%, #e9edef 100%); color: #2c3846; font-family: \"Lucida Grande\", \"Lucida Sans Unicode\", Verdana, Tahoma, sans-serif; font-size: 12px; font-weight: bold; padding: 6px 12px; cursor: pointer; text-shadow: 0 1px 0 rgba(255,255,255,0.8); transition: background 0.14s ease, color 0.14s ease; } .ds-seg-btn:last-child { border-right: 0; } .ds-seg-btn:hover { background: linear-gradient(180deg, #ffffff 0%, #eef1f3 48%, #dde3e7 52%, #f2f4f6 100%); color: #1c2733; } .ds-seg-btn:focus-visible { outline: 2px solid #40661a; outline-offset: 2px; } .ds-seg-active { background: linear-gradient(180deg, #d9f2ab 0%, #9ccc65 48%, #8bc34a 52%, #c3e88f 100%); color: #1e2b00; text-shadow: 0 1px 0 rgba(255,255,255,0.55); }"
+    },
+    {
+      "name": "Folder Tab",
+      "kind": "custom",
+      "description": "Six-drawer filing-cabinet tab; active tab takes pistachio gloss in the detector pass.",
+      "html": "<div class=\"ds-folder-tabs\"><button type=\"button\" class=\"ds-folder-tab ds-folder-active\"><span class=\"ds-folder-num\">01</span>Payment Requests</button><button type=\"button\" class=\"ds-folder-tab\">Payouts</button></div>",
+      "css": ".ds-folder-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding-left: 10px; } .ds-folder-tab { appearance: none; border: 1px solid #a49d8c; border-bottom: 0; border-radius: 6px 6px 0 0; padding: 7px 14px 6px; background: linear-gradient(180deg, #fdfdfb 0%, #e9e7de 48%, #dddae0 52%, #efeee9 100%); color: #3c4652; font-family: \"Lucida Grande\", \"Lucida Sans Unicode\", Verdana, Tahoma, sans-serif; font-size: 12px; font-weight: bold; cursor: pointer; text-shadow: 0 1px 0 rgba(255,255,255,0.8); } .ds-folder-tab:hover { background: linear-gradient(180deg, #b0bad1 0%, #9eaac7 100%); color: #232b33; } .ds-folder-num { font-family: \"Consolas\", \"Monaco\", \"Liberation Mono\", \"Courier New\", monospace; font-size: 12px; color: #40661a; margin-right: 5px; } .ds-folder-active { background: linear-gradient(180deg, #d9f2ab 0%, #9ccc65 48%, #8bc34a 52%, #c3e88f 100%); border-color: #4a6d1c; color: #1e2b00; } .ds-folder-active .ds-folder-num { color: #1e2b00; } .ds-folder-tab:focus-visible { outline: 2px solid #40661a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Input Well",
+      "kind": "input",
+      "refersTo": "input-well",
+      "description": "White sunken mono input well with a blue-grey top border; lime halo on focus.",
+      "html": "<input class=\"ds-input\" type=\"text\" value=\"0.25000000\" aria-label=\"Amount in BNT\" />",
+      "css": ".ds-input { width: 100%; padding: 5px 9px; border: 1px solid #a49d8c; border-top-color: #7f8fb7; border-radius: 4px; background: #ffffff; color: #232b33; font-family: \"Consolas\", \"Monaco\", \"Liberation Mono\", \"Courier New\", monospace; font-size: 12px; box-shadow: inset 0 1px 3px rgba(10,13,20,0.5); } .ds-input:hover { border-color: #96917f; } .ds-input:focus { outline: none; border-color: #40661a; box-shadow: inset 0 1px 3px rgba(10,13,20,0.5), 0 0 0 2px rgba(95,150,31,0.22); } .ds-input:focus-visible { outline: 2px solid #40661a; outline-offset: 2px; } .ds-input:active { box-shadow: inset 0 1px 4px rgba(10,13,20,0.55); }"
+    },
+    {
+      "name": "Code Well",
+      "kind": "custom",
+      "refersTo": "code-well",
+      "description": "The one dark well: code examples on #20262e with pale ink, inside a silver-barred slip.",
+      "html": "<div class=\"ds-code-slip\"><div class=\"ds-code-bar\"><span>curl</span></div><pre class=\"ds-code-pre\">curl -X POST http://localhost:8080/api/v1/invoices</pre></div>",
+      "css": ".ds-code-slip { background: #ffffff; border: 1px solid #96917f; border-radius: 4px; overflow: hidden; box-shadow: inset 0 1px 4px rgba(35,43,51,0.12); } .ds-code-bar { padding: 7px 11px; background: linear-gradient(180deg, #f4f2ea 0%, #e7e4d8 100%); border-bottom: 1px solid #a49d8c; color: #3c4652; font-family: \"Consolas\", \"Monaco\", \"Liberation Mono\", \"Courier New\", monospace; font-size: 12px; font-weight: bold; } .ds-code-pre { margin: 0; padding: 13px 14px; background: #20262e; color: #e9eef5; font-family: \"Consolas\", \"Monaco\", \"Liberation Mono\", \"Courier New\", monospace; font-size: 12px; line-height: 1.54; overflow-x: auto; }"
+    },
+    {
+      "name": "Clearing Slip Meter and LED",
+      "kind": "custom",
+      "description": "Signature demo state: segmented candy confirmation meter with a lit LED status bulb.",
+      "html": "<div class=\"ds-slip\"><span class=\"ds-status-badge ds-seen\"><span class=\"ds-led\"></span><span>confirming</span></span><div class=\"ds-candy-track\"><div class=\"ds-candy-fill\"></div></div></div>",
+      "css": ".ds-slip { background: #f5f3ec; border: 1px solid #a49d8c; border-radius: 4px; box-shadow: inset 0 1px 4px rgba(35,43,51,0.12); padding: 14px; display: flex; flex-direction: column; gap: 12px; } .ds-status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 12px; border: 1px solid #96917f; background: linear-gradient(180deg, #fdfdfb 0%, #e9e7de 48%, #dddae0 52%, #efeee9 100%); color: #3c4652; font-family: \"Consolas\", \"Monaco\", \"Liberation Mono\", \"Courier New\", monospace; font-size: 12px; font-weight: bold; text-transform: uppercase; } .ds-led { width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 32% 30%, #bfe9ff, #1f639e); box-shadow: 0 1px 3px rgba(43,123,187,0.45); } .ds-seen .ds-led { background: radial-gradient(circle at 32% 30%, #ffe08a, #d97706); box-shadow: 0 1px 3px rgba(180,110,10,0.45); animation: ds-pulse-led 1s infinite alternate; } @keyframes ds-pulse-led { from { opacity: 0.55; } to { opacity: 1; } } .ds-candy-track { height: 14px; border-radius: 7px; background: linear-gradient(180deg, #7f8fb7 0%, #8d9abe 100%); border: 1px solid #a49d8c; box-shadow: inset 0 1px 4px rgba(10,13,20,0.65); overflow: hidden; } .ds-candy-fill { height: 100%; width: 50%; border-radius: 6px; background-image: linear-gradient(90deg, transparent 0, transparent calc(16.6667% - 2px), rgba(20,30,20,0.4) calc(16.6667% - 2px), rgba(20,30,20,0.4) 16.6667%, transparent 16.6667%, transparent calc(33.3333% - 2px), rgba(20,30,20,0.4) calc(33.3333% - 2px), rgba(20,30,20,0.4) 33.3333%, transparent 33.3333%, transparent calc(50.0% - 2px), rgba(20,30,20,0.4) calc(50.0% - 2px), rgba(20,30,20,0.4) 50.0%, transparent 50.0%, transparent calc(66.6667% - 2px), rgba(20,30,20,0.4) calc(66.6667% - 2px), rgba(20,30,20,0.4) 66.6667%, transparent 66.6667%, transparent calc(83.3333% - 2px), rgba(20,30,20,0.4) calc(83.3333% - 2px), rgba(20,30,20,0.4) 83.3333%, transparent 83.3333%, transparent 100%), linear-gradient(180deg, #b9e26e 0%, #40661a 50%, #557f22 100%); transition: width 0.35s ease; }"
+    },
+    {
+      "name": "Blueprint Node",
+      "kind": "card",
+      "description": "Raised silver package plate on the blueprint grid; active node takes pistachio gloss.",
+      "html": "<button type=\"button\" class=\"ds-bp-node ds-bp-active\"><span class=\"ds-bp-path\">internal/invoices</span><span class=\"ds-bp-role\">Creates payment requests and QR codes</span></button>",
+      "css": ".ds-bp-node { appearance: none; text-align: left; width: 100%; padding: 9px 11px; border: 1px solid #96917f; border-radius: 5px; background: linear-gradient(180deg, #fdfcf8 0%, #efede4 100%); color: #232b33; font-family: \"Lucida Grande\", \"Lucida Sans Unicode\", Verdana, Tahoma, sans-serif; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 2px 6px rgba(10,13,20,0.32); transition: border-color 0.12s ease, background 0.12s ease; } .ds-bp-node:hover { border-color: rgba(95,150,31,0.65); background: linear-gradient(180deg, #acb6cf 0%, #9da9c7 100%); } .ds-bp-node:active { box-shadow: inset 0 1px 3px rgba(10,13,20,0.5); } .ds-bp-node:focus-visible { outline: 2px solid #40661a; outline-offset: 2px; } .ds-bp-path { display: block; font-family: \"Consolas\", \"Monaco\", \"Liberation Mono\", \"Courier New\", monospace; font-size: 12px; font-weight: bold; margin-bottom: 2px; } .ds-bp-role { display: block; font-size: 12px; opacity: 0.84; } .ds-bp-active { border-color: #4a6d1c; background: linear-gradient(180deg, #d9f2ab 0%, #9ccc65 48%, #8bc34a 52%, #c3e88f 100%); color: #1e2b00; box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 2px 10px rgba(95,150,31,0.22); }"
+    },
+    {
+      "name": "Toast",
+      "kind": "custom",
+      "description": "Fixed bottom-right lime gloss confirmation pill.",
+      "html": "<div class=\"ds-toast\" role=\"status\">Copied</div>",
+      "css": ".ds-toast { display: inline-block; padding: 8px 14px; border-radius: 6px; border: 1px solid #4a6d1c; background: linear-gradient(180deg, #b9e26e 0%, #40661a 100%); color: #22300a; font-family: \"Lucida Grande\", \"Lucida Sans Unicode\", Verdana, Tahoma, sans-serif; font-size: 12px; font-weight: bold; text-shadow: 0 1px 0 rgba(255,255,255,0.5); box-shadow: 0 4px 16px rgba(10,13,20,0.45); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Satin Dialog Window",
+    "overview": "OalgoPay is presented as a piece of desktop software the operator owns and runs beside their own Blocknet wallet, not as a hosted payment service they visit. The whole landing page is one satin window: a blue aero title bar carrying the wordmark and navigation, fused to a warm light-grey dialog body that holds the offer, the live payment demo, the developer drawers, the package blueprint, and the install bench as labelled panes inside the frame.\n\nChrome does the convincing. Bevelled silver controls with a hard top highlight, inset white wells you feel you could type into, glossy lime reserved for the one action that acts, Georgia headlines over small Tahoma-era UI text, and a single dark code well are enough to recognise the world at a glance. The dark-neon crypto landing — black ground, glowing accents, oversized type — is refused outright; contrast is instead earned the HyperCard way, with near-black ink on warm paper and saturated colour only where a state needs naming.\n\nDensity is part of the period signal: 12–13px operating text, 18–30px shell rhythm, and panes that read like labelled sheets in a desk drawer rather than marketing cards. Detail (API drawers, code slips, the package inspector) stays fully present inside the frame, subordinate to the install path.",
+    "keyCharacteristics": [
+      "One window, many labelled panes: title bar, dialog body, dossier sheet, clearing slip, filing-cabinet drawers, blueprint frame, nameplate, and bench card.",
+      "Warm paper body (#f5f3ec) under cool steel-blue chrome (#315e94 title bar, #5a7595 desk), with 1px warm borders (#a49d8c).",
+      "Gloss is functional: silver bevel for ordinary controls, pistachio-lime gloss only for primaries, active tabs, and lit status.",
+      "Small, dense UI type (12–13px) with Georgia serif headlines (32px display) and a Consolas-family mono for routes, amounts, and logs.",
+      "Every control is bevelled and shadowed; every well is inset. Nothing is flat."
+    ],
+    "rules": [
+      { "name": "The Gloss-Only-When-It-Acts Rule", "body": "Lime gloss belongs to the primary action, the active tab or node, and lit confirmation states — never to decoration, backgrounds, or body text. The emblem's raw `#aaff00` appears only in the SVG badge; CSS primaries use the softened pistachio gradient (`#d9f2ab` → `#9ccc65` → `#8bc34a` → `#c3e88f`) so dark ink (`#1e2b00`) stays legible on top.", "section": "colors" },
+      { "name": "The Warm Body, Cool Chrome Rule", "body": "The dialog body and its wells stay warm and near-neutral (`#f7f6f1` → `#f1efe7` shell, `#f5f3ec` panes, `#ffffff` wells); only the title bar, desk backdrop, and blueprint grid go blue. If a new pane needs blue, it is chrome, not content.", "section": "colors" },
+      { "name": "The Contrast-Over-Brand-Hex Rule", "body": "Where the repo's raw brand hexes (`#aaff00`, `#38bdf8`, named in the CSS comment) would fail on the warm body, the shipped detector values win: steel sky `#1f639e` instead of `#38bdf8`, pistachio instead of raw lime. `#38bdf8` appears in no rule and must not be reintroduced as a fill.", "section": "colors" },
+      { "name": "The Serif Says, Sans Operates Rule", "body": "Georgia carries every headline, section title, drawer title, and the wordmark; the Lucida/Tahoma-era sans stack carries everything you operate — nav, buttons, labels, body copy at 12–13.5px. Mono is reserved for anything the machine would print: routes, amounts, log lines, stamp pills.", "section": "typography" },
+      { "name": "The Bevel Is The Shadow Rule", "body": "Depth is built from a 1px inset top highlight plus a short, dark drop (`0 1px 2px rgba(35,43,51,0.25)` on buttons, `0 12px 34px rgba(40,42,45,0.45)` on the whole window), never from soft ambient blur alone. A control without its top highlight has not been finished.", "section": "elevation" },
+      { "name": "The Inset Means Entry Rule", "body": "Wells you read or type in — inputs, QR well, terminal, code slip — are sunken with `inset 0 1px 3px`/`4px` shadows; panes that merely sit in the window are raised. The detector pass softened the four demo panes to `inset 0 1px 4px rgba(35,43,51,0.12)` at 4px radius; keep that discipline.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** build new panes as labelled sheets inside the 1060px window frame, on `#f5f3ec` with a 1px `#a49d8c` border and 8px radius.",
+      "**Do** use the final detector-pass gradients for active states (pistachio `#d9f2ab`/`#9ccc65`/`#8bc34a`/`#c3e88f`, ink `#1e2b00`) and the final title bar (`#4778b0` → `#315e94` → `#2a507f` → `#3d6ca6`) — the earlier steel-lavender gradients in the file are superseded.",
+      "**Do** keep UI text at 12–13px and headlines Georgia at 18–32px; density is the period signal.",
+      "**Do** give every button the silver bevel (top highlight, 6px radius, `0 1px 0 rgba(255,255,255,0.85)` text shadow) and every well an inset shadow.",
+      "**Do** reserve lime gloss for the primary action and active states, with dark ink `#1e2b00` on top."
+    ],
+    "donts": [
+      "**Don't** use raw `#aaff00` or `#38bdf8` as CSS fills — `#aaff00` is emblem-only and `#38bdf8` is in no shipped rule; use pistachio and steel sky `#1f639e`.",
+      "**Don't** flatten controls, remove the top highlight, or swap in a modern shadow, pill button, or dark-neon crypto treatment.",
+      "**Don't** introduce radii above 10px, type above 32px, or spacing outside the 18–30px shell rhythm.",
+      "**Don't** set body copy in Georgia or mono, or headlines in the sans/mono stack — serif says, sans operates, mono prints machine output.",
+      "**Don't** put a second lime primary in a section; one imperative per section, the rest silver."
+    ]
+  }
+}
